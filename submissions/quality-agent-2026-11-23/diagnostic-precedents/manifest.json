@@ -1,0 +1,24 @@
+{
+  "model": "gpt-4o-mini",
+  "judge_model": "gpt-4o-mini",
+  "reference_date": "2026-04-15",
+  "created_at_utc": "2026-11-23T12:28:15.434270+00:00",
+  "reviewer_type": "llm_uncalibrated",
+  "sha256": {
+    "evaluations/quality_reporting/agent_scenarios.json": "7d201291011dfd9c57a28425fa4b86d8b1778ceb64634e66afaa4ffdb441ee8b",
+    "evaluations/quality_reporting/expected_results.json": "bd8bbece263c4c9e9d02dbb5897a3cd37e66b7c48b296f8180f065f30e51fa6e",
+    "evaluations/quality_reporting/run.py": "4c476c1122aa3526ca6272888013828f362b6d5f36ad32da51a0f742286cd901",
+    "pyproject.toml": "909f7eb74037e305d4a7ab8667945734ee1915c5f9e085b1f80475446236cfe3",
+    "uv.lock": "86a489ebff762eb08d2610f85c8c78c87dd9fca30e552efb441427348180de26",
+    "est_prog/capstone_reporting/agent.py": "7692e120837f789e960fbc84e240690e8fadc7025326b01925ee9b6cf898ca13",
+    "est_prog/capstone_reporting/quality_agent.py": "de1992ef585cfa54b5777e4a92d5f109114618bf2b23bb96db7c90dee6dde63d",
+    "est_prog/capstone_reporting/quality_instructions.py": "a19e74a8dfa4826b22f23bd452786be4157db84edfbdac30e94da812d7ba09ab",
+    "est_prog/capstone_reporting/quality.py": "4561c8455cd8fd06212a3bc3b4c978f047ea9516c5b760e4f1660e5241c8d82c",
+    "est_prog/capstone_reporting/quality_models.py": "d5220349e0db8747421fde6a07feaa627209a4cadf3d075a7b2a12a1d8c2bdbc",
+    "est_prog/capstone_reporting/tools.py": "fe79aaaa6296c7d48b616c980c501e6cdd4df61ec33b2630e3134caac5900503",
+    "est_prog/capstone_reporting/models.py": "06349db2734d54783cf5e529e336c1e41c0c1ec8d7025daf24e602656be4e289",
+    "data/manufacturing_cases.json": "cff8c01291e926c13687325f870de16c7edb7a949b41a0deaddfd29b55a2a164",
+    "data/defect_catalog.json": "c68e895a681c11e8d0bda76c66e3c10f76d3e65b94df61b826f88c45b2f9926a",
+    "data/quality_documents.json": "0b2149dac5418e36e4cda332ada5c96847535c2fdd74ea4ba07b1f6d22e63584"
+  }
+}

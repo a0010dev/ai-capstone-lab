@@ -133,6 +133,15 @@ async def run_agent(query, *, model="gpt-4o-mini", today=None,
     `model` also accepts a PydanticAI Model for offline tests. PydanticAI's agent
     context manages the provider lifecycle on success, failure and cancellation.
     """
+    return await _run_with_agent(
+        query, agent_factory=create_agent, model=model, today=today,
+        max_rounds=max_rounds, on_event=on_event, message_history=message_history,
+    )
+
+
+async def _run_with_agent(query, *, agent_factory, model, today,
+                          max_rounds, on_event, message_history):
+    """Shared execution, streaming and provider lifecycle for reporting agents."""
     if not isinstance(query, str) or not query.strip():
         raise ValueError("query must be a non-empty string")
     if not isinstance(max_rounds, int) or isinstance(max_rounds, bool) or max_rounds < 1:
@@ -145,6 +154,7 @@ async def run_agent(query, *, model="gpt-4o-mini", today=None,
     trace = []
     round_number = 0
     request_pending = False
+    active_run = None
 
     async def emit(event):
         if on_event is not None:
@@ -157,12 +167,13 @@ async def run_agent(query, *, model="gpt-4o-mini", today=None,
             raise ValueError("All turns in a monitoring session must use the same model")
         with logfire.span("agent_run", model=model_name, query=query) as span:
             try:
-                async with create_agent(runtime_model) as agent:
+                async with agent_factory(runtime_model) as agent:
                     async with agent.iter(
                         query, deps=ReportingDeps(reference_date),
                         message_history=history, model_settings={"openai_store": False, "timeout": 60.0},
                         usage_limits=UsageLimits(request_limit=max_rounds),
                     ) as run:
+                        active_run = run
                         async for node in run:
                             if Agent.is_model_request_node(node):
                                 round_number += 1
@@ -205,9 +216,19 @@ async def run_agent(query, *, model="gpt-4o-mini", today=None,
                         span.set_attribute("answer", answer)
                         await emit({"type": "completed", "result": result})
                         return result
-            except UsageLimitExceeded:
-                # PydanticAI rejects the next request before contacting the provider.
-                request_pending = False
+            except Exception as exc:
+                if isinstance(exc, UsageLimitExceeded):
+                    # The next request is rejected before contacting the provider.
+                    request_pending = False
+                # Preserve completed tool/retry evidence for evaluation failures.
+                # Keep the original exception type for callers and UI handling.
+                exc.tool_calls = deepcopy(trace)
+                if active_run is not None:
+                    try:
+                        exc.message_history = json.loads(active_run.all_messages_json())
+                    except Exception:
+                        # Optional diagnostic serialization must not mask failure.
+                        pass
                 raise
             finally:
                 if request_pending:

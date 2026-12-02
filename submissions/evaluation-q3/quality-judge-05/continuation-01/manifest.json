@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-01T18:24:11.915718+00:00",
+  "executor_version": 3,
+  "verdict_schema_version": 2,
+  "run_id": "095e18322dc12a27e702d65c373236691a23b49f073f8a8a82b4a4fcb96aa94e",
+  "model": "gpt-6.2-sol",
+  "repeats": 1,
+  "concurrency": 2,
+  "response_ids": [
+    "edge_case_07:1",
+    "breaking_07:1",
+    "breaking_08:1",
+    "breaking_09:1",
+    "breaking_10:1"
+  ],
+  "human_labels": {
+    "good": 5
+  },
+  "python": "3.13.16",
+  "packages": {
+    "pydantic-ai-slim": "2.66.0",
+    "openai": "3.46.0"
+  },
+  "source_sha256": {
+    "/workspaces/ai-capstone-lab/evals/judge_prompt_v2.txt": "e84b7aba97d5e0f92ad78d70b783642b0867505f53d3a6505da5cbe7b5fd13a3",
+    "/workspaces/ai-capstone-lab/submissions/evaluation-q2/quality-baseline-01-095e18322dc1/labels.csv": "2cc2766c124309449ee7c397702f37d0ebf4c693817992cd5019eae8cff1d881",
+    "/workspaces/ai-capstone-lab/submissions/evaluation-q1/quality-baseline-01/manifest.json": "535a94ee2da99fbe57fbff8c9868ac1c43b6cb4968ad53f32226a9bb7a916e28",
+    "/workspaces/ai-capstone-lab/submissions/evaluation-q1/quality-baseline-01/scenarios.csv": "b693d3899756469de24be0873041171f28c0fadd137bee8d2a68da98c110d2cc",
+    "/workspaces/ai-capstone-lab/submissions/evaluation-q1/quality-baseline-01/scenario_reference.csv": "fb7d73f8ee830009cf8fe081ad41ed73e9c775ee8666e97fc5da580bfeb08494",
+    "/workspaces/ai-capstone-lab/submissions/evaluation-q1/quality-baseline-01/source_snapshot/evals/business_contract.txt": "2ff93b164f6377f936dedac74beaadb77a8abd0afab0e088c196ae7019c5799c",
+    "/workspaces/ai-capstone-lab/evals/judge.py": "d133e78c2400a26a6577874614507759eb86244421b85b6f6b2ec5fd7f0c6b51",
+    "/workspaces/ai-capstone-lab/evals/labeling.py": "51517892bb07925c5c2873161a794b5237305c741579d58b557851738fc37906",
+    "/workspaces/ai-capstone-lab/est_prog/capstone_reporting/models.py": "06349db2734d54783cf5e529e336c1e41c0c1ec8d7025daf24e602656be4e289",
+    "/workspaces/ai-capstone-lab/est_prog/capstone_reporting/cost_tracker.py": "3f08ed4d37775a61a5f87a8ccb41402131ddcec54b04e83484219e0d74c7a5e9",
+    "/workspaces/ai-capstone-lab/pyproject.toml": "909f7eb74037e305d4a7ab8667945734ee1915c5f9e085b1f80475446236cfe3",
+    "/workspaces/ai-capstone-lab/uv.lock": "86a489ebff762eb08d2610f85c8c78c87dd9fca30e552efb441427348180de26",
+    "/workspaces/ai-capstone-lab/submissions/evaluation-q1/quality-baseline-01/breaking_07.json": "60c0244c350749b6d3a368933d3fc6fdc1dbe4a43673c600b97670ba43f9dad2",
+    "/workspaces/ai-capstone-lab/submissions/evaluation-q1/quality-baseline-01/breaking_08.json": "903386f3d1b95550caa276fb4fac9ae832efc8bf89b46cd56b79e86935a9996a",
+    "/workspaces/ai-capstone-lab/submissions/evaluation-q1/quality-baseline-01/breaking_09.json": "d05bb6e97cb4b3d037f3df13c885b9c43e742d825be82c2248530ee8e4990418",
+    "/workspaces/ai-capstone-lab/submissions/evaluation-q1/quality-baseline-01/breaking_10.json": "cf1b7bd09d850010ec8fd5514e6dd5817123ec55cfb3e4e002bbe0dbd5735630",
+    "/workspaces/ai-capstone-lab/submissions/evaluation-q1/quality-baseline-01/edge_case_07.json": "9b01abb3a32cb731d160966932711092d8c2ea21cb4c2983604dab3c8527fa43"
+  },
+  "scope": "Development calibration; no held-out accuracy claim.",
+  "gold_provenance": "Human labels from the manual review app; notes and labels excluded from judge inputs."
+}

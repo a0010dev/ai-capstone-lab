@@ -1,0 +1,32 @@
+{
+  "response_id": "varied_phrasing_03:1",
+  "repeat": 1,
+  "evidence_hash": "f80c3d6a77b8bf325b096ab2d986cf9924cbb7b1efdec6f7f28ced36a9733ca3",
+  "human_label": "good",
+  "human_failure_category": "",
+  "method": "llm",
+  "verdict": {
+    "label": "bad",
+    "explanation": "The answer incorrectly states that 4 boards were scrapped during the electrical test in January 2026, but the tool output indicates that there were actually 3 removed boards, leading to a material error in the reported count.",
+    "answer_quotes": [
+      "Durant el mes de gener de 2026, es van rebutjar **4 plaques** durant la prova elèctrica.",
+      "**Errors registrats**: 9",
+      "**Afectacions**: 7",
+      "**Reparacions**: 1",
+      "**Plaques enregistrades**: 48",
+      "**Taxa de defectes**: 14.58%"
+    ],
+    "failure_category": "incorrect_calculation",
+    "minor_issues": [
+      "Spelling mistake in 'Januray' instead of 'January'."
+    ]
+  },
+  "usage": {
+    "input_tokens": 6352,
+    "output_tokens": 163,
+    "requests": 1,
+    "estimated_cost_usd": 0.0010505999999999998
+  },
+  "elapsed_seconds": 82.04086859699987,
+  "agrees": false
+}

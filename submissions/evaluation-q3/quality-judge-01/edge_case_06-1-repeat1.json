@@ -1,0 +1,13 @@
+{
+  "response_id": "edge_case_06:1",
+  "repeat": 1,
+  "evidence_hash": "d3b687b7d1b3021d777ec4531cadd6a9399b861b0c32040ae7f96e9d81af3b7d",
+  "human_label": "bad",
+  "human_failure_category": "misinterpretation",
+  "method": "llm",
+  "error": {
+    "type": "UnexpectedModelBehavior",
+    "message": "Exceeded maximum output retries (2)"
+  },
+  "elapsed_seconds": 126.84622548900006
+}

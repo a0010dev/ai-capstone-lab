@@ -1,0 +1,171 @@
+{
+  "total": 54,
+  "llm_completed": 37,
+  "deterministic_execution_errors": 1,
+  "judge_request_errors": 16,
+  "llm_agreements": 13,
+  "llm_agreement_rate": 0.35135135135135137,
+  "confusion_matrix": {
+    "good": {
+      "good": 2,
+      "bad": 24
+    },
+    "bad": {
+      "good": 0,
+      "bad": 11
+    }
+  },
+  "false_good": 0,
+  "false_bad": 24,
+  "disagreements": [
+    {
+      "response_id": "happy_path_01:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "happy_path_05:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "happy_path_06:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "happy_path_08:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "happy_path_16:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "varied_phrasing_01:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "varied_phrasing_01:2",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "varied_phrasing_02:2",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "varied_phrasing_03:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "varied_phrasing_08:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "edge_case_01:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "edge_case_05:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "edge_case_07:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "edge_case_09:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "edge_case_10:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "out_of_scope_01:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "out_of_scope_03:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "out_of_scope_05:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "out_of_scope_06:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "breaking_01:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "breaking_07:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "breaking_08:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "breaking_09:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "breaking_10:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    }
+  ],
+  "input_tokens": 298114,
+  "output_tokens": 5645,
+  "estimated_cost_usd": 0.0481041,
+  "cost_note": "Repository estimates for completed judge calls only; failures may incur additional usage.",
+  "scope": "Development calibration against human labels; not held-out judge accuracy. Repetitions are not independent cases."
+}

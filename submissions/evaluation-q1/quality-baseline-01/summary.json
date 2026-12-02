@@ -1,0 +1,22 @@
+{
+  "total_scenarios": 50,
+  "total_turns": 54,
+  "scenarios_by_category": {
+    "happy_path": 16,
+    "varied_phrasing": 8,
+    "edge_case": 10,
+    "out_of_scope": 6,
+    "breaking": 10
+  },
+  "completed_scenarios": 49,
+  "attempted_turns": 54,
+  "completed_turns": 53,
+  "error_turns": 1,
+  "not_run_turns": 0,
+  "input_tokens": 1082579,
+  "output_tokens": 39412,
+  "estimated_cost_usd": 0.18603405,
+  "cost_note": "Repository estimates for completed turns only; failed attempts may incur additional cost.",
+  "quality_evaluation": "pending; completed means a response was collected, not that it was correct",
+  "finished_at": "2026-11-23T14:43:17.109708+00:00"
+}

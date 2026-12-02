@@ -1,0 +1,81 @@
+Agent de reporting de qualitat — implementació i comprovacions (23/11/2026)
+
+L’agent PydanticAI és executable a quality_agent.py i registra només les quatre
+eines del nou backend. Les instruccions són a quality_instructions.py. La vista
+quality_view.py presenta fets ja calculats, sense tornar a calcular mètriques.
+El coordinador compartit agent.py gestiona historial natiu, streaming, sessions,
+límits de peticions i tancament del proveïdor. Streamlit encara usa l’agent anterior.
+
+Ús des de l’arrel del repositori:
+uv run --locked python -m est_prog.capstone_reporting.quality_agent
+uv run --locked python -m est_prog.capstone_reporting.quality_agent "Compara gener i febrer de 2026" --today 2026-04-15 --json
+
+Python:
+from est_prog.capstone_reporting.quality_agent import run_quality_agent
+result = await run_quality_agent(question, message_history=history)
+
+Configuració: OPENAI_API_KEY des de .env, OPENAI_MODEL o --model. Model emprat:
+gpt-4o-mini. La versió final utilitza temperatura 0 per aquest model, fins a 16
+peticions de model, 2 reintents d’eina i 3 correccions de sortida. La data de
+referència per defecte és la data actual d’Europe/Madrid; l’avaluació fixa
+2026-04-15. No confondre-la amb el snapshot sintètic 2026-04-02.
+
+COMPROVACIONS
+218 proves offline aprovades, 30 proves amb model deseleccionades i 7 subtests
+aprovats. Cobertura: eines reals amb models simulats, recorregut comparació →
+evidència → antecedents, esquemes, recuperació d’errors, historial i seguiments,
+streaming, límits, tancament i cancel·lació, metadades, cites i percentatges,
+registre de consultes, vistes sense recalcular i executor d’avaluació.
+Les comprovacions d’hashes ja no requereixen conservar el paquet d’entrada.
+L’oracle i els escenaris no entren al context de l’agent: només la pregunta.
+
+EXECUCIONS REALS, TOTES CONSERVADES
+run-1: 8/8 completades; 0/8 comprovacions de traça aprovades.
+run-2: 4/8 completades; 3/8 comprovacions de traça aprovades.
+run-3: 7/8 completades; 7/8 comprovacions de traça aprovades.
+run-4-section: repetició de laminat; 1/1 completada amb traça correcta.
+run-5: passada completa amb la vista compacta; 6/8 completades i amb traça correcta.
+run-6-section i run-7-internal: repeticions focalitzades amb el validador corregit;
+1/1 completada i amb traça correcta en cadascuna.
+diagnostic-precedents: conserva la fallada de còpia de les referències llargues.
+latest-by-scenario.json enllaça els últims resultats dels vuit casos: tots
+completats i amb fets/eines verificats en la traça. Barreja revisions i repeticions;
+no és una passada única final ni una estimació de precisió independent.
+
+S’han corregit dates invàlides, seccions inexistents acceptades com a filtres,
+referències llargues que el model copiava malament i un validador que exigia
+innecessàriament la mateixa consulta/desglossament per a evidències equivalents.
+Les referències són curtes, opaques, lligades a dades/regles i guardades en un
+registre de procés limitat a 4096 entrades. Caduquen en reiniciar o per expulsió:
+cal tornar a executar l’anàlisi. Les vistes compactes ometen agregats no demanats
+i distingeixen la referència de programació de la producció real.
+
+Cada passada conserva preguntes, respostes, traces, historial quan disponible,
+configuració, hashes i còpies del codi/dades avaluats. Les fallades inicials no
+sempre tenen historial parcial: el diagnòstic s’ha ampliat durant el treball.
+Cap resultat antic s’ha sobreescrit. Les expectatives proporcionades no s’han
+regenerat. Les revisions dels mateixos vuit casos són desenvolupament, no held-out.
+
+LÍMITS I ERRORS QUE CONTINUEN OBERTS
+investigation-final.json demostra una execució real completa amb dues anàlisis,
+dues consultes d’evidència i tres cerques d’antecedents. La resposta encara és
+semànticament incorrecta: atribueix totals globals de codi a una OF i compta OF
+sanes com a afectades. La seva execució correcta no valida la síntesi.
+També queden una confusió entre acció i causa als antecedents i una generalització
+incorrecta sobre les passades en el cas >100%. assistant-review.json detalla
+els passatges i les evidències. La revisió és de l’assistent, no de l’usuari.
+
+El jutge LLM és opcional i no calibrat. Hi ha falsos negatius i justificacions que
+confonen errors amb afectacions o exigeixen requisits absents. No s’han corregit
+els seus veredictes per aparentar millors resultats. Els seus percentatges NO són
+validació humana ni una mesura fiable de qualitat. Queda pendent calibrar-lo i
+fer revisió humana de les respostes. Tampoc es garanteix correcció semàntica només
+per comprovar fonts, cites, percentatges o eines utilitzades.
+
+Per repetir l’avaluació amb model real (crides de pagament):
+uv run --locked python -m evaluations.quality_reporting.run --output submissions/quality-agent/new-run --judge
+Per repetir un cas, afegir --scenario ID. Els directoris existents es rebutgen.
+
+El següent treball hauria de corregir aquestes interpretacions i fixar-ne les
+regressions abans de considerar l’agent validat. La connexió de Streamlit és un
+increment posterior. No s’ha fet commit, push ni desplegament.

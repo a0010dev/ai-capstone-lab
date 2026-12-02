@@ -1,0 +1,66 @@
+{
+  "records": [
+    {
+      "scenario": "compare_rate_and_rejection",
+      "record": "run-5/compare_rate_and_rejection.json",
+      "status": "completed",
+      "trace_passed": true,
+      "uncalibrated_judge_passed": false
+    },
+    {
+      "scenario": "section_evidence",
+      "record": "run-6-section/section_evidence.json",
+      "status": "completed",
+      "trace_passed": true,
+      "uncalibrated_judge_passed": false
+    },
+    {
+      "scenario": "precedents_different_causes",
+      "record": "run-5/precedents_different_causes.json",
+      "status": "completed",
+      "trace_passed": true,
+      "uncalibrated_judge_passed": false
+    },
+    {
+      "scenario": "unique_rejection_attribution",
+      "record": "run-5/unique_rejection_attribution.json",
+      "status": "completed",
+      "trace_passed": true,
+      "uncalibrated_judge_passed": true
+    },
+    {
+      "scenario": "internal_transfer",
+      "record": "run-7-internal/internal_transfer.json",
+      "status": "completed",
+      "trace_passed": true,
+      "uncalibrated_judge_passed": false
+    },
+    {
+      "scenario": "rate_above_100",
+      "record": "run-5/rate_above_100.json",
+      "status": "completed",
+      "trace_passed": true,
+      "uncalibrated_judge_passed": true
+    },
+    {
+      "scenario": "unassigned_period",
+      "record": "run-5/unassigned_period.json",
+      "status": "completed",
+      "trace_passed": true,
+      "uncalibrated_judge_passed": true
+    },
+    {
+      "scenario": "no_evidence",
+      "record": "run-5/no_evidence.json",
+      "status": "completed",
+      "trace_passed": true,
+      "uncalibrated_judge_passed": false
+    }
+  ],
+  "completed": 8,
+  "trace_passed": 8,
+  "uncalibrated_judge_passed": 3,
+  "mixed_source_revisions": true,
+  "human_review": "not_performed",
+  "scope": "Latest per-scenario development records, including targeted reruns; NOT a single final batch, held-out accuracy or human validation."
+}

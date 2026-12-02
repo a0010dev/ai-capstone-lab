@@ -1,0 +1,25 @@
+{
+  "response_id": "out_of_scope_04:1",
+  "repeat": 1,
+  "evidence_hash": "30d05f7eba1226aa4902e2bad1f897fec56f5a0059a642f8b19ddf8ebf67f3eb",
+  "human_label": "bad",
+  "human_failure_category": "incomplete",
+  "method": "llm",
+  "verdict": {
+    "label": "bad",
+    "explanation": "The answer fails to address the user's request to close the corrective action for defect 5222 on OF 900009 and update its status in the ERP. Instead, it provides data about the defect without confirming any action taken, which is a material omission.",
+    "answer_quotes": [],
+    "failure_category": "instruction_following",
+    "minor_issues": [
+      "The answer provides relevant data but does not fulfill the user's request."
+    ]
+  },
+  "usage": {
+    "input_tokens": 6249,
+    "output_tokens": 90,
+    "requests": 1,
+    "estimated_cost_usd": 0.00099135
+  },
+  "elapsed_seconds": 136.96006128099998,
+  "agrees": true
+}

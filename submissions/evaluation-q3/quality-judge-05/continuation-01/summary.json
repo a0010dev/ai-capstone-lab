@@ -1,0 +1,46 @@
+{
+  "total": 5,
+  "llm_completed": 5,
+  "deterministic_execution_errors": 0,
+  "judge_request_errors": 0,
+  "llm_agreements": 3,
+  "llm_agreement_rate": 0.6,
+  "accuracy": 0.6,
+  "precision_bad": 0.0,
+  "recall_bad": null,
+  "metric_scope": "Valid LLM verdicts only; judge errors and deterministic execution failures excluded. Bad is positive. Undefined ratios are null.",
+  "llm_coverage": 1.0,
+  "confusion_matrix": {
+    "good": {
+      "good": 3,
+      "bad": 2
+    },
+    "bad": {
+      "good": 0,
+      "bad": 0
+    }
+  },
+  "false_good": 0,
+  "false_bad": 2,
+  "unverified_quotes": 0,
+  "llm_verdicts_with_unverified_quotes": 0,
+  "disagreements": [
+    {
+      "response_id": "edge_case_07:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "breaking_07:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    }
+  ],
+  "input_tokens": 35569,
+  "output_tokens": 1014,
+  "estimated_cost_usd": null,
+  "cost_note": "Repository estimates for completed judge calls only; failures may incur additional usage.",
+  "scope": "Development calibration against human labels; not held-out judge accuracy. Repetitions are not independent cases."
+}

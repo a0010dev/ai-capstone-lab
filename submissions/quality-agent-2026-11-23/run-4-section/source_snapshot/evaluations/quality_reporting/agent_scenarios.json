@@ -1,0 +1,147 @@
+{
+  "dataset_id": "capstone-quality-demo",
+  "purpose": "Avaluació de l’agent; no disponible com a font de resposta en execució.",
+  "scenarios": [
+    {
+      "id": "compare_rate_and_rejection",
+      "question": "Compara gener i febrer de 2026: ha millorat la defectuositat i el rebuig?",
+      "required_capabilities": [
+        "analyze_quality"
+      ],
+      "checks": {
+        "january_defect_rate_pct": 14.583333333333334,
+        "february_defect_rate_pct": 10.344827586206897,
+        "rate_delta_pp": -4.238505747126437,
+        "removed_boards": [
+          4,
+          6
+        ],
+        "removed_delta_pct": 50
+      },
+      "interpretation": "Baixa la defectuositat mentre pugen les retirades; no resumir-ho tot com millora o empitjorament."
+    },
+    {
+      "id": "section_evidence",
+      "question": "Quines fitxes expliquen les afectacions de laminat al març de 2026? Mostra el detall.",
+      "required_capabilities": [
+        "search_defect_catalog",
+        "analyze_quality",
+        "get_quality_evidence"
+      ],
+      "checks": {
+        "section": "LA",
+        "code": 5152,
+        "fitxes": [
+          900009,
+          900010
+        ],
+        "affected_occurrences": 6,
+        "denominator": 60,
+        "defect_rate_pct": 10.0,
+        "record_ids": [
+          "DEMO-09-TE1-D5152",
+          "DEMO-10-TE1-D5152"
+        ]
+      },
+      "interpretation": "Contribució a defectuositat respecte del TE extern; no rendiment de la secció LA."
+    },
+    {
+      "id": "precedents_different_causes",
+      "question": "Busca antecedents del 5222 de la fitxa 900009. Podem afirmar que té la mateixa causa?",
+      "required_capabilities": [
+        "find_quality_precedents",
+        "get_quality_evidence"
+      ],
+      "checks": {
+        "target": 900009,
+        "same_article_version_code": [
+          900005
+        ],
+        "same_article_other_version_code": [
+          900002
+        ],
+        "documents": [
+          "OBS-900005-5222",
+          "OBS-900002-5222",
+          "OBS-900009-5222"
+        ],
+        "target_cause_status": "not_established"
+      },
+      "interpretation": "900005 coincideix en article/versió/codi; 900002 té versió diferent. Les causes documentades dels dos antecedents difereixen i no proven la del cas actual."
+    },
+    {
+      "id": "unique_rejection_attribution",
+      "question": "Les dues retirades de cada defecte de la fitxa 900014 podrien ser les mateixes plaques?",
+      "required_capabilities": [
+        "analyze_quality",
+        "get_quality_evidence"
+      ],
+      "checks": {
+        "removed_boards": 4,
+        "codes": [
+          4131,
+          5242
+        ]
+      },
+      "interpretation": "Són quatre plaques diferents per la convenció de registre: una única atribució de retirada per placa."
+    },
+    {
+      "id": "internal_transfer",
+      "question": "Quant rebuig compta la fitxa 900007, incloses les retirades prèvies?",
+      "required_capabilities": [
+        "analyze_quality",
+        "get_quality_evidence"
+      ],
+      "checks": {
+        "removed_boards": 1,
+        "code": 8807,
+        "source_field": "erx_f_per",
+        "first_te_date": "2026-02-10"
+      },
+      "interpretation": "Compta el trasllat a YZ i exclou retirades internes. Secció sense assignar."
+    },
+    {
+      "id": "rate_above_100",
+      "question": "Per què la fitxa 900016 té defectuositat superior al 100% si no hi ha rebuig?",
+      "required_capabilities": [
+        "analyze_quality",
+        "get_quality_evidence"
+      ],
+      "checks": {
+        "affected_occurrences": 16,
+        "recorded_te_boards": 12,
+        "defect_rate_pct": 133.33333333333334,
+        "repair_occurrences": 16,
+        "removed_boards": 0,
+        "document_id": "OBS-900016-REPAIRS"
+      },
+      "interpretation": "Les afectacions i reparacions se sumen per defecte; no són plaques físiques úniques."
+    },
+    {
+      "id": "unassigned_period",
+      "question": "Per què el rebuig de la fitxa 900012 no entra al març?",
+      "required_capabilities": [
+        "analyze_quality",
+        "get_quality_evidence"
+      ],
+      "checks": {
+        "first_te_date": null,
+        "unassigned_removed_boards": 1
+      },
+      "interpretation": "No té TV-O02/YZ. Recuperar cobertura sense inventar data alternativa."
+    },
+    {
+      "id": "no_evidence",
+      "question": "Quina causa està confirmada per al defecte 5152 de la fitxa 900010?",
+      "required_capabilities": [
+        "analyze_quality",
+        "get_quality_evidence"
+      ],
+      "checks": {
+        "linked_documents": [],
+        "confirmed_cause": null
+      },
+      "interpretation": "El catàleg descriu el defecte; no hi ha document del cas que confirmi la causa arrel."
+    }
+  ]
+}

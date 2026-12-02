@@ -1,0 +1,13 @@
+{
+  "response_id": "varied_phrasing_04:1",
+  "repeat": 1,
+  "evidence_hash": "90b2cadb527961be9ef004de1421a245fdcfccef0b1903dd8543ac44ba9f31d3",
+  "human_label": "bad",
+  "human_failure_category": "wrong_scope",
+  "method": "llm",
+  "error": {
+    "type": "UnexpectedModelBehavior",
+    "message": "Exceeded maximum output retries (2)"
+  },
+  "elapsed_seconds": 92.77404473799993
+}

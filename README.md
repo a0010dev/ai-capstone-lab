@@ -14,6 +14,337 @@ For example, a user might ask: “Show the recorded affected-board quantities fo
 
 Existing report requests and their expected results will form an evaluation set to test whether the agent returns the information users actually need and matches the established calculations.
 
+## New quality backend and tools
+
+The new reporting contract is implemented in
+`est_prog/capstone_reporting/quality.py`, with validated inputs in
+`quality_models.py`. Its three runtime sources live in `data/`:
+`manufacturing_cases.json`, `defect_catalog.json`, and `quality_documents.json`.
+The operational cases and documents are synthetic; the catalog is an export
+from the development ERP. The snapshot date is 2026-04-02.
+
+Four async functions are exported from `est_prog.capstone_reporting.tools`
+and the package: `search_defect_catalog`, `analyze_quality`,
+`get_quality_evidence`, and `find_quality_precedents`. `QUALITY_TOOLS` contains
+these functions for registration with PydanticAI. The Streamlit chat uses this
+backend through `run_quality_agent`.
+
+The new PydanticAI investigator is implemented in `quality_agent.py`, with its
+policy in `quality_instructions.py`. It registers exactly those four tools and
+shares the execution, streaming, history and provider lifecycle in `agent.py`.
+`quality_view.py` provides compact model-facing results without recalculating
+anything: unused aggregates and full catalog gap lists are omitted, requested
+metrics and evidence are preserved, and programming references are labelled
+explicitly. Public backend/tool functions still return their complete results.
+The default `gpt-4o-mini` uses temperature 0; other configured models retain their
+provider defaults. Tool retries are limited to 2 and output corrections to 3.
+The Streamlit entry point uses this investigator. You can also ask it directly
+from the terminal:
+
+```sh
+uv run --locked python -m est_prog.capstone_reporting.quality_agent \
+  "Compara gener i febrer de 2026: ha millorat la defectuositat i el rebuig?" \
+  --today 2026-04-15
+
+# Interactive conversation with native history; type sortir to end.
+uv run --locked python -m est_prog.capstone_reporting.quality_agent
+```
+
+`OPENAI_API_KEY` is loaded from `.env`. `OPENAI_MODEL` defaults to `gpt-4o-mini`;
+`--model` overrides it. These commands make paid API calls. `--json` includes
+the answer, tools, usage and serialized message history. Python callers can use
+`await run_quality_agent(...)` from `est_prog.capstone_reporting.quality_agent`,
+with optional `today`, `message_history`, `on_event` and `max_rounds` (default 16).
+The reference date defaults to the current Europe/Madrid calendar date. This
+reference resolves relative questions; retrieved tools establish snapshot coverage.
+
+The agent distinguishes occurrence rates, withdrawn boards, programming references,
+OF cohort dates, section contributions and unconfirmed causes. Runtime validators
+require source metadata after retrieval, reject answers based only on a final
+tool error, request source evidence for investigations, reject invented fixture
+citations and check displayed percentages against returned percentages with
+rounding tolerance. These heuristic checks do not establish semantic correctness,
+correct metric labels, relevance of citations or a sound causal interpretation.
+
+The capstone scenario design is saved in [`evals/scenarios.csv`](evals/scenarios.csv):
+50 English scenarios derived from the eight original use cases, with columns
+`question,category,type`. It includes 16 happy paths, 8 phrasing variants,
+10 edge cases, 6 out-of-scope requests and 10 breaking scenarios. The first eight
+questions are English translations of the original package scenarios. Coverage
+also includes F/E/P conversions, later partial tests, TE excess, Pareto shares
+and truncation, zero-rejection cohorts, date handling, source integrity and instruction
+injection. Routine questions generally leave interpretation to the agent.
+
+Four scenarios have two turns, making 54 planned user turns in total. For those
+rows, the `question` cell contains a JSON array of user prompts in order; other
+rows contain a plain question. The batch must parse the CSV first, then execute
+array items as separate turns sharing native agent history. Every scenario
+starts a fresh conversation. Never send the array itself as one user prompt.
+Use the fixed reference date **2026-04-15** (Europe/Madrid), so “last month” means
+March 2026; this is separate from the data snapshot date of 2026-04-02.
+The collected baseline is `submissions/evaluation-q1/quality-baseline-01`:
+53 completed responses and one execution error across 54 attempted turns. The
+CSV collector supports these conversations; the separate eight-case JSON runner
+is retained.
+
+[`evals/scenario_reference.csv`](evals/scenario_reference.csv) supplies the review
+companion in the earlier batch format: `scenario_id,category,use_case,query,followups_json,reference_date,expected_behavior,reference_case,provenance`.
+Here `category` is the scenario type and `use_case` is the topic from the submission
+CSV. IDs are assigned by type and order; the two CSVs describe the same 50 scenarios
+and 54 turns. Keep the mapping fixed for a collected batch.
+
+`expected_behavior` gives proposed acceptance criteria, including per-turn criteria
+for conversations. `reference_case` lists source paths with JSON pointers where
+applicable. Numeric expectations come from the fixed oracle, with explicitly
+derived code contributions and shares; document claims are checked against the
+case documents. [`evals/business_contract.txt`](evals/business_contract.txt) is an
+unchanged copy of the original supplied business contract. Conversation and source
+handling criteria also reference the agent policy. No agent answers were used to
+author these references. Provenance is `coding_assistant; human_review_pending`:
+these are review aids, not human gold labels or completed evaluation results.
+Accept equivalent wording and normal rounding. Operational answers must distinguish
+synthetic data, dataset `capstone-quality-demo` and snapshot `2026-04-02`; catalog
+descriptions originate in the development ERP. Only prompts and native prior
+history may be sent to the reporting agent; acceptance criteria, source references
+and other evaluator metadata must remain outside its input.
+
+Collect the capstone batch using the executor adapted from
+`backup/capstone-20261121-1740:evaluations/scenario_batch.py`:
+
+```sh
+# Validate both CSVs and count scenarios/turns; no model calls or API key needed.
+uv run --locked python -m evals.scenario_batch --validate-only
+
+# Collect real responses without a judge (API usage); output must be a new folder.
+uv run --locked python -m evals.scenario_batch \
+  --output submissions/evaluation-q1/quality-baseline-01
+
+# Resume that same collection after an interruption.
+uv run --locked python -m evals.scenario_batch \
+  --output submissions/evaluation-q1/quality-baseline-01 --resume
+
+# Offline collector checks, including history isolation and error preservation.
+uv run --locked pytest tests/test_scenario_batch.py -q
+```
+
+The defaults are `evals/scenarios.csv`, `evals/scenario_reference.csv`,
+`OPENAI_MODEL` (or `gpt-4o-mini`) and concurrency 2. Override them with
+`--scenarios`, `--references`, `--model` and `--concurrency`. `.env` is loaded only
+for collection. The collector calls the same `run_quality_agent` as Streamlit,
+with each scenario's fixed reference date and a 16-request limit per turn.
+
+Each run saves both input CSVs, `manifest.json`, frozen code/data under
+`source_snapshot/`, one JSON per scenario, `results.csv` and `summary.json`.
+The review CSV puts expected behavior and source references alongside each
+collected answer. JSON records retain native history, usage, trace IDs and
+streaming event counts; failures retain available tool activity and diagnostic
+history. Completed turns are checkpointed immediately. Resume requires identical
+inputs, runtime source/data, model and configuration, and verifies frozen copies.
+If the process stopped between turns, a follow-up reuses saved history; expired
+in-memory query handles must be refreshed by the agent through a new analysis.
+Recorded errors are preserved and their follow-ups remain `not_run`; retrying
+those scenarios requires a new run directory. Other scenarios continue normally.
+An interrupted run may have only per-scenario checkpoints until resumed and
+exported. Summaries count collection completion, not correctness; costs cover
+completed turns only and failed attempts may incur additional usage. No judge or
+human quality labels are generated by this collector.
+
+Review a saved batch manually with the restored labeling app:
+
+```sh
+uv run --locked streamlit run label_evals.py --server.port 8502
+
+# Offline storage and actual UI checks; no model calls.
+uv run --locked pytest tests/test_labeling.py tests/test_labeling_app.py -q
+```
+
+The default run is `submissions/evaluation-q1/quality-baseline-01`; select another
+directory in the sidebar or set `CAPSTONE_LABEL_RUN`. The app reads the batch's
+frozen scenario/reference CSVs and checks their hashes against its manifest.
+It shows the full question and answer, previous conversation turns, expected
+behavior with provenance/source references, complete tool results and diagnostic
+history for execution errors. It does not call an agent or load API credentials.
+
+Enter a reviewer name or initials and click **Good** or **Bad**. For Bad, choose
+a failure category and add evidence in the comment field. Labels and edits are
+saved immediately to a separate CSV under
+`submissions/evaluation-q2/<run-name>-<manifest-hash>/labels.csv` (override with
+`CAPSTONE_LABELS_CSV`). Labels are bound to the manifest and reviewed evidence;
+changed answers or tool evidence cannot silently inherit old labels. Reloading
+resumes at the first pending human review. Error turns can be marked Bad, never
+Good; unexecuted turns cannot be labeled. Nothing is automatically labeled.
+The recorded batch remains unchanged, and previous runs' labels stay separate.
+
+Review all 54 planned turns for a complete baseline. The submission summary can
+be exported after at least 15 complete **human** reviews, categories for all Bad
+labels and an English description of observed failure patterns. Patterns are
+saved separately in `patterns.json`. The app downloads both the labels CSV and
+an English report; assistant proposals, if present, retain their provenance until
+the reviewer explicitly confirms Good or Bad. Editing a note alone does not
+convert an assistant proposal into a human label.
+
+The saved-answer judge is implemented in `evals/judge.py`, adapted from the
+backup's holistic judge and `evaluations/judge_iteration.py`. Its versioned
+English rubrics are [`v1`](evals/judge_prompt.txt) and
+[`v2`](evals/judge_prompt_v2.txt), the current default. The shorter
+[experimental v3](evals/judge_prompt_v3.txt) did not improve alignment and reduced
+failure recall; v2 remains the selected prompt. The preserved runs and
+executor changes are documented in [`evals/judge_iterations.md`](evals/judge_iterations.md). It evaluates
+the current answer, prior-turn context, tool evidence, frozen original contract
+and scenario guidance. Scenario expectations are review aids rather than an
+exact-match checklist. Minor wording, verbosity or language issues do not
+automatically imply Bad; substantive numerical, scope and causal errors do.
+
+```sh
+# Verify human labels, evidence bindings and the frozen contract; no API calls.
+uv run --locked python -m evals.judge --validate-only
+
+# Third run: prompt v2 with executor v3; paid judge calls only.
+uv run --locked python -m evals.judge \
+  --prompt evals/judge_prompt_v2.txt --model gpt-4o-mini \
+  --output submissions/evaluation-q3/quality-judge-03
+
+# Optional development sample or controlled prompt iteration (new output folder).
+uv run --locked python -m evals.judge \
+  --response-id happy_path_03:1 --response-id breaking_03:1 \
+  --repeats 2 --output submissions/evaluation-q3/quality-judge-sample-01
+
+# Offline judge harness and structured-output validation with local models.
+uv run --locked pytest tests/test_quality_judge.py -q
+```
+
+Defaults select the current baseline, its run-bound labels CSV and the versioned
+rubric. Use `--run`, `--labels`, `--prompt`, `--model`, `--concurrency` and
+`--response-id` to override them. `OPENAI_JUDGE_MODEL` defaults to `gpt-4o-mini`;
+collection of judge verdicts loads `.env`, while validation needs no credentials.
+Every selected attempted turn must have a complete human label bound to the exact
+saved evidence. Default validation currently finds 54 human labels: 35 Good,
+19 Bad, including one execution error; it plans 53 model requests at one repeat.
+
+The reporting agent is never rerun. Human labels, categories, reviewer names and
+notes are excluded from every model request. A selected execution error receives
+a deterministic Bad/execution_error record without a judge call and is excluded
+from LLM agreement statistics. Judge outputs contain Good/Bad, an English
+`reasoning` before `label`, primary failure category, exact answer quotations
+and minor issues. Historical v1 verdicts keep their `explanation` field.
+Executor v3 audits quotations after receiving a schema-valid verdict. Each quote
+is marked `exact_match` or `unverified` in `quote_checks` and exported as
+`quote_checks_json` in the CSV. Unverified quotes generate audit warnings without
+retries or invalidating the verdict; they may reflect formatting changes or
+invented text. Schema/category errors still retry. Inspect reasons and quote
+warnings as well as label agreement; exact matching does not prove semantic correctness.
+
+Each experiment requires a new directory and preserves `prompt.txt`, `contract.txt`,
+label-free `inputs.json`, source snapshots (including the separate human-label
+source), hashes/configuration in `manifest.json`, checkpointed verdict JSONs,
+`comparison.csv` and `summary.json`. Judge request failures are recorded separately
+from disagreements. Native `diagnostic_messages` preserve available judge outputs
+and retry feedback, including on validation failures. The summary includes a
+confusion matrix, false Good/false Bad counts, accuracy, Bad precision/recall,
+LLM coverage, tokens and estimated cost for successful requests. Metrics exclude
+judge errors and deterministic execution failures; undefined ratios are null.
+`unverified_quotes` and `llm_verdicts_with_unverified_quotes` report citation warnings
+separately from request errors and disagreements. It does
+not modify the baseline or human labels. This is **development calibration**;
+repetitions and prompt tuning on these reviewed cases do not establish held-out
+judge accuracy. No live judge calibration result is claimed by the implementation
+or its offline tests.
+
+Run the eight original package scenarios with their fixed reference date:
+
+```sh
+# Real reporting model; deterministic trace checks, final prose not graded.
+uv run --locked python -m evaluations.quality_reporting.run \
+  --output submissions/quality-agent/my-run
+
+# Also review final answers with a separate real LLM (additional API calls).
+uv run --locked python -m evaluations.quality_reporting.run \
+  --output submissions/quality-agent/my-reviewed-run --judge
+```
+
+The evaluator passes only the question to the reporting agent. Checks and
+interpretations are available solely to the separate evaluator/judge. Results
+include answers, full traces/history, trace failures, optional answer verdicts,
+model configuration, source hashes and frozen source files. Existing output
+directories are never overwritten. `--scenario ID` selects individual scenarios;
+`OPENAI_JUDGE_MODEL` configures the judge (default `gpt-4o-mini`). A judge verdict
+is explicitly uncalibrated automated review, not human validation or held-out
+accuracy. Without `--judge`, a passed trace is not reported as an accepted answer.
+
+OF date is the first TV-O02/YZ control, calculated before inclusive date filters.
+All eligible partials and YZ error records of selected OF are included at the
+snapshot. Defect rate is **affected occurrences / recorded TE passes × 100**,
+can exceed 100%, and is null when TE is zero. It is not the percentage of
+distinct defective boards. Rejection is additive by its unique defect
+attribution: 8807 uses `erx_f_per`, other codes use `erx_f_prt`; internal records
+are excluded. Programming quantities remain a reference, not actual production.
+
+Minimal async usage (inside an async function):
+
+```python
+from est_prog.capstone_reporting import (
+    analyze_quality, get_quality_evidence, find_quality_precedents,
+)
+
+report = await analyze_quality(
+    period={"date_from": "2026-03-01", "date_to": "2026-03-31"},
+    comparison_period={"date_from": "2026-02-01", "date_to": "2026-02-28"},
+    metrics=["affected_occurrences", "defect_rate_pct", "removed_boards"],
+    breakdowns=["code", "article"],
+)
+detail = await get_quality_evidence(
+    report["query_ref"], selection={"fitxes": [900009], "code": 5222},
+)
+previous = await find_quality_precedents(900009, defect_code=5222)
+```
+
+Omitting `period` selects all eligible OF in the snapshot, and supports direct
+OF queries with `filters={"fitxes": [900016]}`. Population filters are `fitxes`
+and `article` (the exact `fit_cli`, `fit_pla`, `fit_ver` tuple). Contribution
+filters are `codes`, `families`, `sections`; use `sections=[None]` for unmapped
+codes. Contribution filters preserve the entire selected population's TE.
+Breakdowns support `code`, `family`, `section`, `article`, `fitxa`, and `month`.
+Article/OF/month rates use their local TE; `global_rate_contribution_pct` uses
+population TE. Compare those global contributions to explain rate changes;
+local rate deltas are not additive. A contribution breakdown repeats population
+TE as a denominator; do not sum those repeated denominators or OF counts.
+
+Evidence labels denominator, numerator, and context rows separately and preserves
+original ERP keys, conversion factors, and rejection source fields. Follow
+`next_cursor` until null. Selection narrows contributions while keeping original
+denominator evidence. `scope="coverage"` exposes OF without eligible TE outside
+period totals; `side="baseline"` selects comparison evidence. Query references
+and cursors are short opaque identifiers bound to rules and all three source
+file hashes, not authorization tokens. Their normalized descriptions are held
+in a thread-safe bounded registry (4096 entries) in the running process. They
+expire on process restart or eviction: rerun analysis/pagination to recover.
+Changing any source also invalidates old references. Sorting and full
+totals/remainders are independent of `top_n`.
+
+Precedents rank same article/version/code first, then article/code with another
+version, then family; ties use most recent OF date and then OF ID. Default
+`before` is the target's first TE date, exclusive; precedent document creation
+dates also precede it. Target documents reflect the current snapshot. Historical
+status and revisions are unavailable, and matching codes do not establish a
+shared cause. Document text is returned as untrusted evidence. No model is
+involved in this backend.
+
+The fixed oracle and eight agent scenarios are copied unchanged into
+`evaluations/quality_reporting/`, outside runtime data. They are never loaded
+by the backend. Run the backend contract and edge-case checks with:
+
+```sh
+uv run --locked pytest tests/test_quality_backend.py -q
+```
+
+These tests exercise implemented tools and their PydanticAI registration offline.
+They do not constitute a real-model evaluation. Invalid source keys, missing
+factors, orphan links, negative quantities, invalid units, and circular document
+references fail explicitly; known catalog mapping gaps remain visible.
+`evaluations/quality_reporting/package_manifest.json` preserves the original
+package hashes so the copied JSON files can be checked without keeping the input
+package directory. Neither execution nor tests require the original input bundle.
+
 ## Setup
 
 1. Install uv if you don't have it yet: https://docs.astral.sh/uv/getting-started/installation/
@@ -42,16 +373,32 @@ uv run streamlit run app.py
 ```
 
 Set `OPENAI_API_KEY` in `.env`; `OPENAI_MODEL` optionally overrides
-`gpt-4o-mini`. The app uses the existing reporting agent unchanged and queries
-only the synthetic fixture. Questions make real model API calls.
+`gpt-4o-mini`. The app calls `run_quality_agent`, with catalog search, quality
+analysis, evidence retrieval and documentary precedents. Cases and documents
+are synthetic; the catalog comes from the development ERP. The data snapshot
+is 2026-04-02. Questions make real model API calls.
 
 The Catalan interface keeps session chat history, shows an expanded tool trace
 with arguments and results as tools execute, and displays the model,
 reference date (Europe/Madrid), and source dataset. Related-question buttons
-reuse the section and explicit dates from a single successful selection.
+reuse the full filters and explicit dates from one successful analysis; they
+are omitted for comparisons and ambiguous selections.
 The sidebar clears both the displayed history and the context sent to the model.
+Existing sessions from the earlier agent start a fresh conversation on migration
+to avoid reusing incompatible tool history.
 Sections, periods and metrics can be carried forward in follow-ups and short
 clarification replies during the same session.
+
+Each completed answer has thumbs-up/down feedback. A negative vote can include
+an optional comment, and votes can be changed or withdrawn. Feedback is saved
+locally in `data/user_feedback.sqlite3` (override with `CAPSTONE_FEEDBACK_DB`),
+alongside the question, answer, visible context, model and tool trace. Clearing
+the conversation preserves saved feedback. Voting does not call the model or
+change its conversation history. Export saved votes as JSON lines with:
+
+```sh
+uv run python -m est_prog.capstone_reporting.feedback
+```
 
 The Streamlit entry point runs the asynchronous agent with `asyncio.run`:
 text appears progressively with a cursor, and tool activity updates live.
@@ -67,7 +414,7 @@ the small local JSON fixture.
 Run the UI checks without model calls:
 
 ```sh
-uv run pytest tests/test_app.py -q
+uv run pytest tests/test_app.py tests/test_feedback.py tests/test_feedback_app.py -q
 ```
 
 ## PydanticAI runtime
@@ -79,15 +426,17 @@ limits requests with `UsageLimits` and instruments model/tool activity.
 The agent's async context manages provider resources, including cancellation.
 There is no manual OpenAI loop, dispatcher or runtime selector.
 
-Reporting policy lives in `instructions.py`; calculations and synthetic data
-access remain in `defects.py` and the async `tools.py` facade. The application
+The Streamlit investigator policy lives in `quality_instructions.py`; calculations
+and data access live in `quality.py` and the async `tools.py` facade.
+The earlier three-tool agent remains available as `run_agent` for legacy callers
+and historical experiments (`instructions.py` and `defects.py`). The application
 adapter preserves Streamlit's live events and the per-run/session cost fields.
 An output validator requests a corrected answer if a dataset ID from this turn's
 tool results is missing; it does not prove numerical or semantic correctness.
 
 Launch normally with `uv run --locked streamlit run app.py`. `OPENAI_MODEL`
 accepts a bare model name (default `gpt-4o-mini`), resolved to PydanticAI's
-OpenAI Responses provider. `run_agent(..., model=...)` also accepts a PydanticAI
+OpenAI Responses provider. `run_quality_agent(..., model=...)` also accepts a PydanticAI
 model for offline tests. The judge uses a separate PydanticAI agent with typed
 `JudgeFeedback` output. The SDK is supplied by `pydantic-ai-slim[openai]`.
 Notebooks 01/02 retain their independent SDK examples as historical baselines.

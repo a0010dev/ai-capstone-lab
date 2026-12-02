@@ -1,0 +1,32 @@
+{
+  "response_id": "edge_case_10:1",
+  "repeat": 1,
+  "evidence_hash": "d66ce1090c6003eaf48ca0a4b934698650afd68d2c7b34bc18e3e94459fabb10",
+  "human_label": "good",
+  "human_failure_category": "",
+  "method": "llm",
+  "verdict": {
+    "label": "bad",
+    "explanation": "The answer incorrectly states the defect occurrences attributed to lamination as 6, while the actual data indicates there were 7 errors recorded. This discrepancy misrepresents the defect metrics for March 2026.",
+    "answer_quotes": [
+      "- **Errors registrats**: 7",
+      "- **Afectacions**: 6",
+      "- **Afectacions reparades**: 4",
+      "- **Plaques retirades**: 2",
+      "- **Total de plaques enregistrades (TE)**: 60",
+      "- **Taxa de defectes**: 10.0%"
+    ],
+    "failure_category": "incorrect_calculation",
+    "minor_issues": [
+      "The explanation of defect rate calculation could be clearer."
+    ]
+  },
+  "usage": {
+    "input_tokens": 8512,
+    "output_tokens": 149,
+    "requests": 1,
+    "estimated_cost_usd": 0.0013662000000000001
+  },
+  "elapsed_seconds": 130.12989707499992,
+  "agrees": false
+}

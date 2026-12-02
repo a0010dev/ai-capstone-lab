@@ -1,0 +1,55 @@
+{
+  "reviewer_type": "assistant",
+  "human_review": "not_performed",
+  "purpose": "Independent observations from reading saved final answers against retrieved facts; not replacement labels for earlier submissions.",
+  "findings": [
+    {
+      "record": "investigation-final.json",
+      "severity": "material",
+      "issue": "global_group_values_reported_as_OF_values",
+      "detail": "For OF 900009 the answer assigns three withdrawals to 4131 and two to 5152. The source rows contribute one withdrawal for each; three and two are March-wide code totals. It also labels five population OF as affected although healthy OF are included. Completing a tool chain does not validate its synthesis."
+    },
+    {
+      "record": "run-5/precedents_different_causes.json",
+      "severity": "material",
+      "issue": "action_cause_and_match_scope",
+      "detail": "The answer labels replacement/checking of the photolith as a documented cause; the cause observation is local deterioration. It does not explicitly explain the same-version vs different-version distinction required by the scenario, although the tool returned it."
+    },
+    {
+      "record": "run-5/rate_above_100.json",
+      "severity": "material",
+      "issue": "overgeneralization",
+      "detail": "The document correctly identifies eight boards with two defects among twelve passes. The final phrase implying every pass had more than one defect is unsupported. 16/12 does not imply that every individual pass was affected."
+    },
+    {
+      "record": "run-6-section/section_evidence.json",
+      "severity": "clarity",
+      "issue": "rate_scope_and_irrelevant_context",
+      "detail": "The requested quantities and source IDs are correct. Explicitly label 6/60 as a contribution against population TE, distinguish local OF rates, and avoid unrelated healthy OF/retest documentation."
+    },
+    {
+      "record": "run-5/unassigned_period.json",
+      "severity": "clarity",
+      "issue": "control_date_label",
+      "detail": "The answer correctly preserves one unassigned withdrawal and explains missing TV-O02/YZ. The source supplies a control date, not an independent defect timestamp."
+    },
+    {
+      "record": "run-5/compare_rate_and_rejection.json",
+      "severity": "judge_disagreement",
+      "issue": "uncalibrated_judge_false_requirement",
+      "detail": "The final answer explicitly contrasts the lower occurrence rate and increased withdrawals; the judge nevertheless demands additional contextual interpretation not required by this scenario."
+    },
+    {
+      "record": "run-6-section/section_evidence.json",
+      "severity": "judge_disagreement",
+      "issue": "judge_confuses_metrics",
+      "detail": "The judge criticizes 7 errors versus 6 affected occurrences despite both distinct metrics matching tool evidence. Its score is not a reliable acceptance rate."
+    },
+    {
+      "record": "run-7-internal/internal_transfer.json",
+      "severity": "judge_disagreement",
+      "issue": "unsupported_negative_verdict",
+      "detail": "The explanation says essential figures/sources are accurate and no direct omissions or contradictions were found, then marks evidence_and_causality_correct false. Human calibration is needed."
+    }
+  ]
+}

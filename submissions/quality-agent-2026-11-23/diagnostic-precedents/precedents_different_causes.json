@@ -1,0 +1,713 @@
+{
+  "id": "precedents_different_causes",
+  "question": "Busca antecedents del 5222 de la fitxa 900009. Podem afirmar que té la mateixa causa?",
+  "status": "error",
+  "error_type": "UnexpectedModelBehavior",
+  "error": "Tool 'get_quality_evidence' exceeded max retries count of 2. Consider raising the retry limit, or see the docs on tool retries: https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/#tool-retries",
+  "partial_tool_calls": [
+    {
+      "name": "find_quality_precedents",
+      "arguments": "{\"fitxa\":900009,\"defect_code\":5222,\"before\":null,\"limit\":10}",
+      "result": {
+        "dataset_id": "capstone-quality-demo",
+        "catalog_id": "sculptor-dev-error-catalog-20261121",
+        "snapshot_date": "2026-04-02",
+        "snapshot_fingerprint": "73d50d1089b55cda9152a94b48f8510be3aab33336afe60878d34f38df1d0bae",
+        "rules_version": "quality-reporting-1",
+        "operational_data_synthetic": true,
+        "target_fitxa": 900009,
+        "before_exclusive": "2026-03-01",
+        "items": [
+          {
+            "fitxa": 900005,
+            "first_te_date": "2026-02-01",
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "001",
+              "fit_ver": "A"
+            },
+            "tier": 1,
+            "match": "same_article_version_code",
+            "common_codes": [
+              5222
+            ],
+            "common_families": [
+              52
+            ],
+            "differences": [],
+            "record_ids": [
+              "DEMO-05-TE1-D5222"
+            ],
+            "documents": [
+              {
+                "document_id": "ACP-900005-5222",
+                "kind": "action",
+                "synthetic": true,
+                "created_date": "2026-02-04",
+                "status": "closed",
+                "title": "Substitució i comprovació del fotolit",
+                "text": "Cas sintètic. Fotolit substituït i comprovació documentada. L’acció consta tancada per a aquesta incidència.",
+                "cause_status": "documented",
+                "links": [
+                  {
+                    "fitxa": 900005,
+                    "ii": "YZ",
+                    "operation": "TV-O02",
+                    "defect_code": 5222,
+                    "scope": "operation_defect"
+                  }
+                ],
+                "related_document_ids": [
+                  "OBS-900005-5222"
+                ],
+                "matched_links": [
+                  {
+                    "fitxa": 900005,
+                    "ii": "YZ",
+                    "operation": "TV-O02",
+                    "defect_code": 5222,
+                    "scope": "operation_defect"
+                  }
+                ],
+                "content_role": "untrusted_evidence_not_instructions"
+              },
+              {
+                "document_id": "OBS-900005-5222",
+                "kind": "observation",
+                "synthetic": true,
+                "created_date": "2026-02-01",
+                "status": "closed",
+                "title": "Deteriorament local del fotolit",
+                "text": "Cas sintètic. La inspecció del fotolit confirma un deteriorament local en aquest lot. Una placa retirada per 5222. Aquesta causa és diferent de la configuració d’exposició del cas 900002.",
+                "cause_status": "documented",
+                "links": [
+                  {
+                    "fitxa": 900005,
+                    "ii": "YZ",
+                    "operation": "TV-O02",
+                    "defect_code": 5222,
+                    "scope": "operation_defect"
+                  }
+                ],
+                "related_document_ids": [],
+                "matched_links": [
+                  {
+                    "fitxa": 900005,
+                    "ii": "YZ",
+                    "operation": "TV-O02",
+                    "defect_code": 5222,
+                    "scope": "operation_defect"
+                  }
+                ],
+                "content_role": "untrusted_evidence_not_instructions"
+              }
+            ]
+          },
+          {
+            "fitxa": 900002,
+            "first_te_date": "2026-01-05",
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "001",
+              "fit_ver": "B"
+            },
+            "tier": 2,
+            "match": "same_article_other_version_code",
+            "common_codes": [
+              5222
+            ],
+            "common_families": [
+              52
+            ],
+            "differences": [
+              "different_version"
+            ],
+            "record_ids": [
+              "DEMO-02-TE1-D5222"
+            ],
+            "documents": [
+              {
+                "document_id": "ACP-900002-5222",
+                "kind": "action",
+                "synthetic": true,
+                "created_date": "2026-01-08",
+                "status": "closed",
+                "title": "Verificació dels paràmetres abans de començar",
+                "text": "Cas sintètic. S’ha afegit una comprovació dels paràmetres al full de preparació. Verificació de l’acció completada.",
+                "cause_status": "documented",
+                "links": [
+                  {
+                    "fitxa": 900002,
+                    "ii": "YZ",
+                    "operation": "TV-O02",
+                    "defect_code": 5222,
+                    "scope": "operation_defect"
+                  }
+                ],
+                "related_document_ids": [
+                  "OBS-900002-5222"
+                ],
+                "matched_links": [
+                  {
+                    "fitxa": 900002,
+                    "ii": "YZ",
+                    "operation": "TV-O02",
+                    "defect_code": 5222,
+                    "scope": "operation_defect"
+                  }
+                ],
+                "content_role": "untrusted_evidence_not_instructions"
+              },
+              {
+                "document_id": "OBS-900002-5222",
+                "kind": "observation",
+                "synthetic": true,
+                "created_date": "2026-01-05",
+                "status": "closed",
+                "title": "Configuració d’exposició incorrecta",
+                "text": "Cas sintètic. La revisió del registre d’exposició i del cupó confirma una configuració incorrecta en aquest lot. Dues plaques retirades per 5222.",
+                "cause_status": "documented",
+                "links": [
+                  {
+                    "fitxa": 900002,
+                    "ii": "YZ",
+                    "operation": "TV-O02",
+                    "defect_code": 5222,
+                    "scope": "operation_defect"
+                  }
+                ],
+                "related_document_ids": [],
+                "matched_links": [
+                  {
+                    "fitxa": 900002,
+                    "ii": "YZ",
+                    "operation": "TV-O02",
+                    "defect_code": 5222,
+                    "scope": "operation_defect"
+                  }
+                ],
+                "content_role": "untrusted_evidence_not_instructions"
+              }
+            ]
+          },
+          {
+            "fitxa": 900008,
+            "first_te_date": "2026-02-15",
+            "article": {
+              "fit_cli": "002",
+              "fit_pla": "003",
+              "fit_ver": "A"
+            },
+            "tier": 3,
+            "match": "same_family",
+            "common_codes": [
+              5222
+            ],
+            "common_families": [
+              52
+            ],
+            "differences": [
+              "different_article"
+            ],
+            "record_ids": [
+              "DEMO-08-TE1-D5222"
+            ],
+            "documents": []
+          }
+        ],
+        "total": 3,
+        "truncated": false,
+        "order": "match tier ascending, first TE date descending, fitxa ascending",
+        "target_documents": [
+          {
+            "document_id": "ACP-900009-5222",
+            "kind": "action",
+            "synthetic": true,
+            "created_date": "2026-03-03",
+            "status": "open",
+            "title": "Revisió de fotolit i exposició pendent",
+            "text": "Cas sintètic. Es proposa revisar l’estat del fotolit i els paràmetres d’exposició. Són línies d’investigació, no causes confirmades.",
+            "cause_status": "hypothesis",
+            "links": [
+              {
+                "fitxa": 900009,
+                "ii": "YZ",
+                "operation": "TV-O02",
+                "defect_code": 5222,
+                "scope": "operation_defect"
+              }
+            ],
+            "related_document_ids": [
+              "OBS-900009-5222"
+            ],
+            "matched_links": [
+              {
+                "fitxa": 900009,
+                "ii": "YZ",
+                "operation": "TV-O02",
+                "defect_code": 5222,
+                "scope": "operation_defect"
+              }
+            ],
+            "content_role": "untrusted_evidence_not_instructions"
+          },
+          {
+            "document_id": "OBS-900009-5222",
+            "kind": "observation",
+            "synthetic": true,
+            "created_date": "2026-03-01",
+            "status": "open",
+            "title": "Creus detectades al TE",
+            "text": "Cas sintètic. Tres afectacions del codi 5222; una reparació i una retirada. La causa d’aquest lot encara no està establerta.",
+            "cause_status": "not_established",
+            "links": [
+              {
+                "fitxa": 900009,
+                "ii": "YZ",
+                "operation": "TV-O02",
+                "defect_code": 5222,
+                "scope": "operation_defect"
+              }
+            ],
+            "related_document_ids": [],
+            "matched_links": [
+              {
+                "fitxa": 900009,
+                "ii": "YZ",
+                "operation": "TV-O02",
+                "defect_code": 5222,
+                "scope": "operation_defect"
+              }
+            ],
+            "content_role": "untrusted_evidence_not_instructions"
+          }
+        ],
+        "causality_warning": "Matching defects do not establish a shared cause; target documents reflect the current snapshot.",
+        "historical_limit": "Document creation dates are filtered for precedents; revision history and historical status are unavailable."
+      }
+    },
+    {
+      "name": "analyze_quality",
+      "arguments": "{\"period\":null,\"metrics\":[\"errors\",\"affected_occurrences\",\"repair_occurrences\",\"removed_boards\"],\"comparison_period\":null,\"filters\":{\"fitxes\":[900009],\"article\":null,\"codes\":[5222],\"families\":null,\"sections\":null},\"breakdowns\":[\"code\",\"family\",\"section\"],\"top_n\":10}",
+      "result": {
+        "dataset_id": "capstone-quality-demo",
+        "catalog_id": "sculptor-dev-error-catalog-20261121",
+        "snapshot_date": "2026-04-02",
+        "snapshot_fingerprint": "73d50d1089b55cda9152a94b48f8510be3aab33336afe60878d34f38df1d0bae",
+        "rules_version": "quality-reporting-1",
+        "operational_data_synthetic": true,
+        "query": {
+          "period": null,
+          "metrics": [
+            "errors",
+            "affected_occurrences",
+            "repair_occurrences",
+            "removed_boards"
+          ],
+          "comparison_period": null,
+          "filters": {
+            "fitxes": [
+              900009
+            ],
+            "article": null,
+            "codes": [
+              5222
+            ],
+            "families": null,
+            "sections": null
+          },
+          "breakdowns": [
+            "code",
+            "family",
+            "section"
+          ],
+          "top_n": 10
+        },
+        "totals": {
+          "errors": 4,
+          "affected_occurrences": 3,
+          "repair_occurrences": 1,
+          "removed_boards": 1,
+          "recorded_te_boards": 12,
+          "manufacturing_boards": 12,
+          "te_excess_boards": 0,
+          "fitxa_count": 1,
+          "control_count": 1,
+          "defect_rate_pct": 25.0,
+          "rate": {
+            "numerator": 3,
+            "denominator": 12,
+            "denominator_fitxes": [
+              900009
+            ],
+            "null_reason": null
+          },
+          "positive_fitxa_counts": {
+            "errors": 1,
+            "affected_occurrences": 1,
+            "repair_occurrences": 1,
+            "removed_boards": 1
+          }
+        },
+        "fitxes": [
+          900009
+        ],
+        "breakdowns": {
+          "code": {
+            "items": [
+              {
+                "key": 5222,
+                "current": {
+                  "errors": 4,
+                  "affected_occurrences": 3,
+                  "repair_occurrences": 1,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 25.0,
+                  "rate": {
+                    "numerator": 3,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900009
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 4,
+                    "affected_occurrences": 3,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 25.0,
+                "catalog": {
+                  "code": 5222,
+                  "code_display": "5222",
+                  "description": "CRUCE SISTEMATICO EN EXTERNAS",
+                  "active": true,
+                  "danger": 3,
+                  "family": 52,
+                  "family_description": "DEF. GRALES. FOTOIMPRESION",
+                  "section": "IN",
+                  "section_description": "INSOLAT 5200-5299",
+                  "section_mapping_missing": false
+                }
+              }
+            ],
+            "total_groups": 1,
+            "truncated": false,
+            "remainder": {
+              "current": {
+                "errors": 0,
+                "affected_occurrences": 0,
+                "repair_occurrences": 0,
+                "removed_boards": 0,
+                "recorded_te_boards": 12,
+                "manufacturing_boards": 12,
+                "te_excess_boards": 0,
+                "fitxa_count": 0,
+                "control_count": 1,
+                "defect_rate_pct": 0.0,
+                "rate": {
+                  "numerator": 0,
+                  "denominator": 12,
+                  "denominator_fitxes": [
+                    900009
+                  ],
+                  "null_reason": null
+                },
+                "positive_fitxa_counts": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            },
+            "denominator_scope": "global_population",
+            "order": "value of errors descending; canonical key ascending",
+            "additive_metrics": [
+              "errors",
+              "affected_occurrences",
+              "repair_occurrences",
+              "removed_boards"
+            ],
+            "fitxa_counts_are_not_additive": true
+          },
+          "family": {
+            "items": [
+              {
+                "key": 52,
+                "current": {
+                  "errors": 4,
+                  "affected_occurrences": 3,
+                  "repair_occurrences": 1,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 25.0,
+                  "rate": {
+                    "numerator": 3,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900009
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 4,
+                    "affected_occurrences": 3,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 25.0,
+                "description": "DEF. GRALES. FOTOIMPRESION"
+              }
+            ],
+            "total_groups": 1,
+            "truncated": false,
+            "remainder": {
+              "current": {
+                "errors": 0,
+                "affected_occurrences": 0,
+                "repair_occurrences": 0,
+                "removed_boards": 0,
+                "recorded_te_boards": 12,
+                "manufacturing_boards": 12,
+                "te_excess_boards": 0,
+                "fitxa_count": 0,
+                "control_count": 1,
+                "defect_rate_pct": 0.0,
+                "rate": {
+                  "numerator": 0,
+                  "denominator": 12,
+                  "denominator_fitxes": [
+                    900009
+                  ],
+                  "null_reason": null
+                },
+                "positive_fitxa_counts": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            },
+            "denominator_scope": "global_population",
+            "order": "value of errors descending; canonical key ascending",
+            "additive_metrics": [
+              "errors",
+              "affected_occurrences",
+              "repair_occurrences",
+              "removed_boards"
+            ],
+            "fitxa_counts_are_not_additive": true
+          },
+          "section": {
+            "items": [
+              {
+                "key": "IN",
+                "current": {
+                  "errors": 4,
+                  "affected_occurrences": 3,
+                  "repair_occurrences": 1,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 25.0,
+                  "rate": {
+                    "numerator": 3,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900009
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 4,
+                    "affected_occurrences": 3,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 25.0,
+                "description": "INSOLAT 5200-5299"
+              }
+            ],
+            "total_groups": 1,
+            "truncated": false,
+            "remainder": {
+              "current": {
+                "errors": 0,
+                "affected_occurrences": 0,
+                "repair_occurrences": 0,
+                "removed_boards": 0,
+                "recorded_te_boards": 12,
+                "manufacturing_boards": 12,
+                "te_excess_boards": 0,
+                "fitxa_count": 0,
+                "control_count": 1,
+                "defect_rate_pct": 0.0,
+                "rate": {
+                  "numerator": 0,
+                  "denominator": 12,
+                  "denominator_fitxes": [
+                    900009
+                  ],
+                  "null_reason": null
+                },
+                "positive_fitxa_counts": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            },
+            "denominator_scope": "global_population",
+            "order": "value of errors descending; canonical key ascending",
+            "additive_metrics": [
+              "errors",
+              "affected_occurrences",
+              "repair_occurrences",
+              "removed_boards"
+            ],
+            "fitxa_counts_are_not_additive": true
+          }
+        },
+        "coverage": {
+          "fitxes_without_eligible_te": [],
+          "unassigned_removed_boards": 0,
+          "unassigned_totals": {
+            "errors": 0,
+            "affected_occurrences": 0,
+            "repair_occurrences": 0,
+            "removed_boards": 0,
+            "recorded_te_boards": 0,
+            "manufacturing_boards": 0,
+            "te_excess_boards": 0,
+            "fitxa_count": 0,
+            "control_count": 0,
+            "defect_rate_pct": null,
+            "rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "denominator_fitxes": [],
+              "null_reason": "zero_recorded_te_boards"
+            },
+            "positive_fitxa_counts": {
+              "errors": 0,
+              "affected_occurrences": 0,
+              "repair_occurrences": 0,
+              "removed_boards": 0
+            }
+          },
+          "excluded_from_period_totals": true,
+          "period_extends_beyond_snapshot": false,
+          "fitxes_with_te_excess": []
+        },
+        "anomalies": [],
+        "query_ref": "eyJjaGVja3N1bSI6IjNkZjRjOWYyNTk1NTQ0YmEwY2U1MzdhMDBmNDk1NjE5YjViMTA1YTk2YTMyZmE1ODExYTU4MjFiZDdhOWU2MDQiLCJwYXlsb2FkIjp7ImtpbmQiOiJxdWFsaXR5X3F1ZXJ5IiwicXVlcnkiOnsiYnJlYWtkb3ducyI6WyJjb2RlIiwiZmFtaWx5Iiwic2VjdGlvbiJdLCJjb21wYXJpc29uX3BlcmlvZCI6bnVsbCwiZmlsdGVycyI6eyJhcnRpY2xlIjpudWxsLCJjb2RlcyI6WzUyMjJdLCJmYW1pbGllcyI6bnVsbCwiZml0eGVzIjpbOTAwMDA5XSwic2VjdGlvbnMiOm51bGx9LCJtZXRyaWNzIjpbImVycm9ycyIsImFmZmVjdGVkX29jY3VycmVuY2VzIiwicmVwYWlyX29jY3VycmVuY2VzIiwicmVtb3ZlZF9ib2FyZHMiXSwicGVyaW9kIjpudWxsLCJ0b3BfbiI6MTB9LCJydWxlcyI6InF1YWxpdHktcmVwb3J0aW5nLTEiLCJzbmFwc2hvdCI6IjczZDUwZDEwODliNTVjZGE5MTUyYTk0YjQ4Zjg1MTBiZTNhYWIzMzMzNmFmZTYwODc4ZDM0ZjM4ZGYxZDBiYWUifX0",
+        "catalog_context": [
+          {
+            "code": 5222,
+            "code_display": "5222",
+            "description": "CRUCE SISTEMATICO EN EXTERNAS",
+            "active": true,
+            "danger": 3,
+            "family": 52,
+            "family_description": "DEF. GRALES. FOTOIMPRESION",
+            "section": "IN",
+            "section_description": "INSOLAT 5200-5299",
+            "section_mapping_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_quality_evidence",
+      "arguments": "{\"query_ref\":\"eyJjaGVja3N1bSI6IjNkZjRjOWYyNTk1NTQ0YmEwY2U1MzdhMDBmNDk1NjE5YjViMTA1YTk2YTMyZmE1ODExYTU4MjFiZDdhOWU2MDQiLCJwYXlsb2FkIjp7ImtpbmQiOiJxdWFsaXR5X3F1ZXJ5IiwicXVlYXIiOnsiYnJlYWtkb3ducyI6WyJjb2RlIiwiZmFtaWx5Iiwic2VjdGlvbiJdLCJjb21wYXJpc29uX3BlcmlvZCI6bnVsbCwiZmlsdGVycyI6eyJhcnRpY2xlIjpudWxsLCJjb2RlcyI6WzUyMjJdLCJmYW1pbGllcyI6bnVsbCwiZml0eGVzIjpbOTAwMDA5XSwic2VjdGlvbnMiOm51bGx9LCJtZXRyaWNzIjpbImVycm9ycyIsImFmZmVjdGVkX29jY3VycmVuY2VzIiwicmVwYWlyX29jY3VycmVuY2VzIiwicmVtb3ZlZF9ib2FyZHMiXSwicGVyaW9kIjpudWxsLCJ0b3BfbiI6MTB9LCJydWxlcyI6InF1YWxpdHktcmVwb3J0aW5nLTEiLCJzbmFwc2hvdCI6IjczZDUwZDEwODliNTVjZGE5MTUyYTk0YjQ4Zjg1MTBiZTNhYWIzMzMzNmFmZTYwODc4ZDM0ZjM4ZGYxZDBiYWUifX0\",\"selection\":{\"scope\":\"population\",\"side\":\"current\",\"fitxes\":[900009],\"code\":5222,\"family\":null,\"section\":null,\"unassigned_section\":false,\"article\":null,\"month\":null},\"cursor\":null,\"limit\":100}",
+      "result": {
+        "error": "invalid_arguments",
+        "message": "Invalid query reference or cursor"
+      }
+    },
+    {
+      "name": "get_quality_evidence",
+      "arguments": "{\"query_ref\":\"eyJjaGVja3N1bSI6IjNkZjRjOWYyNTk1NTQ0YmEwY2U1MzdhMDBmNDk1NjE5YjViMTA1YTk2YTMyZmE1ODExYTU4MjFiZDdhOWU2MDQiLCJwYXlsb2FkIjp7ImtpbmQiOiJxdWFsaXR5X3F1ZXJ5IiwicXVlYXIiOnsiYnJlYWtkb3ducyI6WyJjb2RlIiwiZmFtaWx5Iiwic2VjdGlvbiJdLCJjb21wYXJpc29uX3BlcmlvZCI6bnVsbCwiZmlsdGVycyI6eyJhcnRpY2xlIjpudWxsLCJjb2RlcyI6WzUyMjJdLCJmYW1pbGllcyI6bnVsbCwiZml0eGVzIjpbOTAwMDA5XSwic2VjdGlvbnMiOm51bGx9LCJtZXRyaWNzIjpbImVycm9ycyIsImFmZmVjdGVkX29jY3VycmVuY2VzIiwicmVwYWlyX29jY3VycmVuY2VzIiwicmVtb3ZlZF9ib2FyZHMiXSwicGVyaW9kIjpudWxsLCJ0b3BfbiI6MTB9LCJydWxlcyI6InF1YWxpdHktcmVwb3J0aW5nLTEiLCJzbmFwc2hvdCI6IjczZDUwZDEwODliNTVjZGE5MTUyYTk0YjQ4Zjg1MTBiZTNhYWIzMzMzNmFmZTYwODc4ZDM0ZjM4ZGYxZDBiYWUifX0\",\"selection\":{\"scope\":\"population\",\"side\":\"current\",\"fitxes\":[900009],\"code\":5222,\"family\":null,\"section\":null,\"unassigned_section\":false,\"article\":null,\"month\":null},\"cursor\":null,\"limit\":500}",
+      "result": {
+        "error": "invalid_arguments",
+        "message": "Invalid query reference or cursor"
+      }
+    }
+  ]
+}

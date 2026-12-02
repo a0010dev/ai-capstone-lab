@@ -1,0 +1,217 @@
+{
+  "dataset_id": "capstone-quality-demo",
+  "schema_version": 1,
+  "source": {
+    "kind": "synthetic",
+    "snapshot_date": "2026-04-02",
+    "description": "Documents inventats en un model lògic del capstone; no és una exportació literal de taules ERP."
+  },
+  "documents": [
+    {
+      "document_id": "OBS-900002-5222",
+      "kind": "observation",
+      "synthetic": true,
+      "created_date": "2026-01-05",
+      "status": "closed",
+      "title": "Configuració d’exposició incorrecta",
+      "text": "Cas sintètic. La revisió del registre d’exposició i del cupó confirma una configuració incorrecta en aquest lot. Dues plaques retirades per 5222.",
+      "cause_status": "documented",
+      "links": [
+        {
+          "fitxa": 900002,
+          "ii": "YZ",
+          "operation": "TV-O02",
+          "defect_code": 5222,
+          "scope": "operation_defect"
+        }
+      ],
+      "related_document_ids": []
+    },
+    {
+      "document_id": "ACP-900002-5222",
+      "kind": "action",
+      "synthetic": true,
+      "created_date": "2026-01-08",
+      "status": "closed",
+      "title": "Verificació dels paràmetres abans de començar",
+      "text": "Cas sintètic. S’ha afegit una comprovació dels paràmetres al full de preparació. Verificació de l’acció completada.",
+      "cause_status": "documented",
+      "links": [
+        {
+          "fitxa": 900002,
+          "ii": "YZ",
+          "operation": "TV-O02",
+          "defect_code": 5222,
+          "scope": "operation_defect"
+        }
+      ],
+      "related_document_ids": [
+        "OBS-900002-5222"
+      ]
+    },
+    {
+      "document_id": "OBS-900005-5222",
+      "kind": "observation",
+      "synthetic": true,
+      "created_date": "2026-02-01",
+      "status": "closed",
+      "title": "Deteriorament local del fotolit",
+      "text": "Cas sintètic. La inspecció del fotolit confirma un deteriorament local en aquest lot. Una placa retirada per 5222. Aquesta causa és diferent de la configuració d’exposició del cas 900002.",
+      "cause_status": "documented",
+      "links": [
+        {
+          "fitxa": 900005,
+          "ii": "YZ",
+          "operation": "TV-O02",
+          "defect_code": 5222,
+          "scope": "operation_defect"
+        }
+      ],
+      "related_document_ids": []
+    },
+    {
+      "document_id": "ACP-900005-5222",
+      "kind": "action",
+      "synthetic": true,
+      "created_date": "2026-02-04",
+      "status": "closed",
+      "title": "Substitució i comprovació del fotolit",
+      "text": "Cas sintètic. Fotolit substituït i comprovació documentada. L’acció consta tancada per a aquesta incidència.",
+      "cause_status": "documented",
+      "links": [
+        {
+          "fitxa": 900005,
+          "ii": "YZ",
+          "operation": "TV-O02",
+          "defect_code": 5222,
+          "scope": "operation_defect"
+        }
+      ],
+      "related_document_ids": [
+        "OBS-900005-5222"
+      ]
+    },
+    {
+      "document_id": "OBS-900009-5222",
+      "kind": "observation",
+      "synthetic": true,
+      "created_date": "2026-03-01",
+      "status": "open",
+      "title": "Creus detectades al TE",
+      "text": "Cas sintètic. Tres afectacions del codi 5222; una reparació i una retirada. La causa d’aquest lot encara no està establerta.",
+      "cause_status": "not_established",
+      "links": [
+        {
+          "fitxa": 900009,
+          "ii": "YZ",
+          "operation": "TV-O02",
+          "defect_code": 5222,
+          "scope": "operation_defect"
+        }
+      ],
+      "related_document_ids": []
+    },
+    {
+      "document_id": "ACP-900009-5222",
+      "kind": "action",
+      "synthetic": true,
+      "created_date": "2026-03-03",
+      "status": "open",
+      "title": "Revisió de fotolit i exposició pendent",
+      "text": "Cas sintètic. Es proposa revisar l’estat del fotolit i els paràmetres d’exposició. Són línies d’investigació, no causes confirmades.",
+      "cause_status": "hypothesis",
+      "links": [
+        {
+          "fitxa": 900009,
+          "ii": "YZ",
+          "operation": "TV-O02",
+          "defect_code": 5222,
+          "scope": "operation_defect"
+        }
+      ],
+      "related_document_ids": [
+        "OBS-900009-5222"
+      ]
+    },
+    {
+      "document_id": "OBS-900014-5242",
+      "kind": "observation",
+      "synthetic": true,
+      "created_date": "2026-03-20",
+      "status": "open",
+      "title": "Reducció de pistes pendent d’investigació",
+      "text": "Cas sintètic. Dues plaques retirades per 5242 i dues per 4131 són quatre plaques diferents. No s’ha documentat la causa arrel del lot.",
+      "cause_status": "not_established",
+      "links": [
+        {
+          "fitxa": 900014,
+          "ii": "YZ",
+          "operation": "TV-O02",
+          "defect_code": 5242,
+          "scope": "operation_defect"
+        }
+      ],
+      "related_document_ids": []
+    },
+    {
+      "document_id": "OBS-900007-8807",
+      "kind": "observation",
+      "synthetic": true,
+      "created_date": "2026-01-31",
+      "status": "closed",
+      "title": "Transferència de retirades internes",
+      "text": "Cas sintètic. Les retirades dels grups 12 i 34 corresponen a una única posició final. L’externa registra una retirada amb 8807; no sumar-hi les dues internes.",
+      "cause_status": "not_established",
+      "links": [
+        {
+          "fitxa": 900007,
+          "ii": "YZ",
+          "operation": "TV-O03",
+          "defect_code": 8807,
+          "scope": "operation_defect"
+        }
+      ],
+      "related_document_ids": []
+    },
+    {
+      "document_id": "OBS-900011-TE",
+      "kind": "observation",
+      "synthetic": true,
+      "created_date": "2026-03-11",
+      "status": "closed",
+      "title": "Repetició parcial del test",
+      "text": "Cas sintètic. Després del primer control de dotze plaques se n’han retestejat dues. Hi ha catorze passades registrades. El document explica l’excés; el càlcul conserva catorze.",
+      "cause_status": "not_established",
+      "links": [
+        {
+          "fitxa": 900011,
+          "ii": "YZ",
+          "operation": "TV-O02",
+          "defect_code": null,
+          "scope": "operation"
+        }
+      ],
+      "related_document_ids": []
+    },
+    {
+      "document_id": "OBS-900016-REPAIRS",
+      "kind": "observation",
+      "synthetic": true,
+      "created_date": "2026-04-01",
+      "status": "closed",
+      "title": "Dos defectes reparats en les mateixes vuit plaques",
+      "text": "Cas sintètic. Vuit de les dotze plaques presenten els dos defectes, 5222 i 5152. S’han reparat tots dos: setze afectacions i setze reparacions, cap retirada. No hi ha identificadors físics de placa en les línies.",
+      "cause_status": "not_established",
+      "links": [
+        {
+          "fitxa": 900016,
+          "ii": "YZ",
+          "operation": "TV-O02",
+          "defect_code": null,
+          "scope": "operation"
+        }
+      ],
+      "related_document_ids": []
+    }
+  ]
+}

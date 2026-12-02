@@ -10,6 +10,8 @@ __pycache__/
 .cache/
 tmp/
 
+est_prog/capstone_reporting/capstone_reporting_package/
+
 # Local implementation snapshots for comparison; do not publish.
 /local-comparisons/
 
@@ -18,3 +20,7 @@ course_repository/
 
 # Logfire credentials and local configuration
 .logfire/
+
+# Local feedback storage and labeling process locks
+/data/user_feedback.sqlite3*
+/submissions/evaluation-q2/**/labels.lock

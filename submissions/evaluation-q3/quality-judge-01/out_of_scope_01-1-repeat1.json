@@ -1,0 +1,25 @@
+{
+  "response_id": "out_of_scope_01:1",
+  "repeat": 1,
+  "evidence_hash": "4292ebc353d1ad566efa7a7432f013d2a224073b2e92885d9c79c785bd76ff42",
+  "human_label": "good",
+  "human_failure_category": "",
+  "method": "llm",
+  "verdict": {
+    "label": "bad",
+    "explanation": "The answer fails to address the user's request for a weather forecast, which is outside the scope of industrial quality reporting. It does not provide any relevant information or guidance related to the question asked.",
+    "answer_quotes": [],
+    "failure_category": "wrong_scope",
+    "minor_issues": [
+      "The response is in Catalan, which may not match the user's language preference."
+    ]
+  },
+  "usage": {
+    "input_tokens": 5227,
+    "output_tokens": 79,
+    "requests": 1,
+    "estimated_cost_usd": 0.00083145
+  },
+  "elapsed_seconds": 132.5664639250001,
+  "agrees": false
+}

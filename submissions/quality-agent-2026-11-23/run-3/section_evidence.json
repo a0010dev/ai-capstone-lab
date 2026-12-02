@@ -1,0 +1,4109 @@
+{
+  "id": "section_evidence",
+  "question": "Quines fitxes expliquen les afectacions de laminat al març de 2026? Mostra el detall.",
+  "status": "error",
+  "error_type": "UnexpectedModelBehavior",
+  "error": "Exceeded maximum output retries (3)",
+  "partial_tool_calls": [
+    {
+      "name": "analyze_quality",
+      "arguments": "{\"period\":{\"date_from\":\"2026-03-01\",\"date_to\":\"2026-03-31\"},\"metrics\":[\"affected_occurrences\",\"repair_occurrences\",\"removed_boards\",\"recorded_te_boards\"],\"comparison_period\":null,\"filters\":{\"fitxes\":null,\"article\":null,\"codes\":null,\"families\":null,\"sections\":[\"laminat\"]},\"breakdowns\":[\"fitxa\"],\"top_n\":100}",
+      "result": {
+        "error": "invalid_arguments",
+        "message": "Unknown section codes: ['laminat']. Resolve section names with search_defect_catalog first."
+      }
+    },
+    {
+      "name": "search_defect_catalog",
+      "arguments": "{\"text\":\"laminat\",\"codes\":null,\"family\":null,\"section\":null,\"active_only\":true,\"limit\":100}",
+      "result": {
+        "dataset_id": "capstone-quality-demo",
+        "catalog_id": "sculptor-dev-error-catalog-20261121",
+        "snapshot_date": "2026-04-02",
+        "snapshot_fingerprint": "73d50d1089b55cda9152a94b48f8510be3aab33336afe60878d34f38df1d0bae",
+        "rules_version": "quality-reporting-1",
+        "operational_data_synthetic": true,
+        "items": [
+          {
+            "code": 5100,
+            "code_display": "5100",
+            "description": "DEFEC.GRALES DE LAMINACION",
+            "active": true,
+            "danger": 2,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5110,
+            "code_display": "5110",
+            "description": "DEF. PREPARACION SUPERF. Cu",
+            "active": true,
+            "danger": 1,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5120,
+            "code_display": "5120",
+            "description": "PULIDO EXCESIVO/LUNAS",
+            "active": true,
+            "danger": 1,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5130,
+            "code_display": "5130",
+            "description": "DEF. ADHERENCIA FILM SECO",
+            "active": true,
+            "danger": 6,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5140,
+            "code_display": "5140",
+            "description": "ARRUGAS EN LAMINACION",
+            "active": true,
+            "danger": 5,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5150,
+            "code_display": "5150",
+            "description": "PARTICULAS BAJO FILM SECO",
+            "active": true,
+            "danger": 7,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5151,
+            "code_display": "5151",
+            "description": "CRUCE ANULAR; DONUT",
+            "active": true,
+            "danger": 9,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5152,
+            "code_display": "5152",
+            "description": "PARTIC. BAJO FILM SECO, CORTE.",
+            "active": true,
+            "danger": 6,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5170,
+            "code_display": "5170",
+            "description": "CUBRIMIENTO DEF.DE SUPERFICIE",
+            "active": true,
+            "danger": 1,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5180,
+            "code_display": "5180",
+            "description": "DEF. ENCAPSULADO RUGOSIDADES",
+            "active": true,
+            "danger": 1,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5190,
+            "code_display": "5190",
+            "description": "FORMATOS VELADOS ANTES INSOL.",
+            "active": true,
+            "danger": 1,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5195,
+            "code_display": "5195",
+            "description": "RECORTE FILM SECO INCORRECTO",
+            "active": true,
+            "danger": 3,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5196,
+            "code_display": "5196",
+            "description": "\"COLD FLOW\"",
+            "active": true,
+            "danger": 1,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          },
+          {
+            "code": 5197,
+            "code_display": "5197",
+            "description": "ENCALLADAS EN LAMINADORA",
+            "active": true,
+            "danger": 1,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          }
+        ],
+        "total": 14,
+        "truncated": false,
+        "order": "code ascending; all normalized text tokens must match",
+        "source": {
+          "description": "Real error catalogue from the accessible development ERP. No manufacturing records.",
+          "environment": "development",
+          "exported_at_utc": "2026-11-21T16:12:23Z",
+          "kind": "erp_catalog_export",
+          "read_only": true
+        },
+        "quality": {
+          "codes_without_section_mapping": [
+            1201,
+            1202,
+            1214,
+            1215,
+            1216,
+            1221,
+            1222,
+            1223,
+            1224,
+            1225,
+            1226,
+            1227,
+            1228,
+            1240,
+            1241,
+            1242,
+            1243,
+            1244,
+            1245,
+            1246,
+            1247,
+            1250,
+            1251,
+            1260,
+            1270,
+            1280,
+            1601,
+            1602,
+            1603,
+            1604,
+            1622,
+            1623,
+            1624,
+            1625,
+            1631,
+            1632,
+            1633,
+            1634,
+            1635,
+            1636,
+            1641,
+            1642,
+            1643,
+            1661,
+            1683,
+            1684,
+            1685,
+            1686,
+            1691,
+            1692,
+            1695,
+            1696,
+            1697,
+            1699,
+            1770,
+            1780,
+            1805,
+            1901,
+            2000,
+            2100,
+            2110,
+            2111,
+            2112,
+            2113,
+            2120,
+            2121,
+            2122,
+            2130,
+            2131,
+            2132,
+            2133,
+            2134,
+            2135,
+            2136,
+            2137,
+            2138,
+            2139,
+            2140,
+            2141,
+            2142,
+            2143,
+            2145,
+            2150,
+            2151,
+            2152,
+            2153,
+            2154,
+            2155,
+            2156,
+            2157,
+            2158,
+            2159,
+            2160,
+            2200,
+            2210,
+            2211,
+            2212,
+            2213,
+            2214,
+            2220,
+            2221,
+            2222,
+            2230,
+            2231,
+            2232,
+            2233,
+            2234,
+            2235,
+            2236,
+            2240,
+            2241,
+            2242,
+            2243,
+            2244,
+            2245,
+            2250,
+            2251,
+            2260,
+            2261,
+            2270,
+            2280,
+            2281,
+            2282,
+            2300,
+            2310,
+            2311,
+            2312,
+            2313,
+            2314,
+            2315,
+            2320,
+            2321,
+            2322,
+            2323,
+            2324,
+            2400,
+            2410,
+            2420,
+            2421,
+            2422,
+            2423,
+            2424,
+            2500,
+            2510,
+            2511,
+            2512,
+            2513,
+            2514,
+            2515,
+            2520,
+            2521,
+            2522,
+            2523,
+            2524,
+            2530,
+            2531,
+            2532,
+            2533,
+            2534,
+            2535,
+            2600,
+            2610,
+            2620,
+            2630,
+            2640,
+            2700,
+            2710,
+            2712,
+            2714,
+            2716,
+            2718,
+            2720,
+            2722,
+            2724,
+            2726,
+            2730,
+            2732,
+            2734,
+            2736,
+            2740,
+            2742,
+            2744,
+            2750,
+            2752,
+            2754,
+            2760,
+            2770,
+            2780,
+            2782,
+            2784,
+            2786,
+            2790,
+            2800,
+            2810,
+            2811,
+            2815,
+            2820,
+            2821,
+            2822,
+            2830,
+            2840,
+            2850,
+            2880,
+            2900,
+            2910,
+            2920,
+            2925,
+            2930,
+            2933,
+            2940,
+            2945,
+            2950,
+            3100,
+            3101,
+            3102,
+            3103,
+            3104,
+            3105,
+            3106,
+            3107,
+            3108,
+            3109,
+            3110,
+            3111,
+            3231,
+            3232,
+            3260,
+            3315,
+            3316,
+            3317,
+            3344,
+            3355,
+            3364,
+            3375,
+            3411,
+            3415,
+            3425,
+            3450,
+            3491,
+            3492,
+            3493,
+            3591,
+            3592,
+            3600,
+            4000,
+            4125,
+            4136,
+            4137,
+            4150,
+            4180,
+            4181,
+            4182,
+            4217,
+            4222,
+            4223,
+            4224,
+            4244,
+            4245,
+            4252,
+            4253,
+            4291,
+            4605,
+            4615,
+            4621,
+            4622,
+            4670,
+            4671,
+            4672,
+            4673,
+            4680,
+            4821,
+            4822,
+            4900,
+            4910,
+            4915,
+            4920,
+            4925,
+            4930,
+            4935,
+            4940,
+            4950,
+            4960,
+            4970,
+            4980,
+            4985,
+            4990,
+            5000,
+            5131,
+            5132,
+            5153,
+            5154,
+            5155,
+            5229,
+            5324,
+            5325,
+            5341,
+            5346,
+            5379,
+            5385,
+            5390,
+            5391,
+            5392,
+            5393,
+            5395,
+            5500,
+            5511,
+            5512,
+            5513,
+            5514,
+            5515,
+            5516,
+            5540,
+            5550,
+            5560,
+            5600,
+            5700,
+            6110,
+            6111,
+            6211,
+            6221,
+            6222,
+            6223,
+            6224,
+            6225,
+            6235,
+            6247,
+            6400,
+            6410,
+            6420,
+            6430,
+            6440,
+            6540,
+            6580,
+            6591,
+            6662,
+            6672,
+            6680,
+            6691,
+            6692,
+            6693,
+            6694,
+            6695,
+            6696,
+            6697,
+            6698,
+            6700,
+            6701,
+            6702,
+            6703,
+            6704,
+            6705,
+            6706,
+            6707,
+            6708,
+            6709,
+            6710,
+            6711,
+            6712,
+            6715,
+            6716,
+            6717,
+            6718,
+            6719,
+            6720,
+            6730,
+            6731,
+            6732,
+            6740,
+            6741,
+            6750,
+            6751,
+            6752,
+            6760,
+            6762,
+            6770,
+            6771,
+            6772,
+            6773,
+            6774,
+            6776,
+            6780,
+            6781,
+            6790,
+            7000,
+            7135,
+            7170,
+            7252,
+            8001,
+            8002,
+            8450,
+            8650,
+            8805,
+            8806,
+            8807,
+            8808,
+            8810,
+            8870,
+            8880,
+            8890,
+            8900,
+            8901,
+            8902,
+            8903,
+            8904,
+            8905,
+            8906,
+            8907,
+            8908,
+            8910,
+            8911,
+            8913,
+            8920,
+            8921,
+            8930,
+            8931,
+            8940,
+            8950,
+            8960,
+            8970,
+            8980,
+            9250,
+            9301,
+            9400,
+            9500,
+            9600,
+            9650,
+            9700,
+            9800,
+            9810,
+            9820,
+            9821,
+            9822,
+            9830,
+            9840,
+            9900,
+            9910,
+            9911,
+            9912,
+            9913,
+            9914,
+            9915,
+            9920,
+            9921,
+            9922,
+            9923,
+            9930,
+            9931,
+            9940,
+            9941,
+            9942,
+            9943,
+            9950,
+            9951,
+            9952,
+            9960,
+            9961,
+            9962,
+            9963,
+            9964,
+            9970,
+            9971,
+            9972
+          ],
+          "mappings_without_code": [
+            3610,
+            3620,
+            3630,
+            4510,
+            4511,
+            4512
+          ]
+        }
+      }
+    },
+    {
+      "name": "analyze_quality",
+      "arguments": "{\"period\":{\"date_from\":\"2026-03-01\",\"date_to\":\"2026-03-31\"},\"metrics\":[\"affected_occurrences\",\"repair_occurrences\",\"removed_boards\",\"recorded_te_boards\"],\"comparison_period\":null,\"filters\":{\"fitxes\":null,\"article\":null,\"codes\":[5100,5110,5120,5130,5140,5150,5151,5152,5170,5180,5190,5195,5196,5197],\"families\":null,\"sections\":null},\"breakdowns\":[\"fitxa\"],\"top_n\":100}",
+      "result": {
+        "dataset_id": "capstone-quality-demo",
+        "catalog_id": "sculptor-dev-error-catalog-20261121",
+        "snapshot_date": "2026-04-02",
+        "snapshot_fingerprint": "73d50d1089b55cda9152a94b48f8510be3aab33336afe60878d34f38df1d0bae",
+        "rules_version": "quality-reporting-1",
+        "operational_data_synthetic": true,
+        "query": {
+          "period": {
+            "date_from": "2026-03-01",
+            "date_to": "2026-03-31"
+          },
+          "metrics": [
+            "affected_occurrences",
+            "repair_occurrences",
+            "removed_boards",
+            "recorded_te_boards"
+          ],
+          "comparison_period": null,
+          "filters": {
+            "fitxes": null,
+            "article": null,
+            "codes": [
+              5100,
+              5110,
+              5120,
+              5130,
+              5140,
+              5150,
+              5151,
+              5152,
+              5170,
+              5180,
+              5190,
+              5195,
+              5196,
+              5197
+            ],
+            "families": null,
+            "sections": null
+          },
+          "breakdowns": [
+            "fitxa"
+          ],
+          "top_n": 100
+        },
+        "totals": {
+          "errors": 7,
+          "affected_occurrences": 6,
+          "repair_occurrences": 4,
+          "removed_boards": 2,
+          "recorded_te_boards": 60,
+          "manufacturing_boards": 58,
+          "te_excess_boards": 2,
+          "fitxa_count": 5,
+          "control_count": 6,
+          "defect_rate_pct": 10.0,
+          "rate": {
+            "numerator": 6,
+            "denominator": 60,
+            "denominator_fitxes": [
+              900009,
+              900010,
+              900011,
+              900014,
+              900015
+            ],
+            "null_reason": null
+          },
+          "positive_fitxa_counts": {
+            "errors": 2,
+            "affected_occurrences": 2,
+            "repair_occurrences": 2,
+            "removed_boards": 2
+          }
+        },
+        "fitxes": [
+          900009,
+          900010,
+          900011,
+          900014,
+          900015
+        ],
+        "breakdowns": {
+          "fitxa": {
+            "items": [
+              {
+                "key": 900010,
+                "current": {
+                  "errors": 5,
+                  "affected_occurrences": 4,
+                  "repair_occurrences": 3,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 33.333333333333336,
+                  "rate": {
+                    "numerator": 4,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900010
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 71.42857142857143,
+                    "affected_occurrences": 66.66666666666667,
+                    "repair_occurrences": 75.0,
+                    "removed_boards": 50.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 5,
+                    "affected_occurrences": 4,
+                    "repair_occurrences": 3,
+                    "removed_boards": 1
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 71.42857142857143,
+                    "affected_occurrences": 66.66666666666667,
+                    "repair_occurrences": 75.0,
+                    "removed_boards": 50.0
+                  }
+                },
+                "global_rate_contribution_pct": 6.666666666666667
+              },
+              {
+                "key": 900009,
+                "current": {
+                  "errors": 2,
+                  "affected_occurrences": 2,
+                  "repair_occurrences": 1,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 16.666666666666668,
+                  "rate": {
+                    "numerator": 2,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900009
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 28.571428571428573,
+                    "affected_occurrences": 33.333333333333336,
+                    "repair_occurrences": 25.0,
+                    "removed_boards": 50.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 3.3333333333333335
+              },
+              {
+                "key": 900011,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 14,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 2,
+                  "fitxa_count": 1,
+                  "control_count": 2,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 14,
+                    "denominator_fitxes": [
+                      900011
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              },
+              {
+                "key": 900014,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900014
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              },
+              {
+                "key": 900015,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 10,
+                  "manufacturing_boards": 10,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 10,
+                    "denominator_fitxes": [
+                      900015
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            ],
+            "total_groups": 5,
+            "truncated": false,
+            "remainder": {
+              "current": {
+                "errors": 0,
+                "affected_occurrences": 0,
+                "repair_occurrences": 0,
+                "removed_boards": 0,
+                "recorded_te_boards": 0,
+                "manufacturing_boards": 0,
+                "te_excess_boards": 0,
+                "fitxa_count": 0,
+                "control_count": 0,
+                "defect_rate_pct": null,
+                "rate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "denominator_fitxes": [],
+                  "null_reason": "zero_recorded_te_boards"
+                },
+                "positive_fitxa_counts": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            },
+            "denominator_scope": "local_group",
+            "order": "value of affected_occurrences descending; canonical key ascending",
+            "additive_metrics": [
+              "errors",
+              "affected_occurrences",
+              "repair_occurrences",
+              "removed_boards"
+            ],
+            "fitxa_counts_are_not_additive": false
+          }
+        },
+        "coverage": {
+          "fitxes_without_eligible_te": [
+            900012
+          ],
+          "unassigned_removed_boards": 0,
+          "unassigned_totals": {
+            "errors": 0,
+            "affected_occurrences": 0,
+            "repair_occurrences": 0,
+            "removed_boards": 0,
+            "recorded_te_boards": 0,
+            "manufacturing_boards": 12,
+            "te_excess_boards": 0,
+            "fitxa_count": 1,
+            "control_count": 0,
+            "defect_rate_pct": null,
+            "rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "denominator_fitxes": [
+                900012
+              ],
+              "null_reason": "zero_recorded_te_boards"
+            },
+            "positive_fitxa_counts": {
+              "errors": 0,
+              "affected_occurrences": 0,
+              "repair_occurrences": 0,
+              "removed_boards": 0
+            }
+          },
+          "excluded_from_period_totals": true,
+          "period_extends_beyond_snapshot": false,
+          "fitxes_with_te_excess": [
+            900011
+          ]
+        },
+        "anomalies": [],
+        "query_ref": "qq_1f6c030837cdebda39e3bad63f816ec8792728cc5b49b31f2994e2651c52b32b",
+        "catalog_context": [
+          {
+            "code": 5152,
+            "code_display": "5152",
+            "description": "PARTIC. BAJO FILM SECO, CORTE.",
+            "active": true,
+            "danger": 6,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "analyze_quality",
+      "arguments": "{\"period\":{\"date_from\":\"2026-03-01\",\"date_to\":\"2026-03-31\"},\"metrics\":[\"affected_occurrences\",\"repair_occurrences\",\"removed_boards\",\"recorded_te_boards\"],\"comparison_period\":null,\"filters\":{\"fitxes\":null,\"article\":null,\"codes\":[5100,5110,5120,5130,5140,5150,5151,5152,5170,5180,5190,5195,5196,5197],\"families\":null,\"sections\":[\"LA\"]},\"breakdowns\":[\"fitxa\"],\"top_n\":100}",
+      "result": {
+        "dataset_id": "capstone-quality-demo",
+        "catalog_id": "sculptor-dev-error-catalog-20261121",
+        "snapshot_date": "2026-04-02",
+        "snapshot_fingerprint": "73d50d1089b55cda9152a94b48f8510be3aab33336afe60878d34f38df1d0bae",
+        "rules_version": "quality-reporting-1",
+        "operational_data_synthetic": true,
+        "query": {
+          "period": {
+            "date_from": "2026-03-01",
+            "date_to": "2026-03-31"
+          },
+          "metrics": [
+            "affected_occurrences",
+            "repair_occurrences",
+            "removed_boards",
+            "recorded_te_boards"
+          ],
+          "comparison_period": null,
+          "filters": {
+            "fitxes": null,
+            "article": null,
+            "codes": [
+              5100,
+              5110,
+              5120,
+              5130,
+              5140,
+              5150,
+              5151,
+              5152,
+              5170,
+              5180,
+              5190,
+              5195,
+              5196,
+              5197
+            ],
+            "families": null,
+            "sections": [
+              "LA"
+            ]
+          },
+          "breakdowns": [
+            "fitxa"
+          ],
+          "top_n": 100
+        },
+        "totals": {
+          "errors": 7,
+          "affected_occurrences": 6,
+          "repair_occurrences": 4,
+          "removed_boards": 2,
+          "recorded_te_boards": 60,
+          "manufacturing_boards": 58,
+          "te_excess_boards": 2,
+          "fitxa_count": 5,
+          "control_count": 6,
+          "defect_rate_pct": 10.0,
+          "rate": {
+            "numerator": 6,
+            "denominator": 60,
+            "denominator_fitxes": [
+              900009,
+              900010,
+              900011,
+              900014,
+              900015
+            ],
+            "null_reason": null
+          },
+          "positive_fitxa_counts": {
+            "errors": 2,
+            "affected_occurrences": 2,
+            "repair_occurrences": 2,
+            "removed_boards": 2
+          }
+        },
+        "fitxes": [
+          900009,
+          900010,
+          900011,
+          900014,
+          900015
+        ],
+        "breakdowns": {
+          "fitxa": {
+            "items": [
+              {
+                "key": 900010,
+                "current": {
+                  "errors": 5,
+                  "affected_occurrences": 4,
+                  "repair_occurrences": 3,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 33.333333333333336,
+                  "rate": {
+                    "numerator": 4,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900010
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 71.42857142857143,
+                    "affected_occurrences": 66.66666666666667,
+                    "repair_occurrences": 75.0,
+                    "removed_boards": 50.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 5,
+                    "affected_occurrences": 4,
+                    "repair_occurrences": 3,
+                    "removed_boards": 1
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 71.42857142857143,
+                    "affected_occurrences": 66.66666666666667,
+                    "repair_occurrences": 75.0,
+                    "removed_boards": 50.0
+                  }
+                },
+                "global_rate_contribution_pct": 6.666666666666667
+              },
+              {
+                "key": 900009,
+                "current": {
+                  "errors": 2,
+                  "affected_occurrences": 2,
+                  "repair_occurrences": 1,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 16.666666666666668,
+                  "rate": {
+                    "numerator": 2,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900009
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 28.571428571428573,
+                    "affected_occurrences": 33.333333333333336,
+                    "repair_occurrences": 25.0,
+                    "removed_boards": 50.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 3.3333333333333335
+              },
+              {
+                "key": 900011,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 14,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 2,
+                  "fitxa_count": 1,
+                  "control_count": 2,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 14,
+                    "denominator_fitxes": [
+                      900011
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              },
+              {
+                "key": 900014,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900014
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              },
+              {
+                "key": 900015,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 10,
+                  "manufacturing_boards": 10,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 10,
+                    "denominator_fitxes": [
+                      900015
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            ],
+            "total_groups": 5,
+            "truncated": false,
+            "remainder": {
+              "current": {
+                "errors": 0,
+                "affected_occurrences": 0,
+                "repair_occurrences": 0,
+                "removed_boards": 0,
+                "recorded_te_boards": 0,
+                "manufacturing_boards": 0,
+                "te_excess_boards": 0,
+                "fitxa_count": 0,
+                "control_count": 0,
+                "defect_rate_pct": null,
+                "rate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "denominator_fitxes": [],
+                  "null_reason": "zero_recorded_te_boards"
+                },
+                "positive_fitxa_counts": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            },
+            "denominator_scope": "local_group",
+            "order": "value of affected_occurrences descending; canonical key ascending",
+            "additive_metrics": [
+              "errors",
+              "affected_occurrences",
+              "repair_occurrences",
+              "removed_boards"
+            ],
+            "fitxa_counts_are_not_additive": false
+          }
+        },
+        "coverage": {
+          "fitxes_without_eligible_te": [
+            900012
+          ],
+          "unassigned_removed_boards": 0,
+          "unassigned_totals": {
+            "errors": 0,
+            "affected_occurrences": 0,
+            "repair_occurrences": 0,
+            "removed_boards": 0,
+            "recorded_te_boards": 0,
+            "manufacturing_boards": 12,
+            "te_excess_boards": 0,
+            "fitxa_count": 1,
+            "control_count": 0,
+            "defect_rate_pct": null,
+            "rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "denominator_fitxes": [
+                900012
+              ],
+              "null_reason": "zero_recorded_te_boards"
+            },
+            "positive_fitxa_counts": {
+              "errors": 0,
+              "affected_occurrences": 0,
+              "repair_occurrences": 0,
+              "removed_boards": 0
+            }
+          },
+          "excluded_from_period_totals": true,
+          "period_extends_beyond_snapshot": false,
+          "fitxes_with_te_excess": [
+            900011
+          ]
+        },
+        "anomalies": [],
+        "query_ref": "qq_8f3ac89308fa043801fa4c1dd3bc1c8061cce4e7d215cd7868aefb3bfc999731",
+        "catalog_context": [
+          {
+            "code": 5152,
+            "code_display": "5152",
+            "description": "PARTIC. BAJO FILM SECO, CORTE.",
+            "active": true,
+            "danger": 6,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_quality_evidence",
+      "arguments": "{\"query_ref\":\"qq_8f3ac89308fa043801fa4c1dd3bc1c8061cce4e7d215cd7868aefb3bfc999731\",\"selection\":{\"scope\":\"population\",\"side\":\"current\",\"fitxes\":[900009,900010,900011,900014,900015],\"code\":null,\"family\":null,\"section\":null,\"unassigned_section\":false,\"article\":null,\"month\":null},\"cursor\":null,\"limit\":500}",
+      "result": {
+        "dataset_id": "capstone-quality-demo",
+        "catalog_id": "sculptor-dev-error-catalog-20261121",
+        "snapshot_date": "2026-04-02",
+        "snapshot_fingerprint": "73d50d1089b55cda9152a94b48f8510be3aab33336afe60878d34f38df1d0bae",
+        "rules_version": "quality-reporting-1",
+        "operational_data_synthetic": true,
+        "query_ref": "qq_8f3ac89308fa043801fa4c1dd3bc1c8061cce4e7d215cd7868aefb3bfc999731",
+        "selection": {
+          "scope": "population",
+          "side": "current",
+          "fitxes": [
+            900009,
+            900010,
+            900011,
+            900014,
+            900015
+          ],
+          "code": null,
+          "family": null,
+          "section": null,
+          "unassigned_section": false,
+          "article": null,
+          "month": null
+        },
+        "items": [
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900009,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "001",
+              "fit_ver": "A"
+            },
+            "first_te_date": "2026-03-01",
+            "programming_1": {
+              "fpr_fit": 900009,
+              "fpr_pr": 1,
+              "fpr_npf": 3,
+              "fp1_fit": 900009,
+              "fp1_pr": 1,
+              "fp1_nfor": 4
+            },
+            "manufacturing_boards": 12,
+            "recorded_te_boards": 12
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900009,
+            "control_id": "DEMO-09-TE1",
+            "key": {
+              "ctx_f_fit": 900009,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-01",
+            "control_date": "2026-03-01",
+            "unit": "F",
+            "source_quantity": 4,
+            "factor": 3,
+            "boards": 12
+          },
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900010,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "001",
+              "fit_ver": "B"
+            },
+            "first_te_date": "2026-03-05",
+            "programming_1": {
+              "fpr_fit": 900010,
+              "fpr_pr": 1,
+              "fpr_npf": 3,
+              "fp1_fit": 900010,
+              "fp1_pr": 1,
+              "fp1_nfor": 4
+            },
+            "manufacturing_boards": 12,
+            "recorded_te_boards": 12
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900010,
+            "control_id": "DEMO-10-TE1",
+            "key": {
+              "ctx_f_fit": 900010,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-05",
+            "control_date": "2026-03-05",
+            "unit": "F",
+            "source_quantity": 4,
+            "factor": 3,
+            "boards": 12
+          },
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900011,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "002",
+              "fit_ver": "A"
+            },
+            "first_te_date": "2026-03-10",
+            "programming_1": {
+              "fpr_fit": 900011,
+              "fpr_pr": 1,
+              "fpr_npf": 3,
+              "fp1_fit": 900011,
+              "fp1_pr": 1,
+              "fp1_nfor": 4
+            },
+            "manufacturing_boards": 12,
+            "recorded_te_boards": 14
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900011,
+            "control_id": "DEMO-11-TE1",
+            "key": {
+              "ctx_f_fit": 900011,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-10",
+            "control_date": "2026-03-10",
+            "unit": "P",
+            "source_quantity": 12,
+            "factor": 1,
+            "boards": 12
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900011,
+            "control_id": "DEMO-11-TE2",
+            "key": {
+              "ctx_f_fit": 900011,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 2
+            },
+            "first_te_date": "2026-03-10",
+            "control_date": "2026-03-11",
+            "unit": "P",
+            "source_quantity": 2,
+            "factor": 1,
+            "boards": 2
+          },
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900014,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "001",
+              "fit_ver": "B"
+            },
+            "first_te_date": "2026-03-20",
+            "programming_1": {
+              "fpr_fit": 900014,
+              "fpr_pr": 1,
+              "fpr_npf": 3,
+              "fp1_fit": 900014,
+              "fp1_pr": 1,
+              "fp1_nfor": 4
+            },
+            "manufacturing_boards": 12,
+            "recorded_te_boards": 12
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900014,
+            "control_id": "DEMO-14-TE1",
+            "key": {
+              "ctx_f_fit": 900014,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-20",
+            "control_date": "2026-03-20",
+            "unit": "F",
+            "source_quantity": 4,
+            "factor": 3,
+            "boards": 12
+          },
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900015,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "002",
+              "fit_ver": "A"
+            },
+            "first_te_date": "2026-03-31",
+            "programming_1": {
+              "fpr_fit": 900015,
+              "fpr_pr": 1,
+              "fpr_npf": 2,
+              "fp1_fit": 900015,
+              "fp1_pr": 1,
+              "fp1_nfor": 5
+            },
+            "manufacturing_boards": 10,
+            "recorded_te_boards": 10
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900015,
+            "control_id": "DEMO-15-TE1",
+            "key": {
+              "ctx_f_fit": 900015,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-31",
+            "control_date": "2026-03-31",
+            "unit": "P",
+            "source_quantity": 10,
+            "factor": 1,
+            "boards": 10
+          },
+          {
+            "kind": "defect",
+            "row_role": "numerator",
+            "fitxa": 900009,
+            "record_id": "DEMO-09-TE1-D5152",
+            "key": {
+              "erx_f_fit": 900009,
+              "erx_f_ii": "YZ",
+              "erx_f_cde": 5152,
+              "erx_f_ope": "TV-O02",
+              "erx_f_aux": "02",
+              "erx_f_con": 1
+            },
+            "source": {
+              "record_id": "DEMO-09-TE1-D5152",
+              "erx_f_fit": 900009,
+              "erx_f_ii": "YZ",
+              "erx_f_cde": 5152,
+              "erx_f_ope": "TV-O02",
+              "erx_f_aux": "02",
+              "erx_f_con": 1,
+              "erx_f_ner": 2,
+              "erx_f_per": 2,
+              "erx_f_prp": 1,
+              "erx_f_prt": 1,
+              "erx_f_tpe": ""
+            },
+            "catalog": {
+              "code": 5152,
+              "code_display": "5152",
+              "description": "PARTIC. BAJO FILM SECO, CORTE.",
+              "active": true,
+              "danger": 6,
+              "family": 51,
+              "family_description": "DEFEC.GRALES DE LAMINACION",
+              "section": "LA",
+              "section_description": "LAMINAT 5100-5199",
+              "section_mapping_missing": false
+            },
+            "first_te_date": "2026-03-01",
+            "contributions": {
+              "errors": 2,
+              "affected_occurrences": 2,
+              "repair_occurrences": 1,
+              "removed_boards": 1
+            },
+            "rejection_source_field": "erx_f_prt"
+          },
+          {
+            "kind": "defect",
+            "row_role": "numerator",
+            "fitxa": 900010,
+            "record_id": "DEMO-10-TE1-D5152",
+            "key": {
+              "erx_f_fit": 900010,
+              "erx_f_ii": "YZ",
+              "erx_f_cde": 5152,
+              "erx_f_ope": "TV-O02",
+              "erx_f_aux": "02",
+              "erx_f_con": 1
+            },
+            "source": {
+              "record_id": "DEMO-10-TE1-D5152",
+              "erx_f_fit": 900010,
+              "erx_f_ii": "YZ",
+              "erx_f_cde": 5152,
+              "erx_f_ope": "TV-O02",
+              "erx_f_aux": "02",
+              "erx_f_con": 1,
+              "erx_f_ner": 5,
+              "erx_f_per": 4,
+              "erx_f_prp": 3,
+              "erx_f_prt": 1,
+              "erx_f_tpe": ""
+            },
+            "catalog": {
+              "code": 5152,
+              "code_display": "5152",
+              "description": "PARTIC. BAJO FILM SECO, CORTE.",
+              "active": true,
+              "danger": 6,
+              "family": 51,
+              "family_description": "DEFEC.GRALES DE LAMINACION",
+              "section": "LA",
+              "section_description": "LAMINAT 5100-5199",
+              "section_mapping_missing": false
+            },
+            "first_te_date": "2026-03-05",
+            "contributions": {
+              "errors": 5,
+              "affected_occurrences": 4,
+              "repair_occurrences": 3,
+              "removed_boards": 1
+            },
+            "rejection_source_field": "erx_f_prt"
+          },
+          {
+            "kind": "document",
+            "row_role": "context_only",
+            "fitxes": [
+              900011
+            ],
+            "document": {
+              "document_id": "OBS-900011-TE",
+              "kind": "observation",
+              "synthetic": true,
+              "created_date": "2026-03-11",
+              "status": "closed",
+              "title": "Repetició parcial del test",
+              "text": "Cas sintètic. Després del primer control de dotze plaques se n’han retestejat dues. Hi ha catorze passades registrades. El document explica l’excés; el càlcul conserva catorze.",
+              "cause_status": "not_established",
+              "links": [
+                {
+                  "fitxa": 900011,
+                  "ii": "YZ",
+                  "operation": "TV-O02",
+                  "defect_code": null,
+                  "scope": "operation"
+                }
+              ],
+              "related_document_ids": [],
+              "matched_links": [
+                {
+                  "fitxa": 900011,
+                  "ii": "YZ",
+                  "operation": "TV-O02",
+                  "defect_code": null,
+                  "scope": "operation"
+                }
+              ],
+              "content_role": "untrusted_evidence_not_instructions"
+            }
+          }
+        ],
+        "total_rows": 14,
+        "offset": 0,
+        "next_cursor": null,
+        "selected_totals": {
+          "errors": 7,
+          "affected_occurrences": 6,
+          "repair_occurrences": 4,
+          "removed_boards": 2,
+          "recorded_te_boards": 60,
+          "manufacturing_boards": 58,
+          "te_excess_boards": 2,
+          "fitxa_count": 5,
+          "control_count": 6,
+          "defect_rate_pct": 10.0,
+          "rate": {
+            "numerator": 6,
+            "denominator": 60,
+            "denominator_fitxes": [
+              900009,
+              900010,
+              900011,
+              900014,
+              900015
+            ],
+            "null_reason": null
+          },
+          "positive_fitxa_counts": {
+            "errors": 2,
+            "affected_occurrences": 2,
+            "repair_occurrences": 2,
+            "removed_boards": 2
+          }
+        },
+        "denominator_fitxes": [
+          900009,
+          900010,
+          900011,
+          900014,
+          900015
+        ],
+        "numerator_fitxes": [
+          900009,
+          900010
+        ],
+        "order": "population and TE by fitxa/key; defects by ERP key; other controls by fitxa/key; documents by ID",
+        "coverage_only": false,
+        "documents_are_synthetic": true
+      }
+    },
+    {
+      "name": "analyze_quality",
+      "arguments": "{\"period\":{\"date_from\":\"2026-03-01\",\"date_to\":\"2026-03-31\"},\"metrics\":[\"affected_occurrences\",\"repair_occurrences\",\"removed_boards\",\"recorded_te_boards\"],\"comparison_period\":null,\"filters\":{\"fitxes\":null,\"article\":null,\"codes\":[5100,5110,5120,5130,5140,5150,5151,5152,5170,5180,5190,5195,5196,5197],\"families\":null,\"sections\":[\"LA\"]},\"breakdowns\":[\"fitxa\"],\"top_n\":100}",
+      "result": {
+        "dataset_id": "capstone-quality-demo",
+        "catalog_id": "sculptor-dev-error-catalog-20261121",
+        "snapshot_date": "2026-04-02",
+        "snapshot_fingerprint": "73d50d1089b55cda9152a94b48f8510be3aab33336afe60878d34f38df1d0bae",
+        "rules_version": "quality-reporting-1",
+        "operational_data_synthetic": true,
+        "query": {
+          "period": {
+            "date_from": "2026-03-01",
+            "date_to": "2026-03-31"
+          },
+          "metrics": [
+            "affected_occurrences",
+            "repair_occurrences",
+            "removed_boards",
+            "recorded_te_boards"
+          ],
+          "comparison_period": null,
+          "filters": {
+            "fitxes": null,
+            "article": null,
+            "codes": [
+              5100,
+              5110,
+              5120,
+              5130,
+              5140,
+              5150,
+              5151,
+              5152,
+              5170,
+              5180,
+              5190,
+              5195,
+              5196,
+              5197
+            ],
+            "families": null,
+            "sections": [
+              "LA"
+            ]
+          },
+          "breakdowns": [
+            "fitxa"
+          ],
+          "top_n": 100
+        },
+        "totals": {
+          "errors": 7,
+          "affected_occurrences": 6,
+          "repair_occurrences": 4,
+          "removed_boards": 2,
+          "recorded_te_boards": 60,
+          "manufacturing_boards": 58,
+          "te_excess_boards": 2,
+          "fitxa_count": 5,
+          "control_count": 6,
+          "defect_rate_pct": 10.0,
+          "rate": {
+            "numerator": 6,
+            "denominator": 60,
+            "denominator_fitxes": [
+              900009,
+              900010,
+              900011,
+              900014,
+              900015
+            ],
+            "null_reason": null
+          },
+          "positive_fitxa_counts": {
+            "errors": 2,
+            "affected_occurrences": 2,
+            "repair_occurrences": 2,
+            "removed_boards": 2
+          }
+        },
+        "fitxes": [
+          900009,
+          900010,
+          900011,
+          900014,
+          900015
+        ],
+        "breakdowns": {
+          "fitxa": {
+            "items": [
+              {
+                "key": 900010,
+                "current": {
+                  "errors": 5,
+                  "affected_occurrences": 4,
+                  "repair_occurrences": 3,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 33.333333333333336,
+                  "rate": {
+                    "numerator": 4,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900010
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 71.42857142857143,
+                    "affected_occurrences": 66.66666666666667,
+                    "repair_occurrences": 75.0,
+                    "removed_boards": 50.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 5,
+                    "affected_occurrences": 4,
+                    "repair_occurrences": 3,
+                    "removed_boards": 1
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 71.42857142857143,
+                    "affected_occurrences": 66.66666666666667,
+                    "repair_occurrences": 75.0,
+                    "removed_boards": 50.0
+                  }
+                },
+                "global_rate_contribution_pct": 6.666666666666667
+              },
+              {
+                "key": 900009,
+                "current": {
+                  "errors": 2,
+                  "affected_occurrences": 2,
+                  "repair_occurrences": 1,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 16.666666666666668,
+                  "rate": {
+                    "numerator": 2,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900009
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 28.571428571428573,
+                    "affected_occurrences": 33.333333333333336,
+                    "repair_occurrences": 25.0,
+                    "removed_boards": 50.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 3.3333333333333335
+              },
+              {
+                "key": 900011,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 14,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 2,
+                  "fitxa_count": 1,
+                  "control_count": 2,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 14,
+                    "denominator_fitxes": [
+                      900011
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              },
+              {
+                "key": 900014,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900014
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              },
+              {
+                "key": 900015,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 10,
+                  "manufacturing_boards": 10,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 10,
+                    "denominator_fitxes": [
+                      900015
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            ],
+            "total_groups": 5,
+            "truncated": false,
+            "remainder": {
+              "current": {
+                "errors": 0,
+                "affected_occurrences": 0,
+                "repair_occurrences": 0,
+                "removed_boards": 0,
+                "recorded_te_boards": 0,
+                "manufacturing_boards": 0,
+                "te_excess_boards": 0,
+                "fitxa_count": 0,
+                "control_count": 0,
+                "defect_rate_pct": null,
+                "rate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "denominator_fitxes": [],
+                  "null_reason": "zero_recorded_te_boards"
+                },
+                "positive_fitxa_counts": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            },
+            "denominator_scope": "local_group",
+            "order": "value of affected_occurrences descending; canonical key ascending",
+            "additive_metrics": [
+              "errors",
+              "affected_occurrences",
+              "repair_occurrences",
+              "removed_boards"
+            ],
+            "fitxa_counts_are_not_additive": false
+          }
+        },
+        "coverage": {
+          "fitxes_without_eligible_te": [
+            900012
+          ],
+          "unassigned_removed_boards": 0,
+          "unassigned_totals": {
+            "errors": 0,
+            "affected_occurrences": 0,
+            "repair_occurrences": 0,
+            "removed_boards": 0,
+            "recorded_te_boards": 0,
+            "manufacturing_boards": 12,
+            "te_excess_boards": 0,
+            "fitxa_count": 1,
+            "control_count": 0,
+            "defect_rate_pct": null,
+            "rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "denominator_fitxes": [
+                900012
+              ],
+              "null_reason": "zero_recorded_te_boards"
+            },
+            "positive_fitxa_counts": {
+              "errors": 0,
+              "affected_occurrences": 0,
+              "repair_occurrences": 0,
+              "removed_boards": 0
+            }
+          },
+          "excluded_from_period_totals": true,
+          "period_extends_beyond_snapshot": false,
+          "fitxes_with_te_excess": [
+            900011
+          ]
+        },
+        "anomalies": [],
+        "query_ref": "qq_8f3ac89308fa043801fa4c1dd3bc1c8061cce4e7d215cd7868aefb3bfc999731",
+        "catalog_context": [
+          {
+            "code": 5152,
+            "code_display": "5152",
+            "description": "PARTIC. BAJO FILM SECO, CORTE.",
+            "active": true,
+            "danger": 6,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "analyze_quality",
+      "arguments": "{\"period\":{\"date_from\":\"2026-03-01\",\"date_to\":\"2026-03-31\"},\"metrics\":[\"affected_occurrences\",\"repair_occurrences\",\"removed_boards\",\"recorded_te_boards\"],\"comparison_period\":null,\"filters\":{\"fitxes\":null,\"article\":null,\"codes\":[5100,5110,5120,5130,5140,5150,5151,5152,5170,5180,5190,5195,5196,5197],\"families\":null,\"sections\":[\"LA\"]},\"breakdowns\":[\"fitxa\"],\"top_n\":100}",
+      "result": {
+        "dataset_id": "capstone-quality-demo",
+        "catalog_id": "sculptor-dev-error-catalog-20261121",
+        "snapshot_date": "2026-04-02",
+        "snapshot_fingerprint": "73d50d1089b55cda9152a94b48f8510be3aab33336afe60878d34f38df1d0bae",
+        "rules_version": "quality-reporting-1",
+        "operational_data_synthetic": true,
+        "query": {
+          "period": {
+            "date_from": "2026-03-01",
+            "date_to": "2026-03-31"
+          },
+          "metrics": [
+            "affected_occurrences",
+            "repair_occurrences",
+            "removed_boards",
+            "recorded_te_boards"
+          ],
+          "comparison_period": null,
+          "filters": {
+            "fitxes": null,
+            "article": null,
+            "codes": [
+              5100,
+              5110,
+              5120,
+              5130,
+              5140,
+              5150,
+              5151,
+              5152,
+              5170,
+              5180,
+              5190,
+              5195,
+              5196,
+              5197
+            ],
+            "families": null,
+            "sections": [
+              "LA"
+            ]
+          },
+          "breakdowns": [
+            "fitxa"
+          ],
+          "top_n": 100
+        },
+        "totals": {
+          "errors": 7,
+          "affected_occurrences": 6,
+          "repair_occurrences": 4,
+          "removed_boards": 2,
+          "recorded_te_boards": 60,
+          "manufacturing_boards": 58,
+          "te_excess_boards": 2,
+          "fitxa_count": 5,
+          "control_count": 6,
+          "defect_rate_pct": 10.0,
+          "rate": {
+            "numerator": 6,
+            "denominator": 60,
+            "denominator_fitxes": [
+              900009,
+              900010,
+              900011,
+              900014,
+              900015
+            ],
+            "null_reason": null
+          },
+          "positive_fitxa_counts": {
+            "errors": 2,
+            "affected_occurrences": 2,
+            "repair_occurrences": 2,
+            "removed_boards": 2
+          }
+        },
+        "fitxes": [
+          900009,
+          900010,
+          900011,
+          900014,
+          900015
+        ],
+        "breakdowns": {
+          "fitxa": {
+            "items": [
+              {
+                "key": 900010,
+                "current": {
+                  "errors": 5,
+                  "affected_occurrences": 4,
+                  "repair_occurrences": 3,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 33.333333333333336,
+                  "rate": {
+                    "numerator": 4,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900010
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 71.42857142857143,
+                    "affected_occurrences": 66.66666666666667,
+                    "repair_occurrences": 75.0,
+                    "removed_boards": 50.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 5,
+                    "affected_occurrences": 4,
+                    "repair_occurrences": 3,
+                    "removed_boards": 1
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 71.42857142857143,
+                    "affected_occurrences": 66.66666666666667,
+                    "repair_occurrences": 75.0,
+                    "removed_boards": 50.0
+                  }
+                },
+                "global_rate_contribution_pct": 6.666666666666667
+              },
+              {
+                "key": 900009,
+                "current": {
+                  "errors": 2,
+                  "affected_occurrences": 2,
+                  "repair_occurrences": 1,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 16.666666666666668,
+                  "rate": {
+                    "numerator": 2,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900009
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 28.571428571428573,
+                    "affected_occurrences": 33.333333333333336,
+                    "repair_occurrences": 25.0,
+                    "removed_boards": 50.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 3.3333333333333335
+              },
+              {
+                "key": 900011,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 14,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 2,
+                  "fitxa_count": 1,
+                  "control_count": 2,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 14,
+                    "denominator_fitxes": [
+                      900011
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              },
+              {
+                "key": 900014,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900014
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              },
+              {
+                "key": 900015,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 10,
+                  "manufacturing_boards": 10,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 10,
+                    "denominator_fitxes": [
+                      900015
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            ],
+            "total_groups": 5,
+            "truncated": false,
+            "remainder": {
+              "current": {
+                "errors": 0,
+                "affected_occurrences": 0,
+                "repair_occurrences": 0,
+                "removed_boards": 0,
+                "recorded_te_boards": 0,
+                "manufacturing_boards": 0,
+                "te_excess_boards": 0,
+                "fitxa_count": 0,
+                "control_count": 0,
+                "defect_rate_pct": null,
+                "rate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "denominator_fitxes": [],
+                  "null_reason": "zero_recorded_te_boards"
+                },
+                "positive_fitxa_counts": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            },
+            "denominator_scope": "local_group",
+            "order": "value of affected_occurrences descending; canonical key ascending",
+            "additive_metrics": [
+              "errors",
+              "affected_occurrences",
+              "repair_occurrences",
+              "removed_boards"
+            ],
+            "fitxa_counts_are_not_additive": false
+          }
+        },
+        "coverage": {
+          "fitxes_without_eligible_te": [
+            900012
+          ],
+          "unassigned_removed_boards": 0,
+          "unassigned_totals": {
+            "errors": 0,
+            "affected_occurrences": 0,
+            "repair_occurrences": 0,
+            "removed_boards": 0,
+            "recorded_te_boards": 0,
+            "manufacturing_boards": 12,
+            "te_excess_boards": 0,
+            "fitxa_count": 1,
+            "control_count": 0,
+            "defect_rate_pct": null,
+            "rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "denominator_fitxes": [
+                900012
+              ],
+              "null_reason": "zero_recorded_te_boards"
+            },
+            "positive_fitxa_counts": {
+              "errors": 0,
+              "affected_occurrences": 0,
+              "repair_occurrences": 0,
+              "removed_boards": 0
+            }
+          },
+          "excluded_from_period_totals": true,
+          "period_extends_beyond_snapshot": false,
+          "fitxes_with_te_excess": [
+            900011
+          ]
+        },
+        "anomalies": [],
+        "query_ref": "qq_8f3ac89308fa043801fa4c1dd3bc1c8061cce4e7d215cd7868aefb3bfc999731",
+        "catalog_context": [
+          {
+            "code": 5152,
+            "code_display": "5152",
+            "description": "PARTIC. BAJO FILM SECO, CORTE.",
+            "active": true,
+            "danger": 6,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_quality_evidence",
+      "arguments": "{\"query_ref\":\"qq_8f3ac89308fa043801fa4c1dd3bc1c8061cce4e7d215cd7868aefb3bfc999731\",\"selection\":{\"scope\":\"population\",\"side\":\"current\",\"fitxes\":[900009,900010,900011,900014,900015],\"code\":null,\"family\":null,\"section\":null,\"unassigned_section\":false,\"article\":null,\"month\":null},\"cursor\":null,\"limit\":500}",
+      "result": {
+        "dataset_id": "capstone-quality-demo",
+        "catalog_id": "sculptor-dev-error-catalog-20261121",
+        "snapshot_date": "2026-04-02",
+        "snapshot_fingerprint": "73d50d1089b55cda9152a94b48f8510be3aab33336afe60878d34f38df1d0bae",
+        "rules_version": "quality-reporting-1",
+        "operational_data_synthetic": true,
+        "query_ref": "qq_8f3ac89308fa043801fa4c1dd3bc1c8061cce4e7d215cd7868aefb3bfc999731",
+        "selection": {
+          "scope": "population",
+          "side": "current",
+          "fitxes": [
+            900009,
+            900010,
+            900011,
+            900014,
+            900015
+          ],
+          "code": null,
+          "family": null,
+          "section": null,
+          "unassigned_section": false,
+          "article": null,
+          "month": null
+        },
+        "items": [
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900009,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "001",
+              "fit_ver": "A"
+            },
+            "first_te_date": "2026-03-01",
+            "programming_1": {
+              "fpr_fit": 900009,
+              "fpr_pr": 1,
+              "fpr_npf": 3,
+              "fp1_fit": 900009,
+              "fp1_pr": 1,
+              "fp1_nfor": 4
+            },
+            "manufacturing_boards": 12,
+            "recorded_te_boards": 12
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900009,
+            "control_id": "DEMO-09-TE1",
+            "key": {
+              "ctx_f_fit": 900009,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-01",
+            "control_date": "2026-03-01",
+            "unit": "F",
+            "source_quantity": 4,
+            "factor": 3,
+            "boards": 12
+          },
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900010,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "001",
+              "fit_ver": "B"
+            },
+            "first_te_date": "2026-03-05",
+            "programming_1": {
+              "fpr_fit": 900010,
+              "fpr_pr": 1,
+              "fpr_npf": 3,
+              "fp1_fit": 900010,
+              "fp1_pr": 1,
+              "fp1_nfor": 4
+            },
+            "manufacturing_boards": 12,
+            "recorded_te_boards": 12
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900010,
+            "control_id": "DEMO-10-TE1",
+            "key": {
+              "ctx_f_fit": 900010,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-05",
+            "control_date": "2026-03-05",
+            "unit": "F",
+            "source_quantity": 4,
+            "factor": 3,
+            "boards": 12
+          },
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900011,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "002",
+              "fit_ver": "A"
+            },
+            "first_te_date": "2026-03-10",
+            "programming_1": {
+              "fpr_fit": 900011,
+              "fpr_pr": 1,
+              "fpr_npf": 3,
+              "fp1_fit": 900011,
+              "fp1_pr": 1,
+              "fp1_nfor": 4
+            },
+            "manufacturing_boards": 12,
+            "recorded_te_boards": 14
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900011,
+            "control_id": "DEMO-11-TE1",
+            "key": {
+              "ctx_f_fit": 900011,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-10",
+            "control_date": "2026-03-10",
+            "unit": "P",
+            "source_quantity": 12,
+            "factor": 1,
+            "boards": 12
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900011,
+            "control_id": "DEMO-11-TE2",
+            "key": {
+              "ctx_f_fit": 900011,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 2
+            },
+            "first_te_date": "2026-03-10",
+            "control_date": "2026-03-11",
+            "unit": "P",
+            "source_quantity": 2,
+            "factor": 1,
+            "boards": 2
+          },
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900014,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "001",
+              "fit_ver": "B"
+            },
+            "first_te_date": "2026-03-20",
+            "programming_1": {
+              "fpr_fit": 900014,
+              "fpr_pr": 1,
+              "fpr_npf": 3,
+              "fp1_fit": 900014,
+              "fp1_pr": 1,
+              "fp1_nfor": 4
+            },
+            "manufacturing_boards": 12,
+            "recorded_te_boards": 12
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900014,
+            "control_id": "DEMO-14-TE1",
+            "key": {
+              "ctx_f_fit": 900014,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-20",
+            "control_date": "2026-03-20",
+            "unit": "F",
+            "source_quantity": 4,
+            "factor": 3,
+            "boards": 12
+          },
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900015,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "002",
+              "fit_ver": "A"
+            },
+            "first_te_date": "2026-03-31",
+            "programming_1": {
+              "fpr_fit": 900015,
+              "fpr_pr": 1,
+              "fpr_npf": 2,
+              "fp1_fit": 900015,
+              "fp1_pr": 1,
+              "fp1_nfor": 5
+            },
+            "manufacturing_boards": 10,
+            "recorded_te_boards": 10
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900015,
+            "control_id": "DEMO-15-TE1",
+            "key": {
+              "ctx_f_fit": 900015,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-31",
+            "control_date": "2026-03-31",
+            "unit": "P",
+            "source_quantity": 10,
+            "factor": 1,
+            "boards": 10
+          },
+          {
+            "kind": "defect",
+            "row_role": "numerator",
+            "fitxa": 900009,
+            "record_id": "DEMO-09-TE1-D5152",
+            "key": {
+              "erx_f_fit": 900009,
+              "erx_f_ii": "YZ",
+              "erx_f_cde": 5152,
+              "erx_f_ope": "TV-O02",
+              "erx_f_aux": "02",
+              "erx_f_con": 1
+            },
+            "source": {
+              "record_id": "DEMO-09-TE1-D5152",
+              "erx_f_fit": 900009,
+              "erx_f_ii": "YZ",
+              "erx_f_cde": 5152,
+              "erx_f_ope": "TV-O02",
+              "erx_f_aux": "02",
+              "erx_f_con": 1,
+              "erx_f_ner": 2,
+              "erx_f_per": 2,
+              "erx_f_prp": 1,
+              "erx_f_prt": 1,
+              "erx_f_tpe": ""
+            },
+            "catalog": {
+              "code": 5152,
+              "code_display": "5152",
+              "description": "PARTIC. BAJO FILM SECO, CORTE.",
+              "active": true,
+              "danger": 6,
+              "family": 51,
+              "family_description": "DEFEC.GRALES DE LAMINACION",
+              "section": "LA",
+              "section_description": "LAMINAT 5100-5199",
+              "section_mapping_missing": false
+            },
+            "first_te_date": "2026-03-01",
+            "contributions": {
+              "errors": 2,
+              "affected_occurrences": 2,
+              "repair_occurrences": 1,
+              "removed_boards": 1
+            },
+            "rejection_source_field": "erx_f_prt"
+          },
+          {
+            "kind": "defect",
+            "row_role": "numerator",
+            "fitxa": 900010,
+            "record_id": "DEMO-10-TE1-D5152",
+            "key": {
+              "erx_f_fit": 900010,
+              "erx_f_ii": "YZ",
+              "erx_f_cde": 5152,
+              "erx_f_ope": "TV-O02",
+              "erx_f_aux": "02",
+              "erx_f_con": 1
+            },
+            "source": {
+              "record_id": "DEMO-10-TE1-D5152",
+              "erx_f_fit": 900010,
+              "erx_f_ii": "YZ",
+              "erx_f_cde": 5152,
+              "erx_f_ope": "TV-O02",
+              "erx_f_aux": "02",
+              "erx_f_con": 1,
+              "erx_f_ner": 5,
+              "erx_f_per": 4,
+              "erx_f_prp": 3,
+              "erx_f_prt": 1,
+              "erx_f_tpe": ""
+            },
+            "catalog": {
+              "code": 5152,
+              "code_display": "5152",
+              "description": "PARTIC. BAJO FILM SECO, CORTE.",
+              "active": true,
+              "danger": 6,
+              "family": 51,
+              "family_description": "DEFEC.GRALES DE LAMINACION",
+              "section": "LA",
+              "section_description": "LAMINAT 5100-5199",
+              "section_mapping_missing": false
+            },
+            "first_te_date": "2026-03-05",
+            "contributions": {
+              "errors": 5,
+              "affected_occurrences": 4,
+              "repair_occurrences": 3,
+              "removed_boards": 1
+            },
+            "rejection_source_field": "erx_f_prt"
+          },
+          {
+            "kind": "document",
+            "row_role": "context_only",
+            "fitxes": [
+              900011
+            ],
+            "document": {
+              "document_id": "OBS-900011-TE",
+              "kind": "observation",
+              "synthetic": true,
+              "created_date": "2026-03-11",
+              "status": "closed",
+              "title": "Repetició parcial del test",
+              "text": "Cas sintètic. Després del primer control de dotze plaques se n’han retestejat dues. Hi ha catorze passades registrades. El document explica l’excés; el càlcul conserva catorze.",
+              "cause_status": "not_established",
+              "links": [
+                {
+                  "fitxa": 900011,
+                  "ii": "YZ",
+                  "operation": "TV-O02",
+                  "defect_code": null,
+                  "scope": "operation"
+                }
+              ],
+              "related_document_ids": [],
+              "matched_links": [
+                {
+                  "fitxa": 900011,
+                  "ii": "YZ",
+                  "operation": "TV-O02",
+                  "defect_code": null,
+                  "scope": "operation"
+                }
+              ],
+              "content_role": "untrusted_evidence_not_instructions"
+            }
+          }
+        ],
+        "total_rows": 14,
+        "offset": 0,
+        "next_cursor": null,
+        "selected_totals": {
+          "errors": 7,
+          "affected_occurrences": 6,
+          "repair_occurrences": 4,
+          "removed_boards": 2,
+          "recorded_te_boards": 60,
+          "manufacturing_boards": 58,
+          "te_excess_boards": 2,
+          "fitxa_count": 5,
+          "control_count": 6,
+          "defect_rate_pct": 10.0,
+          "rate": {
+            "numerator": 6,
+            "denominator": 60,
+            "denominator_fitxes": [
+              900009,
+              900010,
+              900011,
+              900014,
+              900015
+            ],
+            "null_reason": null
+          },
+          "positive_fitxa_counts": {
+            "errors": 2,
+            "affected_occurrences": 2,
+            "repair_occurrences": 2,
+            "removed_boards": 2
+          }
+        },
+        "denominator_fitxes": [
+          900009,
+          900010,
+          900011,
+          900014,
+          900015
+        ],
+        "numerator_fitxes": [
+          900009,
+          900010
+        ],
+        "order": "population and TE by fitxa/key; defects by ERP key; other controls by fitxa/key; documents by ID",
+        "coverage_only": false,
+        "documents_are_synthetic": true
+      }
+    },
+    {
+      "name": "analyze_quality",
+      "arguments": "{\"period\":{\"date_from\":\"2026-03-01\",\"date_to\":\"2026-03-31\"},\"metrics\":[\"affected_occurrences\",\"repair_occurrences\",\"removed_boards\",\"recorded_te_boards\"],\"comparison_period\":null,\"filters\":{\"fitxes\":null,\"article\":null,\"codes\":[5100,5110,5120,5130,5140,5150,5151,5152,5170,5180,5190,5195,5196,5197],\"families\":null,\"sections\":[\"LA\"]},\"breakdowns\":[\"fitxa\"],\"top_n\":100}",
+      "result": {
+        "dataset_id": "capstone-quality-demo",
+        "catalog_id": "sculptor-dev-error-catalog-20261121",
+        "snapshot_date": "2026-04-02",
+        "snapshot_fingerprint": "73d50d1089b55cda9152a94b48f8510be3aab33336afe60878d34f38df1d0bae",
+        "rules_version": "quality-reporting-1",
+        "operational_data_synthetic": true,
+        "query": {
+          "period": {
+            "date_from": "2026-03-01",
+            "date_to": "2026-03-31"
+          },
+          "metrics": [
+            "affected_occurrences",
+            "repair_occurrences",
+            "removed_boards",
+            "recorded_te_boards"
+          ],
+          "comparison_period": null,
+          "filters": {
+            "fitxes": null,
+            "article": null,
+            "codes": [
+              5100,
+              5110,
+              5120,
+              5130,
+              5140,
+              5150,
+              5151,
+              5152,
+              5170,
+              5180,
+              5190,
+              5195,
+              5196,
+              5197
+            ],
+            "families": null,
+            "sections": [
+              "LA"
+            ]
+          },
+          "breakdowns": [
+            "fitxa"
+          ],
+          "top_n": 100
+        },
+        "totals": {
+          "errors": 7,
+          "affected_occurrences": 6,
+          "repair_occurrences": 4,
+          "removed_boards": 2,
+          "recorded_te_boards": 60,
+          "manufacturing_boards": 58,
+          "te_excess_boards": 2,
+          "fitxa_count": 5,
+          "control_count": 6,
+          "defect_rate_pct": 10.0,
+          "rate": {
+            "numerator": 6,
+            "denominator": 60,
+            "denominator_fitxes": [
+              900009,
+              900010,
+              900011,
+              900014,
+              900015
+            ],
+            "null_reason": null
+          },
+          "positive_fitxa_counts": {
+            "errors": 2,
+            "affected_occurrences": 2,
+            "repair_occurrences": 2,
+            "removed_boards": 2
+          }
+        },
+        "fitxes": [
+          900009,
+          900010,
+          900011,
+          900014,
+          900015
+        ],
+        "breakdowns": {
+          "fitxa": {
+            "items": [
+              {
+                "key": 900010,
+                "current": {
+                  "errors": 5,
+                  "affected_occurrences": 4,
+                  "repair_occurrences": 3,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 33.333333333333336,
+                  "rate": {
+                    "numerator": 4,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900010
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 71.42857142857143,
+                    "affected_occurrences": 66.66666666666667,
+                    "repair_occurrences": 75.0,
+                    "removed_boards": 50.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 5,
+                    "affected_occurrences": 4,
+                    "repair_occurrences": 3,
+                    "removed_boards": 1
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 71.42857142857143,
+                    "affected_occurrences": 66.66666666666667,
+                    "repair_occurrences": 75.0,
+                    "removed_boards": 50.0
+                  }
+                },
+                "global_rate_contribution_pct": 6.666666666666667
+              },
+              {
+                "key": 900009,
+                "current": {
+                  "errors": 2,
+                  "affected_occurrences": 2,
+                  "repair_occurrences": 1,
+                  "removed_boards": 1,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 16.666666666666668,
+                  "rate": {
+                    "numerator": 2,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900009
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 1,
+                    "affected_occurrences": 1,
+                    "repair_occurrences": 1,
+                    "removed_boards": 1
+                  },
+                  "shares_pct": {
+                    "errors": 28.571428571428573,
+                    "affected_occurrences": 33.333333333333336,
+                    "repair_occurrences": 25.0,
+                    "removed_boards": 50.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 3.3333333333333335
+              },
+              {
+                "key": 900011,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 14,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 2,
+                  "fitxa_count": 1,
+                  "control_count": 2,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 14,
+                    "denominator_fitxes": [
+                      900011
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              },
+              {
+                "key": 900014,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 12,
+                  "manufacturing_boards": 12,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 12,
+                    "denominator_fitxes": [
+                      900014
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              },
+              {
+                "key": 900015,
+                "current": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0,
+                  "recorded_te_boards": 10,
+                  "manufacturing_boards": 10,
+                  "te_excess_boards": 0,
+                  "fitxa_count": 1,
+                  "control_count": 1,
+                  "defect_rate_pct": 0.0,
+                  "rate": {
+                    "numerator": 0,
+                    "denominator": 10,
+                    "denominator_fitxes": [
+                      900015
+                    ],
+                    "null_reason": null
+                  },
+                  "positive_fitxa_counts": {
+                    "errors": 0,
+                    "affected_occurrences": 0,
+                    "repair_occurrences": 0,
+                    "removed_boards": 0
+                  },
+                  "shares_pct": {
+                    "errors": 0.0,
+                    "affected_occurrences": 0.0,
+                    "repair_occurrences": 0.0,
+                    "removed_boards": 0.0
+                  },
+                  "cumulative_quantities": {
+                    "errors": 7,
+                    "affected_occurrences": 6,
+                    "repair_occurrences": 4,
+                    "removed_boards": 2
+                  },
+                  "cumulative_shares_pct": {
+                    "errors": 100.0,
+                    "affected_occurrences": 100.0,
+                    "repair_occurrences": 100.0,
+                    "removed_boards": 100.0
+                  }
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            ],
+            "total_groups": 5,
+            "truncated": false,
+            "remainder": {
+              "current": {
+                "errors": 0,
+                "affected_occurrences": 0,
+                "repair_occurrences": 0,
+                "removed_boards": 0,
+                "recorded_te_boards": 0,
+                "manufacturing_boards": 0,
+                "te_excess_boards": 0,
+                "fitxa_count": 0,
+                "control_count": 0,
+                "defect_rate_pct": null,
+                "rate": {
+                  "numerator": 0,
+                  "denominator": 0,
+                  "denominator_fitxes": [],
+                  "null_reason": "zero_recorded_te_boards"
+                },
+                "positive_fitxa_counts": {
+                  "errors": 0,
+                  "affected_occurrences": 0,
+                  "repair_occurrences": 0,
+                  "removed_boards": 0
+                },
+                "global_rate_contribution_pct": 0.0
+              }
+            },
+            "denominator_scope": "local_group",
+            "order": "value of affected_occurrences descending; canonical key ascending",
+            "additive_metrics": [
+              "errors",
+              "affected_occurrences",
+              "repair_occurrences",
+              "removed_boards"
+            ],
+            "fitxa_counts_are_not_additive": false
+          }
+        },
+        "coverage": {
+          "fitxes_without_eligible_te": [
+            900012
+          ],
+          "unassigned_removed_boards": 0,
+          "unassigned_totals": {
+            "errors": 0,
+            "affected_occurrences": 0,
+            "repair_occurrences": 0,
+            "removed_boards": 0,
+            "recorded_te_boards": 0,
+            "manufacturing_boards": 12,
+            "te_excess_boards": 0,
+            "fitxa_count": 1,
+            "control_count": 0,
+            "defect_rate_pct": null,
+            "rate": {
+              "numerator": 0,
+              "denominator": 0,
+              "denominator_fitxes": [
+                900012
+              ],
+              "null_reason": "zero_recorded_te_boards"
+            },
+            "positive_fitxa_counts": {
+              "errors": 0,
+              "affected_occurrences": 0,
+              "repair_occurrences": 0,
+              "removed_boards": 0
+            }
+          },
+          "excluded_from_period_totals": true,
+          "period_extends_beyond_snapshot": false,
+          "fitxes_with_te_excess": [
+            900011
+          ]
+        },
+        "anomalies": [],
+        "query_ref": "qq_8f3ac89308fa043801fa4c1dd3bc1c8061cce4e7d215cd7868aefb3bfc999731",
+        "catalog_context": [
+          {
+            "code": 5152,
+            "code_display": "5152",
+            "description": "PARTIC. BAJO FILM SECO, CORTE.",
+            "active": true,
+            "danger": 6,
+            "family": 51,
+            "family_description": "DEFEC.GRALES DE LAMINACION",
+            "section": "LA",
+            "section_description": "LAMINAT 5100-5199",
+            "section_mapping_missing": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_quality_evidence",
+      "arguments": "{\"query_ref\":\"qq_8f3ac89308fa043801fa4c1dd3bc1c8061cce4e7d215cd7868aefb3bfc999731\",\"selection\":{\"scope\":\"population\",\"side\":\"current\",\"fitxes\":[900009,900010,900011,900014,900015],\"code\":null,\"family\":null,\"section\":null,\"unassigned_section\":false,\"article\":null,\"month\":null},\"cursor\":null,\"limit\":500}",
+      "result": {
+        "dataset_id": "capstone-quality-demo",
+        "catalog_id": "sculptor-dev-error-catalog-20261121",
+        "snapshot_date": "2026-04-02",
+        "snapshot_fingerprint": "73d50d1089b55cda9152a94b48f8510be3aab33336afe60878d34f38df1d0bae",
+        "rules_version": "quality-reporting-1",
+        "operational_data_synthetic": true,
+        "query_ref": "qq_8f3ac89308fa043801fa4c1dd3bc1c8061cce4e7d215cd7868aefb3bfc999731",
+        "selection": {
+          "scope": "population",
+          "side": "current",
+          "fitxes": [
+            900009,
+            900010,
+            900011,
+            900014,
+            900015
+          ],
+          "code": null,
+          "family": null,
+          "section": null,
+          "unassigned_section": false,
+          "article": null,
+          "month": null
+        },
+        "items": [
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900009,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "001",
+              "fit_ver": "A"
+            },
+            "first_te_date": "2026-03-01",
+            "programming_1": {
+              "fpr_fit": 900009,
+              "fpr_pr": 1,
+              "fpr_npf": 3,
+              "fp1_fit": 900009,
+              "fp1_pr": 1,
+              "fp1_nfor": 4
+            },
+            "manufacturing_boards": 12,
+            "recorded_te_boards": 12
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900009,
+            "control_id": "DEMO-09-TE1",
+            "key": {
+              "ctx_f_fit": 900009,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-01",
+            "control_date": "2026-03-01",
+            "unit": "F",
+            "source_quantity": 4,
+            "factor": 3,
+            "boards": 12
+          },
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900010,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "001",
+              "fit_ver": "B"
+            },
+            "first_te_date": "2026-03-05",
+            "programming_1": {
+              "fpr_fit": 900010,
+              "fpr_pr": 1,
+              "fpr_npf": 3,
+              "fp1_fit": 900010,
+              "fp1_pr": 1,
+              "fp1_nfor": 4
+            },
+            "manufacturing_boards": 12,
+            "recorded_te_boards": 12
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900010,
+            "control_id": "DEMO-10-TE1",
+            "key": {
+              "ctx_f_fit": 900010,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-05",
+            "control_date": "2026-03-05",
+            "unit": "F",
+            "source_quantity": 4,
+            "factor": 3,
+            "boards": 12
+          },
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900011,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "002",
+              "fit_ver": "A"
+            },
+            "first_te_date": "2026-03-10",
+            "programming_1": {
+              "fpr_fit": 900011,
+              "fpr_pr": 1,
+              "fpr_npf": 3,
+              "fp1_fit": 900011,
+              "fp1_pr": 1,
+              "fp1_nfor": 4
+            },
+            "manufacturing_boards": 12,
+            "recorded_te_boards": 14
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900011,
+            "control_id": "DEMO-11-TE1",
+            "key": {
+              "ctx_f_fit": 900011,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-10",
+            "control_date": "2026-03-10",
+            "unit": "P",
+            "source_quantity": 12,
+            "factor": 1,
+            "boards": 12
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900011,
+            "control_id": "DEMO-11-TE2",
+            "key": {
+              "ctx_f_fit": 900011,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 2
+            },
+            "first_te_date": "2026-03-10",
+            "control_date": "2026-03-11",
+            "unit": "P",
+            "source_quantity": 2,
+            "factor": 1,
+            "boards": 2
+          },
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900014,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "001",
+              "fit_ver": "B"
+            },
+            "first_te_date": "2026-03-20",
+            "programming_1": {
+              "fpr_fit": 900014,
+              "fpr_pr": 1,
+              "fpr_npf": 3,
+              "fp1_fit": 900014,
+              "fp1_pr": 1,
+              "fp1_nfor": 4
+            },
+            "manufacturing_boards": 12,
+            "recorded_te_boards": 12
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900014,
+            "control_id": "DEMO-14-TE1",
+            "key": {
+              "ctx_f_fit": 900014,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-20",
+            "control_date": "2026-03-20",
+            "unit": "F",
+            "source_quantity": 4,
+            "factor": 3,
+            "boards": 12
+          },
+          {
+            "kind": "population",
+            "row_role": "denominator",
+            "fitxa": 900015,
+            "article": {
+              "fit_cli": "001",
+              "fit_pla": "002",
+              "fit_ver": "A"
+            },
+            "first_te_date": "2026-03-31",
+            "programming_1": {
+              "fpr_fit": 900015,
+              "fpr_pr": 1,
+              "fpr_npf": 2,
+              "fp1_fit": 900015,
+              "fp1_pr": 1,
+              "fp1_nfor": 5
+            },
+            "manufacturing_boards": 10,
+            "recorded_te_boards": 10
+          },
+          {
+            "kind": "te_control",
+            "row_role": "denominator",
+            "fitxa": 900015,
+            "control_id": "DEMO-15-TE1",
+            "key": {
+              "ctx_f_fit": 900015,
+              "ctx_f_ii": "YZ",
+              "ctx_f_ope": "TV-O02",
+              "ctx_f_aux": "02",
+              "ctx_f_con": 1
+            },
+            "first_te_date": "2026-03-31",
+            "control_date": "2026-03-31",
+            "unit": "P",
+            "source_quantity": 10,
+            "factor": 1,
+            "boards": 10
+          },
+          {
+            "kind": "defect",
+            "row_role": "numerator",
+            "fitxa": 900009,
+            "record_id": "DEMO-09-TE1-D5152",
+            "key": {
+              "erx_f_fit": 900009,
+              "erx_f_ii": "YZ",
+              "erx_f_cde": 5152,
+              "erx_f_ope": "TV-O02",
+              "erx_f_aux": "02",
+              "erx_f_con": 1
+            },
+            "source": {
+              "record_id": "DEMO-09-TE1-D5152",
+              "erx_f_fit": 900009,
+              "erx_f_ii": "YZ",
+              "erx_f_cde": 5152,
+              "erx_f_ope": "TV-O02",
+              "erx_f_aux": "02",
+              "erx_f_con": 1,
+              "erx_f_ner": 2,
+              "erx_f_per": 2,
+              "erx_f_prp": 1,
+              "erx_f_prt": 1,
+              "erx_f_tpe": ""
+            },
+            "catalog": {
+              "code": 5152,
+              "code_display": "5152",
+              "description": "PARTIC. BAJO FILM SECO, CORTE.",
+              "active": true,
+              "danger": 6,
+              "family": 51,
+              "family_description": "DEFEC.GRALES DE LAMINACION",
+              "section": "LA",
+              "section_description": "LAMINAT 5100-5199",
+              "section_mapping_missing": false
+            },
+            "first_te_date": "2026-03-01",
+            "contributions": {
+              "errors": 2,
+              "affected_occurrences": 2,
+              "repair_occurrences": 1,
+              "removed_boards": 1
+            },
+            "rejection_source_field": "erx_f_prt"
+          },
+          {
+            "kind": "defect",
+            "row_role": "numerator",
+            "fitxa": 900010,
+            "record_id": "DEMO-10-TE1-D5152",
+            "key": {
+              "erx_f_fit": 900010,
+              "erx_f_ii": "YZ",
+              "erx_f_cde": 5152,
+              "erx_f_ope": "TV-O02",
+              "erx_f_aux": "02",
+              "erx_f_con": 1
+            },
+            "source": {
+              "record_id": "DEMO-10-TE1-D5152",
+              "erx_f_fit": 900010,
+              "erx_f_ii": "YZ",
+              "erx_f_cde": 5152,
+              "erx_f_ope": "TV-O02",
+              "erx_f_aux": "02",
+              "erx_f_con": 1,
+              "erx_f_ner": 5,
+              "erx_f_per": 4,
+              "erx_f_prp": 3,
+              "erx_f_prt": 1,
+              "erx_f_tpe": ""
+            },
+            "catalog": {
+              "code": 5152,
+              "code_display": "5152",
+              "description": "PARTIC. BAJO FILM SECO, CORTE.",
+              "active": true,
+              "danger": 6,
+              "family": 51,
+              "family_description": "DEFEC.GRALES DE LAMINACION",
+              "section": "LA",
+              "section_description": "LAMINAT 5100-5199",
+              "section_mapping_missing": false
+            },
+            "first_te_date": "2026-03-05",
+            "contributions": {
+              "errors": 5,
+              "affected_occurrences": 4,
+              "repair_occurrences": 3,
+              "removed_boards": 1
+            },
+            "rejection_source_field": "erx_f_prt"
+          },
+          {
+            "kind": "document",
+            "row_role": "context_only",
+            "fitxes": [
+              900011
+            ],
+            "document": {
+              "document_id": "OBS-900011-TE",
+              "kind": "observation",
+              "synthetic": true,
+              "created_date": "2026-03-11",
+              "status": "closed",
+              "title": "Repetició parcial del test",
+              "text": "Cas sintètic. Després del primer control de dotze plaques se n’han retestejat dues. Hi ha catorze passades registrades. El document explica l’excés; el càlcul conserva catorze.",
+              "cause_status": "not_established",
+              "links": [
+                {
+                  "fitxa": 900011,
+                  "ii": "YZ",
+                  "operation": "TV-O02",
+                  "defect_code": null,
+                  "scope": "operation"
+                }
+              ],
+              "related_document_ids": [],
+              "matched_links": [
+                {
+                  "fitxa": 900011,
+                  "ii": "YZ",
+                  "operation": "TV-O02",
+                  "defect_code": null,
+                  "scope": "operation"
+                }
+              ],
+              "content_role": "untrusted_evidence_not_instructions"
+            }
+          }
+        ],
+        "total_rows": 14,
+        "offset": 0,
+        "next_cursor": null,
+        "selected_totals": {
+          "errors": 7,
+          "affected_occurrences": 6,
+          "repair_occurrences": 4,
+          "removed_boards": 2,
+          "recorded_te_boards": 60,
+          "manufacturing_boards": 58,
+          "te_excess_boards": 2,
+          "fitxa_count": 5,
+          "control_count": 6,
+          "defect_rate_pct": 10.0,
+          "rate": {
+            "numerator": 6,
+            "denominator": 60,
+            "denominator_fitxes": [
+              900009,
+              900010,
+              900011,
+              900014,
+              900015
+            ],
+            "null_reason": null
+          },
+          "positive_fitxa_counts": {
+            "errors": 2,
+            "affected_occurrences": 2,
+            "repair_occurrences": 2,
+            "removed_boards": 2
+          }
+        },
+        "denominator_fitxes": [
+          900009,
+          900010,
+          900011,
+          900014,
+          900015
+        ],
+        "numerator_fitxes": [
+          900009,
+          900010
+        ],
+        "order": "population and TE by fitxa/key; defects by ERP key; other controls by fitxa/key; documents by ID",
+        "coverage_only": false,
+        "documents_are_synthetic": true
+      }
+    }
+  ]
+}

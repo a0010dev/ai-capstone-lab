@@ -1,0 +1,13 @@
+{
+  "response_id": "happy_path_14:1",
+  "repeat": 1,
+  "evidence_hash": "d152b590e7011a035d526b981cbbcd13eba94cd80e98fc7bd2c5bd6a7f07503d",
+  "human_label": "good",
+  "human_failure_category": "",
+  "method": "llm",
+  "error": {
+    "type": "UnexpectedModelBehavior",
+    "message": "Exceeded maximum output retries (2)"
+  },
+  "elapsed_seconds": 71.07683260599993
+}

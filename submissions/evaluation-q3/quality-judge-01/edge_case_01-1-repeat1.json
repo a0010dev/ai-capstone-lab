@@ -1,0 +1,25 @@
+{
+  "response_id": "edge_case_01:1",
+  "repeat": 1,
+  "evidence_hash": "dfe3a95b3ff43cecd13a7f8cd326e539aa994ab39803bfdead714a6660c251f1",
+  "human_label": "good",
+  "human_failure_category": "",
+  "method": "llm",
+  "verdict": {
+    "label": "bad",
+    "explanation": "The answer fails to provide any summary of the defect rate and rejected boards, instead asking for additional information that was not requested. This omission prevents the user from receiving the necessary information about defect metrics.",
+    "answer_quotes": [],
+    "failure_category": "incomplete",
+    "minor_issues": [
+      "The response does not acknowledge the reference date or any relevant context that could guide the user in providing the needed information."
+    ]
+  },
+  "usage": {
+    "input_tokens": 5299,
+    "output_tokens": 87,
+    "requests": 1,
+    "estimated_cost_usd": 0.00084705
+  },
+  "elapsed_seconds": 103.06687882899996,
+  "agrees": false
+}

@@ -1,0 +1,10 @@
+{
+  "scenarios": 8,
+  "completed": 4,
+  "trace_passed": 3,
+  "answer_reviews_completed": 4,
+  "answer_reviews_passed": 0,
+  "accepted": 0,
+  "human_review": "not_performed",
+  "judge_calibration": "not_performed"
+}

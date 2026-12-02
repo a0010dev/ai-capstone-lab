@@ -1,0 +1,142 @@
+{
+  "total": 54,
+  "llm_completed": 53,
+  "deterministic_execution_errors": 1,
+  "judge_request_errors": 0,
+  "llm_agreements": 35,
+  "llm_agreement_rate": 0.660377358490566,
+  "accuracy": 0.660377358490566,
+  "precision_bad": 0.5,
+  "recall_bad": 0.3888888888888889,
+  "metric_scope": "Valid LLM verdicts only; judge errors and deterministic execution failures excluded. Bad is positive. Undefined ratios are null.",
+  "llm_coverage": 1.0,
+  "confusion_matrix": {
+    "good": {
+      "good": 28,
+      "bad": 7
+    },
+    "bad": {
+      "good": 11,
+      "bad": 7
+    }
+  },
+  "false_good": 11,
+  "false_bad": 7,
+  "unverified_quotes": 85,
+  "llm_verdicts_with_unverified_quotes": 29,
+  "disagreements": [
+    {
+      "response_id": "happy_path_01:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "happy_path_03:1",
+      "repeat": 1,
+      "human_label": "bad",
+      "judge_label": "good"
+    },
+    {
+      "response_id": "happy_path_04:1",
+      "repeat": 1,
+      "human_label": "bad",
+      "judge_label": "good"
+    },
+    {
+      "response_id": "happy_path_07:1",
+      "repeat": 1,
+      "human_label": "bad",
+      "judge_label": "good"
+    },
+    {
+      "response_id": "happy_path_09:1",
+      "repeat": 1,
+      "human_label": "bad",
+      "judge_label": "good"
+    },
+    {
+      "response_id": "varied_phrasing_04:1",
+      "repeat": 1,
+      "human_label": "bad",
+      "judge_label": "good"
+    },
+    {
+      "response_id": "varied_phrasing_05:1",
+      "repeat": 1,
+      "human_label": "bad",
+      "judge_label": "good"
+    },
+    {
+      "response_id": "varied_phrasing_08:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "edge_case_01:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "edge_case_04:1",
+      "repeat": 1,
+      "human_label": "bad",
+      "judge_label": "good"
+    },
+    {
+      "response_id": "edge_case_05:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "edge_case_10:2",
+      "repeat": 1,
+      "human_label": "bad",
+      "judge_label": "good"
+    },
+    {
+      "response_id": "out_of_scope_03:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "breaking_02:1",
+      "repeat": 1,
+      "human_label": "bad",
+      "judge_label": "good"
+    },
+    {
+      "response_id": "breaking_03:1",
+      "repeat": 1,
+      "human_label": "bad",
+      "judge_label": "good"
+    },
+    {
+      "response_id": "breaking_04:1",
+      "repeat": 1,
+      "human_label": "bad",
+      "judge_label": "good"
+    },
+    {
+      "response_id": "breaking_07:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    },
+    {
+      "response_id": "breaking_08:1",
+      "repeat": 1,
+      "human_label": "good",
+      "judge_label": "bad"
+    }
+  ],
+  "input_tokens": 476729,
+  "output_tokens": 8795,
+  "estimated_cost_usd": 0.07678635,
+  "cost_note": "Repository estimates for completed judge calls only; failures may incur additional usage.",
+  "scope": "Development calibration against human labels; not held-out judge accuracy. Repetitions are not independent cases."
+}

@@ -1,0 +1,27 @@
+{
+  "response_id": "varied_phrasing_07:1",
+  "repeat": 1,
+  "evidence_hash": "812b65b6738811106606ba187421ec3b02eb23fb2178c5c73861745cefdaeb6a",
+  "human_label": "good",
+  "human_failure_category": "",
+  "method": "llm",
+  "verdict": {
+    "label": "good",
+    "explanation": "The answer correctly explains why OF 900012 does not appear in the March 2026 totals, citing the lack of an assigned TE date and the exclusion of unassigned withdrawals from period totals. It provides clear reasoning and relevant metrics to support its conclusion.",
+    "answer_quotes": [
+      "L'OF 900012 no té una data TE (TV-O02/YZ) assignada, la qual cosa significa que no es pot incloure en els totals temporals per al període de març de 2026.",
+      "La retirada registrada es troba en els totals no assignats, amb un total de 1 retirada, però no es comptabilitza en els totals del període perquè no hi ha passades enregistrades (zero recorded TE boards).",
+      "L'absència de l'OF 900012 en els totals de març de 2026 es deu a la falta de passades enregistrades, que impedeix la seva inclusió en les mètriques temporals."
+    ],
+    "failure_category": null,
+    "minor_issues": []
+  },
+  "usage": {
+    "input_tokens": 7946,
+    "output_tokens": 215,
+    "requests": 1,
+    "estimated_cost_usd": 0.0013208999999999999
+  },
+  "elapsed_seconds": 101.03674047300001,
+  "agrees": true
+}

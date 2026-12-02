@@ -1,37 +1,52 @@
-"""Streamlit UI for the existing asynchronous industrial reporting agent."""
+"""Streamlit chat for the quality investigator and its four read-only tools."""
 
 import asyncio
 import json
 import os
+import sqlite3
 from copy import deepcopy
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from uuid import uuid4
 
 import streamlit as st
 from dotenv import load_dotenv
 
-from est_prog.capstone_reporting.agent import run_agent
+from est_prog.capstone_reporting.quality_agent import run_quality_agent
+from est_prog.capstone_reporting import feedback
 
 
 def suggested_questions(result):
-    """Build self-contained shortcuts from a single successful filter set."""
-    filters = []
+    """Build explicit follow-ups from one successful, non-comparison query."""
+    queries = []
     for call in result.get("tool_calls", []):
-        if "error" in call["result"]:
+        payload = call.get("result")
+        if call.get("name") != "analyze_quality" or not isinstance(payload, dict) or "error" in payload:
             continue
-        arguments = json.loads(call["arguments"])
-        selection = tuple(arguments.get(key) for key in ("section", "date_from", "date_to"))
-        if selection not in filters:
-            filters.append(selection)
-    # Comparisons and unbounded selections need more context than these shortcuts.
-    if len(filters) != 1 or not all(filters[0]):
+        query = payload.get("query")
+        if query and query not in queries:
+            queries.append(query)
+    # Do not silently choose one side of a comparison or an unrestricted period.
+    if len(queries) != 1 or queries[0].get("comparison_period") or not queries[0].get("period"):
         return []
-    section, start, end = filters[0]
-    context = f"de la secció {section} entre {start} i {end}, ambdós inclosos"
+    query = queries[0]
+    period = query["period"]
+    context = f"entre {period['date_from']} i {period['date_to']}, ambdós inclosos, segons la data de primera TE de les OF"
+    filters = query.get("filters") or {}
+    for key, label in (("fitxes", "OF"), ("codes", "codis de defecte"),
+                       ("families", "famílies"), ("sections", "seccions")):
+        values = filters.get(key)
+        if values is not None:
+            if not values:
+                return []
+            context += f"; {label}: " + ", ".join("sense secció assignada" if value is None else str(value) for value in values)
+    if filters.get("article"):
+        article = filters["article"]
+        context += f"; article del client {article['fit_cli']}, placa {article['fit_pla']}, versió {article['fit_ver']}"
     return [
-        ("Resum", f"Mostra el resum de defectes {context}."),
-        ("Detall de retirades", f"Mostra el total i els registres que expliquen les plaques retirades {context}."),
+        ("Resum de qualitat", f"Mostra el resum de defectuositat i rebuig {context}."),
+        ("Evidències de rebuig", f"Mostra el total i els registres que expliquen les plaques retirades {context}."),
         ("Pareto de retirades", f"Fes un Pareto de plaques retirades per codi de defecte {context}."),
     ]
 
@@ -55,15 +70,19 @@ def render_trace(calls):
 
 
 def render_metadata(result):
+    payloads = [call["result"] for call in result["tool_calls"]
+                if isinstance(call.get("result"), dict) and "error" not in call["result"]]
     source_ids = sorted({
-        call["result"]["source"]["dataset_id"]
-        for call in result["tool_calls"]
-        if "dataset_id" in call["result"].get("source", {})
+        payload[key] for payload in payloads for key in ("dataset_id", "catalog_id")
+        if payload.get(key)
     })
     cols = st.columns(3)
     cols[0].caption(f"Model: {result['model']}")
     cols[1].caption(f"Data de referència: {result['reference_date']}")
     cols[2].caption("Origen: " + (", ".join(source_ids) or "Sense dades consultades"))
+    snapshots = sorted({payload["snapshot_date"] for payload in payloads if payload.get("snapshot_date")})
+    if snapshots:
+        st.caption("Data de les dades: " + ", ".join(snapshots))
     usage = result.get("usage")
     if usage is not None:
         cost = usage["estimated_cost_usd"]
@@ -78,6 +97,80 @@ def render_metadata(result):
 
 def queue_prompt(prompt):
     st.session_state.pending_prompt = prompt
+
+
+def clear_conversation():
+    st.session_state.messages = []
+    st.session_state.pending_prompt = None
+    st.session_state.agent_history = []
+    st.session_state.conversation_id = uuid4().hex
+
+
+def render_feedback(message, context):
+    """Persist explicit votes only, without changing the agent's conversation."""
+    response_id = message.setdefault('response_id', uuid4().hex)
+    result = message['result']
+    payload = {
+        'query': next((m['content'] for m in reversed(context) if m['role'] == 'user'), ''),
+        'answer': message['content'], 'context': context,
+        'backend': 'quality-v1', 'model': result['model'],
+        'reference_date': result['reference_date'], 'trace_id': result.get('trace_id'),
+        'dataset_ids': sorted({call['result'][key]
+                               for call in result['tool_calls']
+                               if isinstance(call.get('result'), dict)
+                               and 'error' not in call['result']
+                               for key in ('dataset_id', 'catalog_id')
+                               if call['result'].get(key)}),
+        'tool_calls': result['tool_calls'],
+    }
+
+    def persist(rating, comment=''):
+        try:
+            if rating is None:
+                feedback.delete_feedback(response_id)
+                message.pop('saved_feedback', None)
+            else:
+                feedback.save_feedback(response_id=response_id,
+                                       conversation_id=st.session_state.conversation_id,
+                                       rating=rating, comment=comment, payload=payload)
+                message['saved_feedback'] = {'rating': rating, 'comment': comment.strip() if rating == 0 else ''}
+            message.pop('pending_feedback', None)
+        except (OSError, sqlite3.Error):
+            message['pending_feedback'] = {'rating': rating, 'comment': comment}
+            st.error('No s’ha pogut desar la valoració. Torna-ho a provar.')
+            if st.button('Torna a desar', key=f'feedback_retry_{response_id}'):
+                st.rerun()
+            return False
+        return True
+
+    st.caption('T’ha estat útil aquesta resposta?')
+    rating = st.feedback('thumbs', key=f'feedback_{response_id}')
+    saved = message.get('saved_feedback', {})
+    pending = message.get('pending_feedback')
+    if pending and pending['rating'] == rating:
+        if not persist(**pending):
+            return
+    elif rating != saved.get('rating'):
+        # Save a negative vote immediately; its explanation is optional.
+        if not persist(rating):
+            return
+    else:
+        message.pop('pending_feedback', None)
+    if rating == 0:
+        with st.form(f'feedback_form_{response_id}'):
+            comment = st.text_area(
+                'Què hi falta o què és incorrecte? (opcional)',
+                value=message.get('saved_feedback', {}).get('comment', ''),
+                max_chars=feedback.MAX_COMMENT_LENGTH,
+                key=f'feedback_comment_{response_id}',
+                placeholder='Explica les mancances o la correcció que esperaves.',
+            )
+            submitted = st.form_submit_button('Desa el comentari')
+        if submitted and not persist(rating, comment):
+            return
+    if rating is not None:
+        st.caption('Gràcies! Valoració desada.' if not message['saved_feedback']['comment']
+                   else 'Gràcies! Valoració i comentari desats.')
 
 
 class LiveResponse:
@@ -122,10 +215,16 @@ class LiveResponse:
 
 
 def main():
-    st.set_page_config(page_title="Reporting industrial", page_icon="📊", layout="wide")
+    st.set_page_config(page_title="Qualitat industrial", page_icon="📊", layout="wide")
     load_dotenv(Path(__file__).resolve().parent / ".env")
+    # Native tool history from the former agent must not enter the new agent.
+    migrated = bool(st.session_state.get("messages")) and st.session_state.get("agent_contract") != "quality-v1"
+    if st.session_state.get("agent_contract") != "quality-v1":
+        clear_conversation()
+        st.session_state.agent_contract = "quality-v1"
     st.session_state.setdefault("messages", [])
     st.session_state.setdefault("pending_prompt", None)
+    st.session_state.setdefault("conversation_id", uuid4().hex)
     # Recover the visible conversation for sessions opened before history support.
     # New turns retain native PydanticAI messages, including tool evidence.
     if "agent_history" not in st.session_state:
@@ -137,31 +236,37 @@ def main():
     has_key = bool(os.getenv("OPENAI_API_KEY"))
 
     with st.sidebar:
-        st.title("Reporting industrial")
-        st.caption("Prototip amb dades sintètiques · només lectura")
+        st.title("Qualitat industrial")
+        st.caption("Casos i documents sintètics · catàleg ERP de desenvolupament · només lectura")
+        st.caption("Dades disponibles fins al 02/04/2026")
         st.caption(f"Model: {model}")
         if st.button("Esborra la conversa", key="clear_conversation", use_container_width=True):
-            st.session_state.messages = []
-            st.session_state.pending_prompt = None
-            st.session_state.agent_history = []
+            clear_conversation()
             st.rerun()
 
-    st.title("Assistent de reporting industrial")
-    st.info("Dades sintètiques de demostració. Indica la secció i el període a la primera consulta o quan vulguis canviar-los.")
+    st.title("Assistent de qualitat industrial")
+    if migrated:
+        st.info("S’ha iniciat una conversa nova en activar l’agent de qualitat.")
+    st.info("Casos de demostració de gener a març de 2026, amb dades disponibles fins al 02/04/2026. Indica el període o l’OF que vols investigar.")
     st.caption(
-        "Pots consultar resums, detall i Pareto. L’agent conserva el context "
+        "Pots consultar el catàleg, comparar defectuositat i rebuig, obtenir evidències "
+        "i cercar precedents documentals. L’agent conserva el context "
         "de la conversa durant aquesta sessió. Esborra-la per començar de nou."
     )
     if not has_key:
         st.warning("Configura OPENAI_API_KEY al fitxer .env per poder consultar l’agent.")
 
-    for message in st.session_state.messages:
+    for index, message in enumerate(st.session_state.messages):
         with st.chat_message(message["role"]):
             if message["role"] == "assistant" and "result" in message:
                 with st.status("Consulta completada", state="complete", expanded=True):
                     render_trace(message["result"]["tool_calls"])
                 st.markdown(message["content"])
                 render_metadata(message["result"])
+                render_feedback(message, [
+                    {"role": m["role"], "content": m["content"]}
+                    for m in st.session_state.messages[:index]
+                ])
             elif message.get("error"):
                 with st.status("Consulta fallida", state="error", expanded=True):
                     render_trace(message.get("tool_calls", []))
@@ -170,7 +275,7 @@ def main():
                 st.markdown(message["content"])
 
     typed_prompt = st.chat_input(
-        "Ex.: Quantes plaques hem retirat a TE durant setembre de 2026?",
+        "Ex.: Compara febrer i març de 2026: com han canviat la defectuositat i el rebuig?",
         disabled=not has_key,
     )
     prompt = typed_prompt or st.session_state.pending_prompt
@@ -187,7 +292,7 @@ def main():
             live = LiveResponse(status, answer)
             try:
                 result = asyncio.run(
-                    run_agent(
+                    run_quality_agent(
                         prompt, model=model,
                         today=datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat(),
                         on_event=live.on_event,
@@ -232,7 +337,7 @@ def main():
     if messages and "result" in messages[-1]:
         questions = suggested_questions(messages[-1]["result"])
         if questions:
-            st.caption("Consultes relacionades amb la mateixa secció i període")
+            st.caption("Consultes relacionades amb els mateixos filtres i període")
             for index, (column, (label, question)) in enumerate(zip(st.columns(len(questions)), questions)):
                 column.button(
                     label, key=f"followup_{len(messages)}_{index}",

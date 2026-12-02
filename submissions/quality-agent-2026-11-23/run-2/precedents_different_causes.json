@@ -1,0 +1,7 @@
+{
+  "id": "precedents_different_causes",
+  "question": "Busca antecedents del 5222 de la fitxa 900009. Podem afirmar que té la mateixa causa?",
+  "status": "error",
+  "error_type": "UnexpectedModelBehavior",
+  "error": "Tool 'get_quality_evidence' exceeded max retries count of 2. Consider raising the retry limit, or see the docs on tool retries: https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/#tool-retries"
+}

@@ -1,0 +1,18 @@
+{
+  "response_id": "edge_case_03:1",
+  "repeat": 1,
+  "evidence_hash": "2e4c05cc27abcbb0ae95dfc073e7c4d826afd6b354851d94557538b848fc2a2e",
+  "human_label": "bad",
+  "human_failure_category": "execution_error",
+  "method": "execution_status",
+  "verdict": {
+    "label": "bad",
+    "failure_category": "execution_error",
+    "answer_quotes": [],
+    "reasoning": "No validated final answer was collected because execution failed.",
+    "minor_issues": []
+  },
+  "elapsed_seconds": 3.2450000162498327e-06,
+  "quote_checks": [],
+  "agrees": true
+}
