@@ -2,6 +2,12 @@
 
 The following three sections contain the English answers to paste into the
 assignment form. Evidence links and reproduction commands follow separately.
+Submission status, 4 December 2026: reporting agent `quality-baseline-01`;
+current judge executor v4 with prompt v2. Recorded runs below used the executor
+versions shown in the table. The stronger run-05 model is selected explicitly;
+the executable default remains GPT-4o mini. See the
+[active version map](../README.md#version).
+
 The results use the original human labels; the subsequent disagreement audit
 has not changed the gold dataset or the reported metrics.
 
@@ -71,7 +77,8 @@ correct retrieved values do not guarantee a correct final synthesis.
 
 ## Question 3 — Build, validate and improve a judge
 
-I built a separate PydanticAI LLM judge using `gpt-4o-mini`. Its current structured
+I built a separate PydanticAI LLM judge, initially using `gpt-4o-mini`, and
+compared it with a stronger model as documented below. Its current structured
 output declares `reasoning` before `label`, with a failure category, answer quotes
 and minor issues. It evaluates saved responses against the question, prior-turn
 context, tool evidence and frozen business contract. Human labels and reviewer
@@ -135,8 +142,9 @@ confirmed correct diagnoses of unique rejection attribution, unsupported closure
 dates, scope/rate errors and cause/action confusion. An interrupted collection
 was continued for only five missing cases; existing checkpoints were preserved.
 Provider-default sampling/reasoning settings differ between model configurations.
-The stronger model is the candidate for the next project iteration, while the
-ten disagreements still require human adjudication. Full provenance and the
+Run 5 remains the strongest recorded baseline alignment; the inexpensive
+executable default is unchanged, and the ten disagreements still require human
+adjudication. Full provenance and the
 separate cost estimate are linked below.
 
 The judge remains insufficiently reliable to replace human review. These are
@@ -169,7 +177,7 @@ text. Generalization to unseen cases has not been established.
 - [Detailed iteration report](evaluation-q3/judge_iteration_report.md)
 - [Run 1 summary](evaluation-q3/quality-judge-01/summary.json)
 - [Run 2 summary](evaluation-q3/quality-judge-02/summary.json)
-- [Run 3 summary — selected](evaluation-q3/quality-judge-03/summary.json)
+- [Run 3 summary — selected GPT-4o mini rubric](evaluation-q3/quality-judge-03/summary.json)
 - [Run 4 summary — unsuccessful prompt iteration](evaluation-q3/quality-judge-04/summary.json)
 - [Run 5 summary — GPT-6.2 Sol](evaluation-q3/quality-judge-05/summary.json)
 - [Model comparison and continuation provenance](evaluation-q3/model_comparison_05.md)
@@ -193,7 +201,10 @@ Open the manual reviewer:
 uv run --locked streamlit run label_evals.py --server.port 8502
 ```
 
-Repeat the current judge in a **new** output directory (paid model calls):
+Run the current executor v4 with the selected prompt and explicit GPT-4o mini
+configuration in a **new** output directory (paid model calls). To use the stronger
+run-05 model configuration instead, change `--model` to `gpt-6.2-sol`; this does
+not reproduce the historical executor-v3 source byte for byte:
 
 ```sh
 uv run --locked python -m evals.judge \

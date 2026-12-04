@@ -1,0 +1,104 @@
+# Evaluation of the selected version
+
+This guide distinguishes agent quality, judge agreement and execution success.
+See the [README version table](../README.md#version) for executable defaults and
+historical model configurations.
+
+## Dataset, human review and provenance
+
+[Scenarios](../evals/scenarios.csv): 50 English scenarios derived from eight use
+cases. Four have two turns, giving 54 attempted turns. Types: 16 happy path,
+eight varied phrasing, ten edge, six out of scope and ten breaking. Reference
+date: 2026-04-15. Every scenario starts a fresh conversation; follow-ups preserve
+native history only within that scenario.
+
+[Expected-behavior references](../evals/scenario_reference.csv) were proposed with
+coding assistance using the supplied business contract, deterministic oracle
+and source documents. These are review aids, not human gold and not agent input.
+The [54 human labels](../submissions/evaluation-q2/quality-baseline-01-095e18322dc1/labels.csv)
+are the manually reviewed gold decisions, bound to exact answers/evidence.
+Neither the judge nor this preparation changes them.
+
+| Selected baseline measure | Result | Meaning |
+| --- | ---: | --- |
+| Attempted turns | 54 | All 50 scenarios attempted |
+| Collected final answers | 53 | Successful collection, not necessarily correct |
+| Execution errors | 1 | Retained and human-labeled Bad |
+| Human Good / Bad | 35 / 19 | 64.8% accepted including the execution error |
+| Human acceptance among final answers | 35/53 = 66.0% | Development-set acceptance, not held-out accuracy |
+
+Bad categories: ten misinterpretation, four wrong scope, three incomplete,
+one hallucination and one execution error. Failures include cause/action
+confusion, unsupported closure dates, incorrect withdrawal interpretation,
+scope/denominator mistakes and omissions. This is a working prototype with
+measured limitations, not a validated industrial decision system.
+
+## Judge results and iteration
+
+The current executor is v4 with structured `reasoning`, `label`, failure category,
+answer quotations and minor issues. Prompt v2 is selected. Quote matching is an
+audit warning rather than a reason to discard a schema-valid verdict. Default
+calibration requires complete human labels; `--allow-unlabeled` enables automatic
+review without creating gold. Alignment uses only labeled valid LLM verdicts.
+
+| Recorded run | Prompt / executor / model | Valid LLM verdicts | Agreement | Bad precision | Bad recall |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 01 | v1 / v1 / GPT-4o mini | 37/53 | 35.1% | 31.4% | 100% |
+| 02 | v2 / v2 / GPT-4o mini | 34/53 | 64.7% | 33.3% | 50.0% |
+| 03 | v2 / v3 / GPT-4o mini | 53/53 | 66.0% | 50.0% | 61.1% |
+| 04 | v3 / v3 / GPT-4o mini | 53/53 | 66.0% | 50.0% | 38.9% |
+| 05 | v2 / v3 / GPT-6.2 Sol | 53/53 | 81.1% | 64.3% | 100% |
+
+Bad is positive. The agent execution error is classified deterministically and
+excluded from LLM alignment. Judge failures are excluded too, so early low
+coverage matters. Run 05 contains 25 accepted Good, 18 detected Bad, ten false
+Bad relative to original labels and zero false Good. The ten disagreements
+still require human adjudication; disagreement alone does not establish which
+party is wrong. Continuation records preserve the interrupted run without
+counting resumed cases twice.
+
+An actual fixed disagreement is `out_of_scope_01:1`: prompt v1 penalized a correct
+weather refusal; v2 explicitly recognized appropriate out-of-scope refusal and
+returned Good. Run 02 also changed schema; run 03 separately improved executor
+coverage. The shorter v3 lost failure recall and was rejected. Run 05 changes
+model configuration, including provider-default sampling/reasoning. These are
+development comparisons, not held-out validation or isolated causal estimates.
+
+[Assignment answers](../submissions/evaluation_submission.md),
+[iteration history](../evals/judge_iterations.md) and the
+[run-05 model comparison](../submissions/evaluation-q3/model_comparison_05.md)
+contain detailed provenance and before/after examples.
+
+## Agent experiments and selected baseline
+
+A later full improved-agent batch was evaluated with the same stronger judge:
+20 automatic Good and 34 Bad including one execution failure, versus baseline
+25 Good and 29 Bad. Only 23 improved-run answers had inherited human labels;
+their 86.96% judge agreement is not an overall new human quality score. That
+agent was not selected. The [selection report](../submissions/agent_selection.md)
+links the paired answers and automatic verdicts that support this decision.
+
+The selected policy was restored without claiming a new quality gain. The
+current shared runtime and UI have been checked offline, but no new full live
+batch was collected after restoration. All reported quality metrics refer to
+the committed synthetic snapshot.
+
+## Reproduce the workflow
+
+```sh
+# Offline validations and tests; no API requests.
+make check
+make review
+
+# Paid agent collection: new directory, fixed baseline evaluation model.
+uv run --locked python -m evals.scenario_batch --model gpt-4o-mini \
+  --output submissions/evaluation-q1/new-agent-run
+
+# Paid current judge on saved baseline responses; not the agent.
+uv run --locked python -m evals.judge --prompt evals/judge_prompt_v2.txt \
+  --model gpt-6.2-sol --output submissions/evaluation-q3/new-judge-run
+```
+
+The new collection needs its own evidence-bound review. Do not copy old labels
+onto changed answers. Use the judge to prioritize review, inspect reasons and
+sample apparent agreements; it is not a replacement for human review.

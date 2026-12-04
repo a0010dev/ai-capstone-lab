@@ -1,0 +1,18 @@
+{
+  "response_id": "happy_path_13:1",
+  "repeat": 1,
+  "evidence_hash": "f3dfc5e49f0d18fa27ff22109f5e5c224cc6250eb3e6c13c93857a8793abeb06",
+  "human_label": null,
+  "human_failure_category": null,
+  "method": "execution_status",
+  "verdict": {
+    "label": "bad",
+    "failure_category": "execution_error",
+    "answer_quotes": [],
+    "reasoning": "No validated final answer was collected because execution failed.",
+    "minor_issues": []
+  },
+  "elapsed_seconds": 1.6650001271045767e-06,
+  "quote_checks": [],
+  "agrees": null
+}

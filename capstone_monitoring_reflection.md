@@ -1,5 +1,9 @@
 # Monitoring the industrial reporting agent with Logfire
 
+> Historical Week 3–5 report. The old agent was removed on 2026-12-02.
+> Its examples and results describe the earlier contract. See the
+> [retirement inventory](archive/legacy_reporting/retirement.md) and current [README](README.md).
+
 Week 5 update — 6 November 2026
 
 ## Why I added monitoring

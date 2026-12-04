@@ -1,0 +1,6 @@
+# Keep executable source and inputs consistent across checkout platforms.
+* text=auto eol=lf
+
+# Frozen evidence must retain exact bytes and hashes, including original spacing.
+submissions/** -text -whitespace
+archive/** -text -whitespace

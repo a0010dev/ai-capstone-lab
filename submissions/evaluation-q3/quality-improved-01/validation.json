@@ -1,0 +1,29 @@
+{
+  "make_check": {
+    "exit_code": 0,
+    "passed": 301,
+    "deselected": 1,
+    "subtests_passed": 7,
+    "duration_seconds": 25.57,
+    "validations": [
+      "50 scenarios / 54 turns",
+      "54 original baseline human labels",
+      "8 monitoring scenarios / 9 turns"
+    ]
+  },
+  "judge_records": 54,
+  "llm_completed": 53,
+  "deterministic_execution_errors": 1,
+  "judge_request_errors": 0,
+  "all_frozen_source_hashes_valid": true,
+  "current_executor_matches_frozen_source": true,
+  "baseline_and_improved_human_labels_unchanged": true,
+  "summary_recomputed_identically": true,
+  "label_free_input_keys_verified": true,
+  "review_queue_counts": {
+    "review_first": 16,
+    "automatic_only": 36,
+    "covered_by_inherited_label": 2
+  },
+  "note": "Automatic verdicts are separate from inherited XP labels; no automatic human adjudication."
+}

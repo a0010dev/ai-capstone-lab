@@ -1,5 +1,13 @@
 # Judge iterations
 
+Current submission status (2026-12-04): executor **v4**, verdict schema **v2**,
+prompt **v2**. The default model remains `OPENAI_JUDGE_MODEL` / `gpt-4o-mini`.
+Run 05 (`gpt-6.2-sol`, executor v3) is the strongest recorded baseline alignment,
+not the implicit executable default. Selection statements below are dated
+iteration decisions. See the [active version map](../README.md#version)
+and [evaluation guide](../docs/evaluation.md).
+
+
 This is development calibration against the same 54 human-reviewed saved turns
 (35 Good, 19 Bad), not a held-out evaluation. The reporting agent and human labels
 are unchanged. Judge inputs exclude human labels, categories and reviewer notes.
@@ -209,3 +217,38 @@ cases; provenance is recorded in `quality-judge-05/continuation.json`. The base
 token estimate is $1.1148 before cache adjustments/uncollected attempts. See the
 [model comparison report](../submissions/evaluation-q3/model_comparison_05.md)
 for rationale checks and the next-project candidate decision.
+
+## Executor v4 — automatic evaluation of a new agent batch
+
+On 2026-12-03 the judge gained `--allow-unlabeled`. This separates using the
+judge from calibrating it: the default still requires complete human review,
+while automatic mode evaluates every selected attempted turn with optional
+human labels. There is no prompt/model change in this step.
+
+- Missing, assistant-only or incomplete annotations provide no gold label.
+  Stale evidence hashes are still rejected. No labels CSV is required when none
+  exists, and no judge invocation creates or changes human annotations.
+- Unlabeled verdicts have `human_label=null` and `agrees=null`. They are neither
+  agreements nor disagreements. Confusion counts and alignment ratios use only
+  valid LLM verdicts with complete human labels; all-unlabeled runs have null
+  accuracy/precision/recall. Execution failures remain deterministic Bad outside
+  LLM alignment metrics.
+- Summaries expose `llm_labeled_completed`, `llm_unlabeled_completed` and
+  `automatic_label_counts`; coverage and usage still include all completed LLM
+  verdicts. Snapshot manifests record mode, missing-label count and any existing
+  human-label source. Older executor/prompt snapshots remain unchanged.
+
+The new `quality-improved-01` agent batch has 23 inherited XP labels and 31
+unreviewed turns. Its automatic judge experiment uses the same `gpt-6.2-sol` and
+frozen run-05 prompt, with new outputs in
+`submissions/evaluation-q3/quality-improved-01/`. Alignment on these inherited
+labels is a limited consistency check, not fresh human validation of all 54
+turns or evidence that the new agent's quality improved. The run-specific
+offline `build_review_queue.py` compares saved verdicts, highlights label flips,
+execution changes, quote warnings and inherited-label disagreements, and keeps
+the known metadata-routing regressions (positions 51/53/54) visible even if a
+verdict stays Bad. Stable automatic cases can remain automatically evaluated;
+sample some of them when adjudicating wider quality claims.
+
+Offline validation after the change: `make check` passed 301 tests, one
+deselected test and seven subtests, plus scenario/label/monitoring validation.

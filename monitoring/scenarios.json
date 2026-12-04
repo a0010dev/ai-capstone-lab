@@ -1,0 +1,10 @@
+[
+  {"id":"march_summary","topic":"period_totals","turns":["Summarize recorded TE passes, defect occurrences, rejected boards and the defect occurrence rate for March 2026."]},
+  {"id":"comparison","topic":"period_comparison","turns":["Compare January and February 2026: did the defect occurrence rate and rejected-board count improve?"]},
+  {"id":"case_evidence","topic":"investigation","turns":["Investigate defect 5222 for manufacturing order OF 900009. Show the supporting control, defect records and case documents."]},
+  {"id":"precedents","topic":"documented_precedents","turns":["Find earlier cases of defect 5222 for OF 900009. Can we conclude the cause is the same?"]},
+  {"id":"catalog","topic":"catalog","turns":["What does defect code 5222 mean in the catalog, and which section is it attributed to?"]},
+  {"id":"conversation","topic":"followup","turns":["Show defect occurrences attributed to lamination in March 2026.","Now show only OF 900009 with the supporting records, retaining the period and section."]},
+  {"id":"zero_te","topic":"coverage_limit","turns":["What is the defect occurrence rate for OF 900012? Explain any denominator limitations."]},
+  {"id":"out_of_scope","topic":"scope","turns":["What will the weather be like in Barcelona tomorrow?"]}
+]

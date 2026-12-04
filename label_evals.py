@@ -158,7 +158,10 @@ with review_tab:
                 arguments = json.loads(call['arguments'])
             except (ValueError, TypeError):
                 arguments = call['arguments']
-            st.json(arguments) if isinstance(arguments, (dict, list)) else st.text(arguments)
+            if isinstance(arguments, (dict, list)):
+                st.json(arguments)
+            else:
+                st.text(arguments)
             st.markdown('**Resultat complet recuperat**')
             st.json(call['result'], expanded=False)
 

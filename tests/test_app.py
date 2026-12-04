@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from streamlit.testing.v1 import AppTest
 
 from est_prog.capstone_reporting.quality import QualityBackend
@@ -194,13 +196,17 @@ def test_failed_ui_turn_keeps_question_context_without_partial_tool_calls(monkey
         assert not any(item.get("type") == "function_call" for item in histories[1])
 
 
-def test_existing_legacy_session_starts_new_quality_conversation(monkeypatch):
+@pytest.mark.parametrize("prior_contract", [None, "quality-v1"])
+def test_existing_session_starts_new_baseline_conversation(monkeypatch, prior_contract):
     monkeypatch.setenv("OPENAI_API_KEY", "test-key")
     with patch("est_prog.capstone_reporting.quality_agent.run_quality_agent", return_value=result()) as run:
         app = AppTest.from_file(APP)
         app.session_state["messages"] = [{"role": "user", "content": "Consulta antiga"}]
         app.session_state["agent_history"] = [{"role": "user", "content": "Consulta antiga"}]
         app.session_state["pending_prompt"] = "Seguiment antic"
+        if prior_contract:
+            app.session_state["agent_contract"] = prior_contract
+            app.session_state["agent_revision"] = "experimental-overview"
         app.run()
         assert not app.exception
         assert not app.chat_message

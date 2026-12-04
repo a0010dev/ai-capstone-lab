@@ -33,8 +33,7 @@ async def test_real_stream_emits_tools_and_text_before_final_result(agent):
         events.append(event)
 
     result = await agent(
-        "Fes un Pareto de plaques retirades per codi de defecte de TE "
-        "entre el 2026-09-01 i el 2026-09-30, ambdós inclosos.",
+        "Show the rejected-board Pareto by defect code for March 2026.",
         on_event=collect,
     )
     returned = True
@@ -44,12 +43,12 @@ async def test_real_stream_emits_tools_and_text_before_final_result(agent):
     assert starts and len(starts) == len(ends)
     assert [event["call_id"] for event in starts] == [event["call_id"] for event in ends]
     assert [event["call"] for event in ends] == result["tool_calls"]
-    paretos = [event for event in starts if event["name"] == "get_defect_pareto"]
+    paretos = [event for event in starts if event["name"] == "analyze_quality"]
     assert paretos, starts
-    assert json.loads(paretos[0]["arguments"]) == {
-        "section": "TE", "date_from": "2026-09-01", "date_to": "2026-09-30",
-        "metric": "removed_boards",
-    }
+    arguments = json.loads(paretos[0]["arguments"])
+    assert arguments["period"] == {"date_from": "2026-03-01", "date_to": "2026-03-31"}
+    assert "removed_boards" in arguments["metrics"]
+    assert "code" in arguments["breakdowns"]
     final_round = max(event["round"] for event in events if event["type"] == "round_start")
     fragments = [event["delta"] for event in events
                  if event["type"] == "text_delta" and event["round"] == final_round]

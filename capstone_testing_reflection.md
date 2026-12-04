@@ -1,5 +1,9 @@
 # Capstone progress: a testable reporting project with a browser interface
 
+> Historical Week 3–5 report. The old agent was removed on 2026-12-02.
+> Its examples and results describe the earlier contract. See the
+> [retirement inventory](archive/legacy_reporting/retirement.md) and current [README](README.md).
+
 Week 4 update — 3 November 2026
 
 ## What I started
@@ -26,7 +30,7 @@ and the UI without executing notebook cells or duplicating the reporting logic.
 | Responsibility from the course | Implementation in my project |
 |---|---|
 | Data access and tools | [defects.py](est_prog/capstone_reporting/defects.py) |
-| Agent configuration and execution | [agent.py](est_prog/capstone_reporting/agent.py) |
+| Agent configuration and execution | [agent.py](submissions/evaluation-q1/quality-baseline-01/source_snapshot/est_prog/capstone_reporting/agent.py) |
 | Terminal demonstration | [__main__.py](est_prog/capstone_reporting/__main__.py), run with `python -m est_prog.capstone_reporting` |
 | Browser entry point | [app.py](app.py), run with `uv run streamlit run app.py` |
 | Dependencies and tests | `pyproject.toml`, `uv.lock` and `tests/` |
@@ -57,7 +61,7 @@ loading or cache is needed for the small local JSON fixture.
 
 I identified scenarios covering normal requests, tool selection, missing
 filters, comparisons and misleading interpretations. I implemented 14 pytest
-cases in [test_agent.py](tests/test_agent.py). Each case calls the real agent,
+cases in [test_agent.py](archive/legacy_reporting/tests/test_agent.py.txt). Each case calls the real agent,
 inspects its tool trace and checks specific response content. The tests cover
 the tool names and arguments, including section, inclusive dates and the
 requested Pareto metric.
@@ -74,7 +78,7 @@ October 2026. The expected call is `get_defect_pareto` with
 and an existing source record. Its percentages are `null` because the total
 is zero. The response must preserve that distinction.
 
-I also added an [LLM judge test](tests/test_judge.py) using `assert_criteria`.
+I also added an [LLM judge test](archive/legacy_reporting/tests/test_judge.py.txt) using `assert_criteria`.
 Its [three criteria](tests/judge_criteria.py) check the exact tool call,
 acknowledgement of existing defect records despite zero removals, and the
 absence of an unsupported defect rate or numeric Pareto percentage. Omitting
@@ -108,7 +112,7 @@ made the scope of each criterion explicit and placed the explanation before
 the boolean verdict in the structured output. The final calibration matched
 the expected labels in all 12 tests, with each example repeated twice.
 
-I then updated the [agent instructions](est_prog/capstone_reporting/agent.py)
+I then updated the [agent instructions](submissions/evaluation-q1/quality-baseline-01/source_snapshot/est_prog/capstone_reporting/agent.py)
 and the Pareto tool description to distinguish three situations:
 
 - Nonempty Pareto items with a zero total: defect records exist, but the

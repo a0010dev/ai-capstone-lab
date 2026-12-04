@@ -24,3 +24,20 @@ course_repository/
 # Local feedback storage and labeling process locks
 /data/user_feedback.sqlite3*
 /submissions/evaluation-q2/**/labels.lock
+
+# Generated deliverables and private data experiments
+/dist/
+/private-data/
+/data/real/
+
+# Local credential variants and workstation configuration
+.env.*
+!.env.example
+/.aws/
+/.codex/
+/.agents/
+/.streamlit/secrets.toml
+
+# Generated distribution files are never submission source
+*.zip
+*.zip.sha256

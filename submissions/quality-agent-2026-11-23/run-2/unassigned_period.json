@@ -1,7 +1,0 @@
-{
-  "id": "unassigned_period",
-  "question": "Per què el rebuig de la fitxa 900012 no entra al març?",
-  "status": "error",
-  "error_type": "UnexpectedModelBehavior",
-  "error": "Exceeded maximum output retries (2)"
-}

@@ -1,5 +1,9 @@
 # Capstone progress: from deterministic retrieval to a reporting agent
 
+> Historical Week 3–5 report. The old agent was removed on 2026-12-02.
+> Its examples and results describe the earlier contract. See the
+> [retirement inventory](archive/legacy_reporting/retirement.md) and current [README](README.md).
+
 Week 3 update — 18 October 2026
 
 ## What I started

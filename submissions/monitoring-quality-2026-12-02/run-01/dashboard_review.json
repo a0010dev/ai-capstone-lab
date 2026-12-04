@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-12-02T20:40:21.674019+01:00",
+  "reviewer_type": "human",
+  "provenance": "User confirmation in conversation",
+  "status": "user_reported_ok",
+  "dashboard_url": "https://logfire-eu.pydantic.dev/a0010dev/capstone?last=%221h%22",
+  "user_statement": "dashboard sembla ok",
+  "scope": "User reports dashboard appears OK; no detailed visual checklist or screenshot supplied.",
+  "automated_ui_inspection": false,
+  "navigation_note": "The URL uses a rolling one-hour window. For the recorded run select 2026-12-02 20:14–20:17 Europe/Madrid (19:14–19:17 UTC)."
+}

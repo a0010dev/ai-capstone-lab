@@ -1,0 +1,15 @@
+{
+  "scope": "Aggregates only; no questions, answers, comments, response or conversation identifiers exported. Database excluded from Git.",
+  "counts": [
+    {
+      "contract_or_backend": "v2",
+      "rating": 1,
+      "count": 1
+    },
+    {
+      "contract_or_backend": "quality-v1",
+      "rating": 0,
+      "count": 1
+    }
+  ]
+}

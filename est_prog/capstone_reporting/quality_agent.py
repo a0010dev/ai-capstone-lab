@@ -16,7 +16,7 @@ from pydantic_ai.capabilities import Instrumentation
 from pydantic_ai.messages import ToolReturnPart, UserPromptPart
 from pydantic_ai.models import Model
 
-from .agent import ReportingDeps, _run_with_agent
+from .runtime import ReportingDeps, _run_with_agent
 from .quality_instructions import QUALITY_INSTRUCTIONS
 from .quality_view import agent_view
 from .tools import QUALITY_TOOLS

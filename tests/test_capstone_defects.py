@@ -2,7 +2,7 @@
 import json
 import unittest
 
-from est_prog.capstone_reporting import (
+from est_prog.capstone_reporting.defects import (
     get_defect_summary, get_defect_detail, get_defect_pareto)
 
 

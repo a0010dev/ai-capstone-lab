@@ -1,0 +1,205 @@
+"""Source-wide discovery must not become a metric report or a case-evidence bypass."""
+from copy import deepcopy
+import json
+from pathlib import Path
+
+import pytest
+from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart, ToolReturnPart
+from pydantic_ai.models.function import FunctionModel
+
+from est_prog.capstone_reporting.quality import QualityBackend, SOURCE_FILES
+from est_prog.capstone_reporting.quality_agent import run_quality_agent
+from est_prog.capstone_reporting.quality_view import agent_view
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = 'Dades sintètiques · capstone-quality-demo · snapshot 2026-04-02. '
+
+
+def changed_backend(tmp_path, change):
+    sources = {n: json.loads((ROOT / 'data' / n).read_text()) for n in SOURCE_FILES}
+    change(sources)
+    for name, data in sources.items():
+        (tmp_path / name).write_text(json.dumps(data))
+    return QualityBackend(tmp_path)
+
+
+def test_overview_counts_entire_sources_and_separates_record_dates_from_snapshot():
+    backend = QualityBackend()
+    raw = backend.analyze_quality(overview_only=True)
+    availability = raw['data_availability']
+    assert raw['result_type'] == 'dataset_overview'
+    assert raw['snapshot_date'] == '2026-04-02'
+    assert availability['scope'] == 'entire_source_snapshot'
+    assert availability['counts'] == {'manufacturing_orders':16, 'programming_references':16,
+                                      'controls':28, 'defect_records':len(backend.errors),
+                                      'case_documents':10, 'catalog_codes':873}
+    assert availability['manufacturing_orders_without_te'] == 1
+    provenance = availability['source_provenance']
+    assert provenance['operational_records']['kind'] == provenance['case_documents']['kind'] == 'synthetic'
+    assert provenance['defect_catalog']['kind'] == 'development_erp_export'
+    assert availability['date_ranges']['controls'] == {
+        'oldest':'2026-01-01', 'newest':'2026-04-01', 'date_field':'ctx_f_dti'}
+    assert availability['date_ranges']['document_creation']['oldest'] == '2026-01-05'
+    assert 'totals' not in raw and 'query_ref' not in raw
+    assert backend.analyze_quality()['totals']['fitxa_count'] == 15
+    before = deepcopy(raw)
+    view = agent_view('analyze_quality', raw)
+    assert raw == before
+    assert view['data_availability'] == availability
+    assert 'snapshot_fingerprint' not in view
+    raw['data_availability']['counts']['controls'] = 999
+    raw['data_availability']['source_provenance']['defect_catalog']['metadata'].clear()
+    assert backend.analyze_quality(overview_only=True)['data_availability']['counts']['controls'] == 28
+    assert backend.analyze_quality(overview_only=True)['data_availability']['source_provenance']['defect_catalog']['metadata']
+
+
+def test_coverage_is_computed_from_changed_sources_not_prompt_or_te_population(tmp_path):
+    def change(sources):
+        data = sources['manufacturing_cases.json']
+        docs = sources['quality_documents.json']
+        data['source']['snapshot_date'] = docs['source']['snapshot_date'] = '2026-04-03'
+        other = [c for c in data['controls'] if not QualityBackend._is_te(c)]
+        other[0]['ctx_f_dti'] = '2025-12-31'
+        other[-1]['ctx_f_dti'] = '2026-04-02'
+        docs['documents'][0]['created_date'] = '2025-12-30'
+        docs['documents'][-1]['created_date'] = '2026-04-03'
+    r = changed_backend(tmp_path, change).analyze_quality(overview_only=True)
+    dates = r['data_availability']['date_ranges']
+    assert r['snapshot_date'] == '2026-04-03'
+    assert dates['controls']['oldest'] == '2025-12-31' and dates['controls']['newest'] == '2026-04-02'
+    assert dates['first_te_cohorts']['oldest'] == '2026-01-01'
+    assert dates['first_te_cohorts']['newest'] == '2026-04-01'
+    assert dates['document_creation']['oldest'] == '2025-12-30'
+    assert dates['document_creation']['newest'] == '2026-04-03'
+
+
+def test_empty_operational_records_have_null_dates_but_catalog_remains_available(tmp_path):
+    def change(sources):
+        for key in ['fitxes','programacions','controls']:
+            sources['manufacturing_cases.json'][key] = []
+        sources['quality_documents.json']['documents'] = []
+    data = changed_backend(tmp_path, change).analyze_quality(overview_only=True)['data_availability']
+    assert data['counts']['manufacturing_orders'] == data['counts']['controls'] == data['counts']['case_documents'] == 0
+    assert data['counts']['catalog_codes'] == 873
+    assert all(d['oldest'] is None and d['newest'] is None for d in data['date_ranges'].values())
+
+
+@pytest.mark.parametrize('kwargs', [
+    {'period':{'date_from':'2026-03-01','date_to':'2026-03-31'}},
+    {'filters':{'fitxes':[900009]}}, {'metrics':['removed_boards']},
+    {'comparison_period':{'date_from':'2026-02-01','date_to':'2026-02-28'}},
+    {'breakdowns':['code']}, {'top_n':1},
+])
+def test_report_arguments_take_precedence_and_preserve_query_evidence_and_totals(kwargs):
+    backend = QualityBackend()
+    expected = backend.analyze_quality(**kwargs)
+    normalized = backend.analyze_quality(overview_only=True, **kwargs)
+    notice = normalized.pop('mode_resolution')
+    assert notice['requested_overview_only'] is True
+    assert notice['effective_overview_only'] is False
+    assert notice['effective_mode'] == 'quality_analysis'
+    assert notice['report_arguments'] == list(kwargs)
+    # Compare the whole calculation, breakdowns, coverage and query_ref, not just
+    # a coincidentally equal headline count. The exact ref must remain usable.
+    assert normalized == expected
+    assert backend.get_quality_evidence(normalized['query_ref']) == backend.get_quality_evidence(expected['query_ref'])
+    assert agent_view('analyze_quality', {**normalized, 'mode_resolution': notice})['mode_resolution'] == notice
+
+
+@pytest.mark.parametrize('kwargs', [
+    {'period': {'date_from': '2026-02-29', 'date_to': '2026-03-31'}},
+    {'filters': {'fitxes': [999999]}},
+    {'metrics': []}, {'metrics': ['unknown_metric']}, {'top_n': 0},
+    {'period': {'date_from': '2026-03-31', 'date_to': '2026-03-01'}},
+])
+def test_normalization_does_not_hide_invalid_report_arguments(kwargs):
+    with pytest.raises(ValueError):
+        QualityBackend().analyze_quality(overview_only=True, **kwargs)
+
+
+def test_normalized_comparison_preserves_both_periods_filters_and_breakdowns():
+    backend = QualityBackend()
+    kwargs = dict(period={'date_from': '2026-03-01', 'date_to': '2026-03-31'},
+                  comparison_period={'date_from': '2026-02-01', 'date_to': '2026-02-28'},
+                  metrics=['removed_boards'], filters={'codes': [5152]}, breakdowns=['fitxa'], top_n=1)
+    result = backend.analyze_quality(overview_only=True, **kwargs)
+    assert result.pop('mode_resolution')['report_arguments'] == [
+        'period', 'metrics', 'comparison_period', 'filters', 'breakdowns', 'top_n']
+    assert result == backend.analyze_quality(**kwargs)
+
+
+@pytest.mark.asyncio
+async def test_agent_receives_report_instead_of_retry_when_overview_conflicts_with_period():
+    calls = 0
+    def respond(messages, info):
+        nonlocal calls
+        calls += 1
+        assert len(info.function_tools) == 4
+        if calls == 1:
+            return ModelResponse(parts=[ToolCallPart('analyze_quality', {
+                'overview_only': True, 'period': {'date_from': '2026-01-01', 'date_to': '2026-01-31'},
+                'metrics': ['recorded_te_boards', 'removed_boards']})])
+        part = next(p for p in messages[-1].parts if isinstance(p, ToolReturnPart))
+        assert part.outcome == 'success'
+        assert part.content['mode_resolution']['effective_mode'] == 'quality_analysis'
+        assert part.content['totals']['recorded_te_boards'] == 48
+        assert part.content['totals']['removed_boards'] == 4
+        return ModelResponse(parts=[TextPart(SOURCE + 'Gener: 48 passades TE i 4 plaques retirades.')])
+    result = await run_quality_agent('Resumeix TE i retirades de gener de 2026.', model=FunctionModel(respond))
+    assert calls == 2 and len(result['tool_calls']) == 1
+
+
+@pytest.mark.parametrize('flag', [1, 'true', None])
+def test_backend_requires_explicit_boolean_overview_flag(flag):
+    with pytest.raises(ValueError, match='boolean'):
+        QualityBackend().analyze_quality(overview_only=flag)
+
+
+@pytest.mark.asyncio
+async def test_explaining_metadata_needs_no_case_evidence_even_after_a_case_in_history():
+    calls = 0
+    def seeded(messages, info):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            return ModelResponse(parts=[ToolCallPart('analyze_quality', {'filters':{'fitxes':[900014]}})])
+        if calls == 2:
+            result = next(p.content for m in reversed(messages) for p in m.parts if isinstance(p, ToolReturnPart))
+            return ModelResponse(parts=[ToolCallPart('get_quality_evidence', {'query_ref':result['query_ref']})])
+        return ModelResponse(parts=[TextPart(SOURCE+'Quatre retirades segons DEMO-14-TE1-D4131.')])
+    first = await run_quality_agent('Explica les retirades de OF 900014', model=FunctionModel(seeded))
+    def respond(messages, info):
+        assert len(info.function_tools) == 4
+        latest = messages[-1]
+        result = next((p.content for p in latest.parts if isinstance(p, ToolReturnPart)), None)
+        if result is None:
+            return ModelResponse(parts=[ToolCallPart('analyze_quality', {'overview_only':True})])
+        assert result['result_type'] == 'dataset_overview'
+        return ModelResponse(parts=[TextPart(SOURCE+'Tinc 16 OF i controls entre 2026-01-01 i 2026-04-01.')])
+    answer = await run_quality_agent("Explica'm quines dades tens i entre quines dates hi ha controls",
+                                    model=FunctionModel(respond),message_history=first['message_history'])
+    assert len(answer['tool_calls']) == 1
+    assert answer['tool_calls'][0]['result']['result_type'] == 'dataset_overview'
+
+
+@pytest.mark.asyncio
+async def test_global_metadata_cannot_replace_requested_case_investigation():
+    calls = 0
+    def respond(messages, info):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            return ModelResponse(parts=[ToolCallPart('analyze_quality', {'overview_only':True})])
+        if calls == 2:
+            return ModelResponse(parts=[TextPart(SOURCE+'Hi ha una retirada.')])
+        if calls == 3:
+            feedback = str(messages[-1].parts)
+            assert 'Retrieve the requested OF' in feedback
+            return ModelResponse(parts=[ToolCallPart('analyze_quality', {'filters':{'fitxes':[900009]}})])
+        if calls == 4:
+            result = next(p.content for p in messages[-1].parts if isinstance(p, ToolReturnPart))
+            return ModelResponse(parts=[ToolCallPart('get_quality_evidence', {'query_ref':result['query_ref']})])
+        return ModelResponse(parts=[TextPart(SOURCE+'Retirada registrada a DEMO-09-TE1-D5222.')])
+    answer = await run_quality_agent('Explica OF 900009',model=FunctionModel(respond))
+    assert calls == 5
+    assert len(answer['tool_calls']) == 3

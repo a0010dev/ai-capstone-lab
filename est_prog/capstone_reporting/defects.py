@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Fixture-only arithmetic, not validated ERP business rules."""
+"""Historical fixture arithmetic, retained only for legacy backend tests.
+
+Not exported by the package and not used by the quality agent. See
+docs/legacy_agent_retirement.md before reusing the old notebook examples.
+"""
 import json
 import os
 import re

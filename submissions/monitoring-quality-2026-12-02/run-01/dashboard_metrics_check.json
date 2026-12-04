@@ -1,0 +1,27 @@
+{
+  "verified_at_utc": "2026-12-02T19:18:05.450604+00:00",
+  "query_sha256": "217c8d846ad4b4e0a054406aea57dad70416ce84eeaae276490d9756f260b04c",
+  "rows": [
+    {
+      "status": "failed",
+      "turns": 1,
+      "input_tokens": 81454,
+      "output_tokens": 2687,
+      "model_requests": 9,
+      "mean_seconds": 56.76746657900003,
+      "estimated_cost_usd_known_sum": 0.0138303,
+      "unknown_cost_turns": 0
+    },
+    {
+      "status": "completed",
+      "turns": 8,
+      "input_tokens": 113243,
+      "output_tokens": 4703,
+      "model_requests": 23,
+      "mean_seconds": 11.78877188037518,
+      "estimated_cost_usd_known_sum": 0.01980825,
+      "unknown_cost_turns": 0
+    }
+  ],
+  "verification": "Dashboard metrics SQL executed through read API; dashboard UI not inspected"
+}

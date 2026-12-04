@@ -1,0 +1,14 @@
+{
+  "source_files_match_frozen_manifest": true,
+  "local_and_remote_reconciled": true,
+  "remote_spans": 81,
+  "credential_scan": "No configured credential values found in artifacts",
+  "guide_links_valid": true,
+  "offline_tests": {
+    "passed": 282,
+    "deselected": 1,
+    "subtests_passed": 7
+  },
+  "dashboard_ui_verified": false,
+  "clean_checkout": "Deferred until remaining project validation, per user instruction"
+}

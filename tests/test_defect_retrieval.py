@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from est_prog.capstone_reporting import (
+from est_prog.capstone_reporting.defects import (
     filter_defects, get_defect_detail, load_defects,
 )
 

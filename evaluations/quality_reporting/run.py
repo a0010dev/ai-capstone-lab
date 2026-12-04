@@ -157,7 +157,7 @@ async def run_batch(output, *, model, judge_model=None, today="2026-04-15", scen
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     files = [SCENARIOS, SCENARIOS.with_name("expected_results.json"), Path(__file__), ROOT / "pyproject.toml", ROOT / "uv.lock"]
-    files += [ROOT / "est_prog/capstone_reporting" / n for n in ("agent.py", "quality_agent.py", "quality_instructions.py", "quality_view.py", "quality.py", "quality_models.py", "tools.py", "models.py")]
+    files += [ROOT / "est_prog/capstone_reporting" / n for n in ("runtime.py", "quality_agent.py", "quality_instructions.py", "quality_view.py", "quality.py", "quality_models.py", "tools.py", "models.py")]
     files += [ROOT / "data" / n for n in ("manufacturing_cases.json", "defect_catalog.json", "quality_documents.json")]
     _write(output / "manifest.json", {"model": model, "judge_model": judge_model, "reference_date": today,
            "created_at_utc": datetime.now(timezone.utc).isoformat(), "reviewer_type": "llm_uncalibrated" if judge_model else None,

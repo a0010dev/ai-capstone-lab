@@ -25,7 +25,7 @@ from est_prog.capstone_reporting.models import resolve_model
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PROMPT = Path(__file__).with_name('judge_prompt_v2.txt')
-EXECUTOR_VERSION = 3
+EXECUTOR_VERSION = 4
 CONTRACT_PATH = 'evals/business_contract.txt'
 FailureCategory = Literal['hallucination', 'wrong_scope', 'incorrect_calculation',
                           'misinterpretation', 'incomplete', 'tool_misuse',
@@ -71,7 +71,7 @@ def read_contract(run):
     return content.decode('utf-8')
 
 
-def build_cases(run, labels, contract, selected=None):
+def build_cases(run, labels, contract, selected=None, *, allow_unlabeled=False):
     """Separate gold/notes from the exact evidence sent to the model."""
     selected = set(selected or [])
     known = {item['response_id'] for item in run['items']}
@@ -87,13 +87,14 @@ def build_cases(run, labels, contract, selected=None):
                 raise ValueError(f'Unexecuted turn cannot be judged: {identifier}')
             continue
         gold = labels.get(identifier)
-        if (not gold or gold['reviewer_type'] != 'human'
-                or gold['label'] not in {'good', 'bad'}
-                or (gold['label'] == 'bad' and not gold['failure_category'])):
-            raise ValueError(f'Complete human review required: {identifier}')
-        if gold['evidence_hash'] != item['evidence_hash'] or gold['run_id'] != run['run_id']:
+        if gold and (gold['evidence_hash'] != item['evidence_hash'] or gold['run_id'] != run['run_id']):
             raise ValueError(f'Stale label evidence: {identifier}')
-        if item['status'] == 'error' and gold['label'] != 'bad':
+        usable_gold = (gold is not None and gold['reviewer_type'] == 'human'
+                       and gold['label'] in {'good', 'bad'}
+                       and (gold['label'] != 'bad' or bool(gold['failure_category'])))
+        if not usable_gold and not allow_unlabeled:
+            raise ValueError(f'Complete human review required: {identifier}')
+        if usable_gold and item['status'] == 'error' and gold['label'] != 'bad':
             raise ValueError(f'An execution error cannot have a Good label: {identifier}')
         evidence = dict(question=item['query'], answer=item['answer'], tool_calls=item['tool_calls'],
                         previous_turns=item['context'], reference_date=item['reference_date'],
@@ -101,9 +102,10 @@ def build_cases(run, labels, contract, selected=None):
                         scenario_guidance=item['expected_behavior'])
         cases.append(dict(response_id=identifier, scenario_id=item['scenario_id'],
                           evidence_hash=item['evidence_hash'], status=item['status'], evidence=evidence,
-                          human_label=gold['label'], human_failure_category=gold['failure_category']))
+                          human_label=gold['label'] if usable_gold else None,
+                          human_failure_category=gold['failure_category'] if usable_gold else None))
     if not cases:
-        raise ValueError('No human-reviewed attempted responses selected')
+        raise ValueError('No attempted responses selected')
     return cases
 
 
@@ -129,22 +131,26 @@ async def judge_one(evidence, model, prompt):
 
 def summarize(records):
     llm = [r for r in records if r['method'] == 'llm' and 'verdict' in r]
+    labeled = [r for r in llm if r.get('human_label') in {'good', 'bad'}]
     confusion = {human: {judge: 0 for judge in ('good', 'bad')} for human in ('good', 'bad')}
-    for record in llm:
+    for record in labeled:
         confusion[record['human_label']][record['verdict']['label']] += 1
     usages = [r['usage'] for r in llm]
     tp, fp = confusion['bad']['bad'], confusion['good']['bad']
     fn = confusion['bad']['good']
-    accuracy = sum(r['agrees'] for r in llm) / len(llm) if llm else None
+    agreements = sum(r['agrees'] for r in labeled)
+    accuracy = agreements / len(labeled) if labeled else None
     return dict(total=len(records), llm_completed=len(llm),
+                llm_labeled_completed=len(labeled), llm_unlabeled_completed=len(llm) - len(labeled),
+                automatic_label_counts=dict(Counter(r['verdict']['label'] for r in llm)),
                 deterministic_execution_errors=sum(r['method'] == 'execution_status' for r in records),
                 judge_request_errors=sum('error' in r for r in records),
-                llm_agreements=sum(r['agrees'] for r in llm),
-                llm_agreement_rate=sum(r['agrees'] for r in llm) / len(llm) if llm else None,
+                llm_agreements=agreements,
+                llm_agreement_rate=accuracy,
                 accuracy=accuracy,
                 precision_bad=tp / (tp + fp) if tp + fp else None,
                 recall_bad=tp / (tp + fn) if tp + fn else None,
-                metric_scope='Valid LLM verdicts only; judge errors and deterministic execution failures excluded. Bad is positive. Undefined ratios are null.',
+                metric_scope='Alignment metrics use only valid LLM verdicts with available human labels; unlabeled answers, judge errors and deterministic execution failures are excluded. Bad is positive. Undefined ratios are null.',
                 llm_coverage=len(llm) / sum(r['method'] == 'llm' for r in records)
                 if any(r['method'] == 'llm' for r in records) else None,
                 confusion_matrix=confusion,
@@ -155,13 +161,13 @@ def summarize(records):
                     any(q['status'] == 'unverified' for q in r.get('quote_checks', [])) for r in llm),
                 disagreements=[dict(response_id=r['response_id'], repeat=r['repeat'],
                                     human_label=r['human_label'], judge_label=r['verdict']['label'])
-                               for r in records if 'verdict' in r and not r['agrees']],
+                               for r in records if 'verdict' in r and r.get('agrees') is False],
                 input_tokens=sum(u['input_tokens'] for u in usages),
                 output_tokens=sum(u['output_tokens'] for u in usages),
                 estimated_cost_usd=sum(u['estimated_cost_usd'] for u in usages)
                 if all(u['estimated_cost_usd'] is not None for u in usages) else None,
                 cost_note='Repository estimates for completed judge calls only; failures may incur additional usage.',
-                scope='Development calibration against human labels; not held-out judge accuracy. Repetitions are not independent cases.')
+                scope='Automatic evaluation; alignment on the available human-labeled subset only, which may include inherited labels. Not held-out judge accuracy or overall human agent quality. Repetitions are not independent cases.')
 
 
 async def evaluate(cases, *, output, model, prompt, repeats=1, concurrency=2, judge_function=None):
@@ -189,7 +195,8 @@ async def evaluate(cases, *, output, model, prompt, repeats=1, concurrency=2, ju
         record['elapsed_seconds'] = perf_counter() - timer
         if 'verdict' in record:
             record['quote_checks'] = check_quotes(record['verdict']['answer_quotes'], case['evidence']['answer'])
-            record['agrees'] = record['verdict']['label'] == case['human_label']
+            record['agrees'] = (record['verdict']['label'] == case['human_label']
+                                if case['human_label'] is not None else None)
         save(output / f"{case['response_id'].replace(':', '-')}-repeat{repeat}.json", record)
         print(case['response_id'], repeat, record.get('verdict', {}).get('label', 'ERROR'), flush=True)
         return record
@@ -217,17 +224,19 @@ async def evaluate(cases, *, output, model, prompt, repeats=1, concurrency=2, ju
     return summary
 
 
-def prepare_output(output, run, labels_path, prompt_path, cases, *, model, repeats, concurrency):
+def prepare_output(output, run, labels_path, prompt_path, cases, *, model, repeats, concurrency, allow_unlabeled=False):
     """A new experiment only; preserve sources and exact judge inputs."""
     output = Path(output)
     prompt = Path(prompt_path).read_text(encoding='utf-8')
     if not prompt.strip():
         raise ValueError('Judge prompt is empty')
-    paths = [Path(prompt_path), Path(labels_path), run['folder'] / 'manifest.json',
+    paths = [Path(prompt_path), run['folder'] / 'manifest.json',
              run['folder'] / 'scenarios.csv', run['folder'] / 'scenario_reference.csv',
              run['folder'] / 'source_snapshot' / CONTRACT_PATH,
              Path(__file__), Path(labeling.__file__), ROOT / 'est_prog/capstone_reporting/models.py',
              ROOT / 'est_prog/capstone_reporting/cost_tracker.py', ROOT / 'pyproject.toml', ROOT / 'uv.lock']
+    if Path(labels_path).exists():
+        paths.append(Path(labels_path))
     paths += [run['folder'] / (sid + '.json') for sid in sorted({c['scenario_id'] for c in cases})]
     output.mkdir(parents=True, exist_ok=False)
     hashes = {}
@@ -240,10 +249,13 @@ def prepare_output(output, run, labels_path, prompt_path, cases, *, model, repea
     save(output / 'manifest.json', dict(created_at=datetime.now(timezone.utc).isoformat(),
         executor_version=EXECUTOR_VERSION, verdict_schema_version=2,
         run_id=run['run_id'], model=model, repeats=repeats, concurrency=concurrency,
-        response_ids=[c['response_id'] for c in cases], human_labels=dict(Counter(c['human_label'] for c in cases)),
+        mode='automatic' if allow_unlabeled else 'calibration',
+        response_ids=[c['response_id'] for c in cases],
+        human_labels=dict(Counter(c['human_label'] for c in cases if c['human_label'] is not None)),
+        unlabeled_responses=sum(c['human_label'] is None for c in cases),
         python=platform.python_version(), packages={p: version(p) for p in ('pydantic-ai-slim', 'openai')},
         source_sha256=hashes, scope='Development calibration; no held-out accuracy claim.',
-        gold_provenance='Human labels from the manual review app; notes and labels excluded from judge inputs.'))
+        gold_provenance='Available human labels, possibly inherited by user instruction. Missing or incomplete/assistant labels are not gold in automatic mode. Notes and labels excluded from judge inputs. No labels are written.'))
     (output / 'prompt.txt').write_text(prompt, encoding='utf-8')
     (output / 'contract.txt').write_text(cases[0]['evidence']['reporting_contract'], encoding='utf-8')
     save(output / 'inputs.json', [dict(response_id=c['response_id'], evidence=c['evidence']) for c in cases if c['status'] == 'completed'])
@@ -260,6 +272,8 @@ def main():
     parser.add_argument('--response-id', action='append', default=[])
     parser.add_argument('--repeats', type=int, default=1)
     parser.add_argument('--concurrency', type=int, default=2)
+    parser.add_argument('--allow-unlabeled', action='store_true',
+                        help='Evaluate attempted answers without requiring human labels; alignment uses only available complete human labels.')
     parser.add_argument('--validate-only', action='store_true')
     args = parser.parse_args()
     try:
@@ -268,12 +282,13 @@ def main():
         run = labeling.load_run(args.run)
         labels_path = args.labels or labeling.default_label_path(run)
         labels = labeling.read_labels(labels_path, run)
-        cases = build_cases(run, labels, read_contract(run), args.response_id)
+        cases = build_cases(run, labels, read_contract(run), args.response_id, allow_unlabeled=args.allow_unlabeled)
         if not args.prompt.read_text(encoding='utf-8').strip():
             raise ValueError('Judge prompt is empty')
         if args.validate_only:
             print(json.dumps(dict(responses=len(cases),
-                human_labels=dict(Counter(c['human_label'] for c in cases)),
+                human_labels=dict(Counter(c['human_label'] for c in cases if c['human_label'] is not None)),
+                unlabeled_responses=sum(c['human_label'] is None for c in cases),
                 planned_llm_calls=sum(c['status'] == 'completed' for c in cases) * args.repeats,
                 execution_errors=sum(c['status'] == 'error' for c in cases)), indent=2))
             return
@@ -284,7 +299,8 @@ def main():
             raise ValueError('OPENAI_API_KEY is required for real judge calls')
         model = args.model or os.getenv('OPENAI_JUDGE_MODEL', 'gpt-4o-mini')
         prompt = prepare_output(args.output, run, labels_path, args.prompt, cases,
-                                model=model, repeats=args.repeats, concurrency=args.concurrency)
+                                model=model, repeats=args.repeats, concurrency=args.concurrency,
+                                allow_unlabeled=args.allow_unlabeled)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.error(str(exc))
     summary = asyncio.run(evaluate(cases, output=args.output, model=model, prompt=prompt,

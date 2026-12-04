@@ -1,0 +1,6 @@
+{
+  "verified_at_utc": "2026-12-02T19:17:43.395660+00:00",
+  "query_sha256": "0d249d120f16e033e9881da37d097532a0ac2352289156fb3757aaf4abfcff8c",
+  "returned_rows": 9,
+  "verification": "Dashboard SQL executed successfully through read API; dashboard UI not inspected"
+}

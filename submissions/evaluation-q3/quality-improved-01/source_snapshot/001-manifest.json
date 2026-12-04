@@ -1,0 +1,49 @@
+{
+  "created_at": "2026-12-03T12:11:16.732704+00:00",
+  "config": {
+    "schema_version": 2,
+    "model": "gpt-4o-mini",
+    "concurrency": 2,
+    "backend": "quality-v1",
+    "max_rounds": 16,
+    "scenarios_sha256": "b693d3899756469de24be0873041171f28c0fadd137bee8d2a68da98c110d2cc",
+    "reference_sha256": "fb7d73f8ee830009cf8fe081ad41ed73e9c775ee8666e97fc5da580bfeb08494",
+    "hashes": {
+      "uv.lock": "86a489ebff762eb08d2610f85c8c78c87dd9fca30e552efb441427348180de26",
+      "pyproject.toml": "909f7eb74037e305d4a7ab8667945734ee1915c5f9e085b1f80475446236cfe3",
+      "evals/business_contract.txt": "2ff93b164f6377f936dedac74beaadb77a8abd0afab0e088c196ae7019c5799c",
+      "data/manufacturing_cases.json": "cff8c01291e926c13687325f870de16c7edb7a949b41a0deaddfd29b55a2a164",
+      "data/defect_catalog.json": "c68e895a681c11e8d0bda76c66e3c10f76d3e65b94df61b826f88c45b2f9926a",
+      "data/quality_documents.json": "0b2149dac5418e36e4cda332ada5c96847535c2fdd74ea4ba07b1f6d22e63584",
+      "evaluations/quality_reporting/expected_results.json": "bd8bbece263c4c9e9d02dbb5897a3cd37e66b7c48b296f8180f065f30e51fa6e",
+      "evaluations/quality_reporting/agent_scenarios.json": "7d201291011dfd9c57a28425fa4b86d8b1778ceb64634e66afaa4ffdb441ee8b",
+      "evals/scenario_batch.py": "c75d9e4fcf117eb434498ae9fbcd9d0a1aa857290a7ecd2a6febd9faa2578e3e",
+      "evals/__init__.py": "a07b429c21e86461e8ed70a917e1e8ab93ae2de3da7d86d16c7093fd6768643f",
+      "est_prog/capstone_reporting/__init__.py": "ae33dcbd54cb14402cc0ee66d452040625c74e4afa9af046e014e3f29e951b43",
+      "est_prog/capstone_reporting/__main__.py": "96586a16d73f7478f0761ce382ce3ad537c3d42da611e89b1aaf8ab7c3dfe4e0",
+      "est_prog/capstone_reporting/cost_tracker.py": "3f08ed4d37775a61a5f87a8ccb41402131ddcec54b04e83484219e0d74c7a5e9",
+      "est_prog/capstone_reporting/defects.py": "24a2cf8d3f3a674a1aa8577b2b9bad09335f934f753b2b60f5268b5ac14463be",
+      "est_prog/capstone_reporting/feedback.py": "d9e202424cbe7fb5aea2ff34009d0cc3ffa95e8900f5b9c1356f0cd210e126ec",
+      "est_prog/capstone_reporting/inspect_trace.py": "2557ea4c50e7131d3f6db22a75ffb28526c22610f90425205ddc3d4a849a5dae",
+      "est_prog/capstone_reporting/models.py": "06349db2734d54783cf5e529e336c1e41c0c1ec8d7025daf24e602656be4e289",
+      "est_prog/capstone_reporting/monitoring.py": "b2cfb20caa070c8f02856ce7279e793ffeb9e917b68b27fd82d1a530357ea4ca",
+      "est_prog/capstone_reporting/quality.py": "3b17f54470ea17233532e28895375b564649b4923021a3f04909e8a211d4c8b5",
+      "est_prog/capstone_reporting/quality_agent.py": "af4aa77902af304bbee69a03c568f1b71f8bc7248c7313017329ae6b1f211b3a",
+      "est_prog/capstone_reporting/quality_instructions.py": "770c23d6a03f973c52534e488444d7bfffd6955bbdf95e31b7dd8fc5bc7b4e45",
+      "est_prog/capstone_reporting/quality_models.py": "d5220349e0db8747421fde6a07feaa627209a4cadf3d075a7b2a12a1d8c2bdbc",
+      "est_prog/capstone_reporting/quality_view.py": "6e2e176e3055e4fd9261bdb7bc40351cd81944b9e967cdd5d0c491ad1ebe9d19",
+      "est_prog/capstone_reporting/runtime.py": "35872a55e5cda7c50b296bc1eefd7e766493808dfe2009eb33c99a4c1238ec82",
+      "est_prog/capstone_reporting/tools.py": "6eb3b13cbc52daefcc25067d9df36f201575101708ceff8d1443f88c3c1dc0db"
+    },
+    "python": "3.13.16",
+    "packages": {
+      "pydantic-ai-slim": "2.66.0",
+      "openai": "3.46.0",
+      "logfire": "5.4.0"
+    }
+  },
+  "purpose": "Question 1: batch collection, no quality verdicts",
+  "human_review": "pending",
+  "judge_used": false,
+  "provenance": "Assistant-designed scenarios; human review pending."
+}

@@ -8,11 +8,11 @@ from pydantic_ai.messages import ModelResponse, TextPart, ToolCallPart
 from pydantic_ai.models.function import DeltaToolCall, FunctionModel
 from pydantic_ai.usage import RequestUsage
 
-from est_prog.capstone_reporting.agent import run_agent
+from est_prog.capstone_reporting.quality_agent import run_quality_agent
 from est_prog.capstone_reporting.cost_tracker import CostAccumulator, cost_usd
 from est_prog.capstone_reporting.monitoring import configure_monitoring, monitoring_session
 
-FILTERS = dict(section="TE", date_from="2026-09-01", date_to="2026-09-30")
+FILTERS = {"period": {"date_from": "2026-03-01", "date_to": "2026-03-31"}}
 
 
 @pytest.fixture
@@ -37,9 +37,9 @@ def test_course_cost_formula_and_unpriced_or_missing_usage():
 @pytest.mark.parametrize("streaming", [False, True])
 async def test_two_turn_session_has_one_trace_and_counts_each_response_once(exporter, streaming):
     responses = iter([
-        ModelResponse(parts=[ToolCallPart("get_defect_summary", FILTERS)],
+        ModelResponse(parts=[ToolCallPart("analyze_quality", FILTERS)],
                       usage=RequestUsage(input_tokens=100, output_tokens=20)),
-        ModelResponse(parts=[TextPart("12 synthetic-defects-v1")],
+        ModelResponse(parts=[TextPart("8 capstone-quality-demo 2026-04-02")],
                       usage=RequestUsage(input_tokens=100, output_tokens=20)),
         ModelResponse(parts=[TextPart("Follow-up")],
                       usage=RequestUsage(input_tokens=200, output_tokens=30)),
@@ -61,8 +61,8 @@ async def test_two_turn_session_has_one_trace_and_counts_each_response_once(expo
         pass
 
     with monitoring_session() as costs:
-        first = await run_agent("Summary", model=model, on_event=collect if streaming else None)
-        second = await run_agent("Follow-up", model=model,
+        first = await run_quality_agent("Summary", model=model, on_event=collect if streaming else None)
+        second = await run_quality_agent("Follow-up", model=model,
                                  message_history=first["message_history"],
                                  on_event=collect if streaming else None)
     assert first["trace_id"] == second["trace_id"]
@@ -80,7 +80,7 @@ async def test_two_turn_session_has_one_trace_and_counts_each_response_once(expo
     sessions = [s for s in spans if s.name == "reporting_session"]
     runs = [s for s in spans if s.name == "agent_run"]
     models = [s for s in spans if s.attributes.get("gen_ai.operation.name") == "chat"]
-    tools = [s for s in spans if s.attributes.get("gen_ai.tool.name") == "get_defect_summary"]
+    tools = [s for s in spans if s.attributes.get("gen_ai.tool.name") == "analyze_quality"]
     assert len(sessions) == 1 and len(runs) == 2 and len(models) == 3 and len(tools) == 1
     assert len({s.context.trace_id for s in spans}) == 1
     assert all(s.parent.span_id == sessions[0].context.span_id for s in runs)
@@ -97,11 +97,11 @@ async def test_partial_failure_keeps_known_usage_and_marks_unknown_cost(exporter
         calls += 1
         if calls == 2:
             raise ConnectionError("offline")
-        return ModelResponse(parts=[ToolCallPart("get_defect_summary", FILTERS)],
+        return ModelResponse(parts=[ToolCallPart("analyze_quality", FILTERS)],
                              usage=RequestUsage(input_tokens=100, output_tokens=20))
 
     with pytest.raises(ConnectionError):
-        await run_agent("Summary", model=FunctionModel(respond))
+        await run_quality_agent("Summary", model=FunctionModel(respond))
     session = next(s for s in exporter.exported_spans if s.name == "reporting_session"
                    and s.attributes.get("logfire.span_type") == "span")
     assert session.attributes["input_tokens"] == 100

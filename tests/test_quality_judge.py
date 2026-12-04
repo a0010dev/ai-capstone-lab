@@ -218,7 +218,7 @@ def test_snapshot_refuses_overwrite_and_saves_only_label_free_model_inputs(gold_
     args = dict(model='test', repeats=1, concurrency=2)
     judge.prepare_output(output, run, labels, judge.DEFAULT_PROMPT, cases, **args)
     manifest = json.loads((output / 'manifest.json').read_text())
-    assert manifest['executor_version'] == 3
+    assert manifest['executor_version'] == 4
     assert manifest['verdict_schema_version'] == 2
     inputs = (output / 'inputs.json').read_text()
     assert 'SECRET_REVIEW_NOTE' not in inputs and 'human_label' not in inputs
@@ -235,3 +235,81 @@ def test_cli_validation_without_credentials(gold_run, monkeypatch, capsys):
     summary = json.loads(capsys.readouterr().out)
     assert summary['responses'] == summary['planned_llm_calls'] == 2
     assert summary['human_labels'] == {'good': 1, 'bad': 1}
+
+
+def test_automatic_cases_accept_partial_labels_without_leaking_gold(gold_run):
+    run, path = gold_run
+    labels = labeling.read_labels(path, run)
+    labels.pop('sample:2')
+    cases = judge.build_cases(run, labels, judge.read_contract(run), allow_unlabeled=True)
+    assert [c['human_label'] for c in cases] == ['good', None]
+    assert cases[1]['human_failure_category'] is None
+    assert 'SECRET_REVIEW_NOTE' not in json.dumps([c['evidence'] for c in cases])
+    labels['sample:1']['evidence_hash'] = 'stale'
+    with pytest.raises(ValueError, match='Stale'):
+        judge.build_cases(run, labels, judge.read_contract(run), allow_unlabeled=True)
+
+
+@pytest.mark.parametrize('change', ['assistant', 'uncategorized'])
+def test_automatic_mode_does_not_treat_incomplete_or_assistant_labels_as_gold(gold_run, change):
+    run, path = gold_run
+    labels = labeling.read_labels(path, run)
+    labels['sample:2']['reviewer_type' if change == 'assistant' else 'failure_category'] = (
+        'assistant' if change == 'assistant' else '')
+    cases = judge.build_cases(run, labels, judge.read_contract(run), allow_unlabeled=True)
+    assert cases[1]['human_label'] is None
+
+
+@pytest.mark.asyncio
+async def test_automatic_evaluation_judges_unlabeled_answers_and_metrics_only_labeled_subset(gold_run, tmp_path):
+    cases = cases_for(gold_run)
+    cases[1].update(human_label=None, human_failure_category=None)
+    failure = deepcopy(cases[1])
+    failure.update(response_id='failure:1', status='error')
+    calls = []
+
+    async def fake(evidence, model, prompt):
+        calls.append(evidence)
+        return dict(verdict=dict(label='bad', failure_category='incomplete',
+                                 reasoning='Some requested information is absent.', answer_quotes=[], minor_issues=[]),
+                    usage=dict(input_tokens=3, output_tokens=2, requests=1, estimated_cost_usd=0.001))
+
+    summary = await judge.evaluate([*cases, failure], output=tmp_path, model='test', prompt='test',
+                                   judge_function=fake)
+    assert len(calls) == 2
+    assert summary['llm_completed'] == 2
+    assert summary['llm_labeled_completed'] == summary['llm_unlabeled_completed'] == 1
+    assert summary['accuracy'] == 0 and summary['false_bad'] == 1
+    assert summary['recall_bad'] is None
+    assert summary['automatic_label_counts'] == {'bad': 2}
+    assert [d['response_id'] for d in summary['disagreements']] == ['sample:1']
+    unlabeled = json.loads((tmp_path / 'sample-2-repeat1.json').read_text())
+    assert unlabeled['agrees'] is None and unlabeled['human_label'] is None
+    deterministic = json.loads((tmp_path / 'failure-1-repeat1.json').read_text())
+    assert deterministic['verdict']['label'] == 'bad' and deterministic['agrees'] is None
+    # With no gold labels, do not report any agreement/accuracy or false counts.
+    summary = judge.summarize([unlabeled, deterministic])
+    assert summary['accuracy'] is summary['precision_bad'] is summary['recall_bad'] is None
+    assert summary['llm_agreements'] == summary['false_good'] == summary['false_bad'] == 0
+    assert summary['disagreements'] == []
+
+
+def test_automatic_snapshot_and_cli_work_without_a_labels_file(gold_run, tmp_path, monkeypatch, capsys):
+    run, _ = gold_run
+    missing = tmp_path / 'missing-labels.csv'
+    cases = judge.build_cases(run, {}, judge.read_contract(run), allow_unlabeled=True)
+    output = tmp_path / 'automatic'
+    judge.prepare_output(output, run, missing, judge.DEFAULT_PROMPT, cases,
+                         model='test', repeats=1, concurrency=2, allow_unlabeled=True)
+    manifest = json.loads((output / 'manifest.json').read_text())
+    assert manifest['mode'] == 'automatic' and manifest['human_labels'] == {}
+    assert manifest['unlabeled_responses'] == 2
+    assert not missing.exists()
+    assert all(c['human_label'] is None for c in cases)
+    monkeypatch.delenv('OPENAI_API_KEY', raising=False)
+    monkeypatch.setattr('sys.argv', ['judge', '--run', str(run['folder']), '--labels', str(missing),
+                                   '--allow-unlabeled', '--validate-only'])
+    judge.main()
+    summary = json.loads(capsys.readouterr().out)
+    assert summary['responses'] == summary['unlabeled_responses'] == summary['planned_llm_calls'] == 2
+    assert summary['human_labels'] == {}

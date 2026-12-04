@@ -1,0 +1,42 @@
+{
+  "selected_baseline": "submissions/evaluation-q1/quality-baseline-01",
+  "model": "gpt-4o-mini",
+  "before_sha256": {
+    "est_prog/capstone_reporting/quality.py": "c7399f0ccb2988058ee8b1bf614d91b53ecec45117ce7364dd36f8784286f8ac",
+    "est_prog/capstone_reporting/quality_agent.py": "af4aa77902af304bbee69a03c568f1b71f8bc7248c7313017329ae6b1f211b3a",
+    "est_prog/capstone_reporting/quality_instructions.py": "053c5f27c662ef5b962b22bb3cf0e0c77e8e7a4c50f919e27adbcccfda220857",
+    "est_prog/capstone_reporting/quality_view.py": "6e2e176e3055e4fd9261bdb7bc40351cd81944b9e967cdd5d0c491ad1ebe9d19",
+    "est_prog/capstone_reporting/tools.py": "6eb3b13cbc52daefcc25067d9df36f201575101708ceff8d1443f88c3c1dc0db"
+  },
+  "restored_sha256": {
+    "est_prog/capstone_reporting/quality.py": "9e7eedf09b3f70668634536f4477ba70d6f5b9703bf93f9ac7319ad6944a2db5",
+    "est_prog/capstone_reporting/quality_agent.py": "2178124bf9f20ca9cf24236100f27a33e4460c29206527ccce7f38b68595a5aa",
+    "est_prog/capstone_reporting/quality_instructions.py": "bed735d0ef9817855387667b840e836ce3f0c46360bf11d58a3adb7425903121",
+    "est_prog/capstone_reporting/quality_view.py": "cc80a719814f0446a78f5bb770d25711163a89d003e7d3584c6933d2167282c2",
+    "est_prog/capstone_reporting/tools.py": "c8b13b94e36a009499b96b057005f986513249941abd507190bb058de902a0b4"
+  },
+  "archived_test": {
+    "path": "submissions/baseline-restoration-2026-12-03/archived_tests/test_data_availability.py.txt",
+    "sha256": "53b7b0061cf7216f154e4573d176ad54ac63948305cfd657012d0322a3f90d1a"
+  },
+  "intentional_adaptations": [
+    "quality_agent imports the current shared runtime instead of the retired legacy agent module.",
+    "tools.py retains only the four quality tools; legacy tool functions remain removed.",
+    "Current app, feedback, streaming and monitoring runtime are retained."
+  ],
+  "baseline_tool_ast_matches": {
+    "search_defect_catalog": true,
+    "analyze_quality": true,
+    "get_quality_evidence": true,
+    "find_quality_precedents": true
+  },
+  "unchanged_data_and_models_verified": true,
+  "agent_matches_baseline_except_runtime_import": true,
+  "exact_baseline_files_verified": true,
+  "verification_scope": "Offline compatibility checks; no paid model run or new remote trace verification.",
+  "human_label_hashes": {
+    "submissions/evaluation-q2/quality-baseline-01-095e18322dc1/labels.csv": "2cc2766c124309449ee7c397702f37d0ebf4c693817992cd5019eae8cff1d881",
+    "submissions/evaluation-q2/quality-improved-01-d33bbcb187cb/labels.csv": "0509b443f9188fb2253f80caf1ae7840d731c41f4a3e37bb05d495f59b95d0fa"
+  },
+  "validation": "validation.json"
+}

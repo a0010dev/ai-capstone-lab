@@ -1,7 +1,9 @@
 """Application sessions around PydanticAI's native model/tool instrumentation."""
 from contextlib import contextmanager
+from asyncio import CancelledError
 from contextvars import ContextVar
 from pathlib import Path
+from time import perf_counter
 
 import logfire
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor, SpanExporter, SpanExportResult
@@ -36,6 +38,7 @@ def configure_monitoring(*, trace_file=None, send_to_logfire="if-token-present",
         processors.append(SimpleSpanProcessor(JsonlSpanExporter(trace_file)))
     logfire.configure(
         service_name="industrial-reporting-agent", send_to_logfire=send_to_logfire,
+        resource_attributes={"agent.contract": "quality-v1"},
         console=False, inspect_arguments=False, additional_span_processors=processors,
     )
     _configured = True
@@ -57,10 +60,10 @@ def annotate_usage(span, costs):
 
 
 @contextmanager
-def monitoring_session(model="gpt-4o-mini"):
+def monitoring_session(model="gpt-4o-mini", *, conversation_id=None, entrypoint=None):
     """Wrap multiple awaited turns here to share one trace and cost accumulator.
 
-    Without an explicit session, run_agent creates a session for its single query.
+    Without an explicit session, run_quality_agent creates a session for its single query.
     A session uses one model. Usage is added once per returned API response,
     including responses received before a later failure. Failed requests without
     returned usage cannot be costed and are marked as missing usage.
@@ -68,10 +71,37 @@ def monitoring_session(model="gpt-4o-mini"):
     if not _configured:
         configure_monitoring()
     costs = CostAccumulator(model)
-    with logfire.span("reporting_session", model=model) as span:
+    with logfire.span("reporting_session", model=model, agent_contract="quality-v1",
+                      conversation_id=conversation_id, entrypoint=entrypoint) as span:
         token = _current_session.set(costs)
+        started = perf_counter()
+        status = "completed"
         try:
             yield costs
+        except BaseException as exc:
+            status = "cancelled" if isinstance(exc, CancelledError) else "failed"
+            span.set_attribute("error_type", type(exc).__name__)
+            raise
         finally:
+            span.set_attribute("status", status)
+            span.set_attribute("duration_ms", (perf_counter() - started) * 1000)
             annotate_usage(span, costs)
             _current_session.reset(token)
+
+
+def retry_counts(messages):
+    """Count explicit PydanticAI retry feedback, never infer it from prose."""
+    tool_retries = output_retries = 0
+    for message in messages:
+        for part in message.get("parts", []):
+            kind = part.get("part_kind")
+            if kind == "tool-return" and part.get("outcome") == "retried":
+                tool_retries += 1
+            elif kind == "retry-feedback":
+                output_retries += 1
+            elif kind == "retry-prompt":  # Historical serialized histories.
+                if part.get("tool_name"):
+                    tool_retries += 1
+                else:
+                    output_retries += 1
+    return {"tool_retries": tool_retries, "output_retries": output_retries}

@@ -15,6 +15,7 @@ from dotenv import load_dotenv
 
 from est_prog.capstone_reporting.quality_agent import run_quality_agent
 from est_prog.capstone_reporting import feedback
+from est_prog.capstone_reporting.monitoring import monitoring_session, trace_id
 
 
 def suggested_questions(result):
@@ -93,6 +94,8 @@ def render_metadata(result):
         )
     if result.get("trace_id"):
         st.caption(f"Traça: {result['trace_id']}")
+    if result.get("monitoring"):
+        st.caption(f"Temps de resposta: {result['monitoring']['duration_ms'] / 1000:.2f} s")
 
 
 def queue_prompt(prompt):
@@ -217,11 +220,15 @@ class LiveResponse:
 def main():
     st.set_page_config(page_title="Qualitat industrial", page_icon="📊", layout="wide")
     load_dotenv(Path(__file__).resolve().parent / ".env")
-    # Native tool history from the former agent must not enter the new agent.
-    migrated = bool(st.session_state.get("messages")) and st.session_state.get("agent_contract") != "quality-v1"
-    if st.session_state.get("agent_contract") != "quality-v1":
+    # Reset native history when changing the active policy/tool schema.
+    revision = "quality-baseline-01"
+    changed = (st.session_state.get("agent_contract") != "quality-v1"
+               or st.session_state.get("agent_revision") != revision)
+    migrated = bool(st.session_state.get("messages")) and changed
+    if changed:
         clear_conversation()
         st.session_state.agent_contract = "quality-v1"
+        st.session_state.agent_revision = revision
     st.session_state.setdefault("messages", [])
     st.session_state.setdefault("pending_prompt", None)
     st.session_state.setdefault("conversation_id", uuid4().hex)
@@ -246,8 +253,8 @@ def main():
 
     st.title("Assistent de qualitat industrial")
     if migrated:
-        st.info("S’ha iniciat una conversa nova en activar l’agent de qualitat.")
-    st.info("Casos de demostració de gener a març de 2026, amb dades disponibles fins al 02/04/2026. Indica el període o l’OF que vols investigar.")
+        st.info("S’ha iniciat una conversa nova en activar la versió d’entrega de l’agent.")
+    st.info("Casos de demostració de gener a abril de 2026, amb dades disponibles fins al 02/04/2026. Indica el període o l’OF que vols investigar.")
     st.caption(
         "Pots consultar el catàleg, comparar defectuositat i rebuig, obtenir evidències "
         "i cercar precedents documentals. L’agent conserva el context "
@@ -271,6 +278,8 @@ def main():
                 with st.status("Consulta fallida", state="error", expanded=True):
                     render_trace(message.get("tool_calls", []))
                 st.error(message["content"])
+                if message.get("monitoring"):
+                    render_metadata(message["monitoring"])
             else:
                 st.markdown(message["content"])
 
@@ -290,24 +299,33 @@ def main():
             status = st.status("Consultant l’agent…", expanded=True)
             answer = st.empty()
             live = LiveResponse(status, answer)
+            reference_date = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+            attempt = {"model": model, "reference_date": reference_date}
+            session_costs = None
             try:
-                result = asyncio.run(
-                    run_quality_agent(
-                        prompt, model=model,
-                        today=datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat(),
-                        on_event=live.on_event,
-                        message_history=previous_history,
+                # Each turn has its own trace; conversation_id joins follow-ups.
+                with monitoring_session(model.split(":", 1)[-1], conversation_id=st.session_state.conversation_id,
+                                        entrypoint="streamlit") as session_costs:
+                    attempt["trace_id"] = trace_id()
+                    result = asyncio.run(
+                        run_quality_agent(
+                            prompt, model=model, today=reference_date,
+                            on_event=live.on_event, message_history=previous_history,
+                        )
                     )
-                )
-            except Exception:
+            except Exception as exc:
                 # Keep provider details and credentials out of the chat and logs.
                 status.update(label="Consulta fallida", state="error", expanded=True)
                 answer.empty()
                 message = "No s’ha pogut completar la consulta. Revisa la configuració i la connexió i torna-ho a provar."
                 st.error(message)
+                attempt.update(tool_calls=list(live.calls.values()), error_type=type(exc).__name__)
+                if session_costs is not None:
+                    attempt["usage"] = session_costs.as_dict()
                 st.session_state.messages.append({
                     "role": "assistant", "content": message, "error": True,
                     "tool_calls": list(live.calls.values()),
+                    "monitoring": attempt,
                 })
                 # Keep the question's context, never replay unfinished tool calls.
                 st.session_state.agent_history = previous_history + [

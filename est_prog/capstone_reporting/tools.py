@@ -2,40 +2,18 @@
 
 The agent depends on these async signatures. A future HTTP/API backend can
 replace the bodies with awaited requests without changing the agent protocol.
-Local file reads run in a worker thread. Legacy calculations live in defects.py;
-the new contract's calculations live in quality.py and QUALITY_TOOLS exports
-the four functions intended for the new agent.
+Local file reads and deterministic calculations in quality.py run in a worker
+thread. QUALITY_TOOLS exports the four functions registered by the quality agent.
 """
 import asyncio
 from typing import Annotated
 
 from pydantic import Field
 
-from . import defects
 from .quality import QualityBackend
 from .quality_models import (
     EvidenceSelection, Metric, Dimension, Period, PositiveInt, QualityFilters,
 )
-
-
-async def get_defect_summary(section=None, date_from=None, date_to=None):
-    return await asyncio.to_thread(
-        defects.get_defect_summary, section=section, date_from=date_from, date_to=date_to,
-    )
-
-
-async def get_defect_detail(section=None, date_from=None, date_to=None):
-    return await asyncio.to_thread(
-        defects.get_defect_detail, section=section, date_from=date_from, date_to=date_to,
-    )
-
-
-async def get_defect_pareto(section=None, date_from=None, date_to=None,
-                          metric="removed_boards"):
-    return await asyncio.to_thread(
-        defects.get_defect_pareto, section=section, date_from=date_from, date_to=date_to,
-        metric=metric,
-    )
 
 
 async def search_defect_catalog(
@@ -114,7 +92,7 @@ async def find_quality_precedents(
     return await asyncio.to_thread(run)
 
 
-# The new agent can register this collection directly with PydanticAI.
+# Public tool collection registered by the quality agent.
 QUALITY_TOOLS = (
     search_defect_catalog, analyze_quality, get_quality_evidence,
     find_quality_precedents,

@@ -9,7 +9,7 @@ from pydantic_ai import models
 from est_prog.capstone_reporting.monitoring import configure_monitoring
 from dotenv import load_dotenv
 
-from est_prog.capstone_reporting.agent import run_agent
+from est_prog.capstone_reporting.quality_agent import run_quality_agent
 
 
 @pytest.fixture(scope="session")
@@ -21,8 +21,8 @@ def api_access():
 
 @pytest.fixture(scope="module")
 def agent(api_access):
-    async def run(user_prompt, *, on_event=None, message_history=None, today="2026-10-16"):
-        result = await run_agent(
+    async def run(user_prompt, *, on_event=None, message_history=None, today="2026-04-15"):
+        result = await run_quality_agent(
             user_prompt,
             model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
             today=today,

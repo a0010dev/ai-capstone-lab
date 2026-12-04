@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-04",
+  "scope": "Files selected for the GitHub submission commit",
+  "make_check": {
+    "exit_code": 0,
+    "tests_passed": 288,
+    "deselected": 1,
+    "subtests_passed": 7,
+    "seconds": 20.38,
+    "scenario_validation": {
+      "scenarios": 50,
+      "turns": 54
+    },
+    "judge_input_validation": {
+      "responses": 54,
+      "good_labels": 35,
+      "bad_labels": 19,
+      "unlabeled": 0,
+      "agent_execution_errors": 1
+    },
+    "monitoring_input_validation": {
+      "scenarios": 8,
+      "turns": 9
+    }
+  },
+  "source_integrity": "See evidence_checks.json and snapshot_checks.json",
+  "new_model_requests": 0,
+  "new_logfire_requests": 0,
+  "maintained_document_links": {
+    "scope": "All retained Markdown outside frozen source snapshots",
+    "local_links": 185,
+    "errors": []
+  },
+  "uv_lock_check": {
+    "passed": true,
+    "resolved_packages": 163,
+    "offline": true
+  },
+  "git_diff_check": "staged changes passed; original frozen spacing preserved by attributes",
+  "git_index_verification": {
+    "status": "passed after evidence selection",
+    "method": "Exported only indexed files, installed locked dependencies into a separate new environment, and ran make check there.",
+    "untracked_inputs_required": false,
+    "external_application_source_required": false,
+    "frozen_files_verified": 465,
+    "baseline_source_and_human_labels_unchanged": true,
+    "configured_credential_scan": "passed; no credential values recorded",
+    "generated_distribution_files_in_index": false,
+    "private_feedback_database_in_index": false
+  },
+  "documentation_consolidation": {
+    "primary_entry": "README.md",
+    "technical_guides": [
+      "docs/architecture.md",
+      "docs/evaluation.md",
+      "monitoring/README.md"
+    ],
+    "redundant_guides_removed": 7,
+    "historical_notes_relocated_to_evidence": 2,
+    "runtime_and_human_labels_unchanged": true,
+    "validation": "Documentation links and restored-source/label hashes checked; existing 288-test code verification unchanged."
+  },
+  "submission_selection": {
+    "primary_judge_runs": 5,
+    "retained_snapshot_manifests": 10,
+    "retained_snapshot_files": 465,
+    "baseline_and_improved_full_batches_retained": true,
+    "human_labels_unchanged": true,
+    "intermediate_diagnostics_and_partial_candidates_removed": true,
+    "improved_input_validation": {
+      "responses": 54,
+      "complete_inherited_labels": 23,
+      "unlabeled": 31,
+      "execution_errors": 1
+    },
+    "review_queue_rebuilt_offline": true
+  },
+  "labeling_ui_compatibility": {
+    "initial_fresh_environment_check": "5 labeling UI failures; 283 other tests passed",
+    "correction": "Replaced a conditional rendering expression with explicit if/else branches to avoid Streamlit magic displaying the returned element.",
+    "focused_regression_tests_passed": 5,
+    "full_suite_passed_after_correction": 288
+  }
+}
