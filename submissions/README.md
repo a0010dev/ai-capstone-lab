@@ -3,6 +3,10 @@
 Start with the repository README and its three technical guides. This directory
 contains supporting evidence rather than another set of setup instructions.
 
+`make verify-evidence` audits the saved runs offline: source hashes, human-label
+bindings, judge metrics and local/remote trace reconciliation. It reads these
+artifacts without API keys or changes to the recorded results.
+
 | Evidence to review | Location |
 | --- | --- |
 | Application screenshot with bundled JSON data | [README demo](../README.md#demo) |

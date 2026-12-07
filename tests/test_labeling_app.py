@@ -76,7 +76,7 @@ def test_failed_save_is_visible_and_can_be_retried(review_app, monkeypatch):
     assert not app.error and not app.exception
 
 
-def test_patterns_are_saved_and_download_waits_for_15_reviews(review_app):
+def test_patterns_are_saved_and_report_waits_for_human_review(review_app):
     app, path, run = review_app
     app.run()
     patterns = next(t for t in app.text_area if t.label.startswith('Patrons d’error'))
@@ -85,7 +85,7 @@ def test_patterns_are_saved_and_download_waits_for_15_reviews(review_app):
     app = AppTest.from_file(APP, default_timeout=15).run()
     assert next(t for t in app.text_area if t.label.startswith('Patrons d’error')).value.startswith('Several answers')
     assert not path.exists()  # Writing observations never invents labels.
-    assert any('etiqueta almenys 15' in m.value for m in app.info)
+    assert any('cal una revisió humana completa' in m.value for m in app.info)
     assert not app.exception
 
 

@@ -1,7 +1,4 @@
-"""Question 2: human labeling of saved responses; never calls an LLM.
-
-Adapted from backup/capstone-20261121-1740:label_evals.py for the quality batch.
-"""
+"""Human review of saved responses and evidence; never calls an LLM."""
 import json
 import os
 from pathlib import Path
@@ -13,7 +10,7 @@ from evals import labeling
 
 st.set_page_config(page_title='Revisió de respostes · Capstone', layout='wide')
 st.title('Revisió manual de respostes')
-st.caption('Question 2 · Cada torn es valora per separat: completa la revisió dels 54 torns del batch. El mínim del lliurament són 15 revisions humanes. Aquesta app llegeix resultats desats i no fa crides al model.')
+st.caption('Revisa cada torn amb la resposta, el context i les evidències desades. Aquesta app no fa crides al model. Les etiquetes es vinculen a l’execució i a l’evidència exactes.')
 
 run_path = st.sidebar.text_input('Directori de resultats',
     value=os.getenv('CAPSTONE_LABEL_RUN', str(labeling.DEFAULT_RUN)), key='run_path')
@@ -30,7 +27,7 @@ st.sidebar.caption(f'Etiquetes: {label_path}')
 stats = labeling.statistics(labels)
 st.sidebar.progress(stats['complete'] / len(run['items']))
 st.sidebar.write(f"{stats['complete']} / {len(run['items'])} revisions completes")
-st.sidebar.write(f"Objectiu de revisió humana: {min(stats['human_complete'], 15)} / 15")
+st.sidebar.write(f"Revisions humanes completes: {stats['human_complete']}")
 statuses = {status: sum(item['status'] == status for item in run['items'])
             for status in ('completed', 'error', 'not_run')}
 st.sidebar.caption(f"Respostes: {statuses['completed']} · Errors: {statuses['error']} · No executats: {statuses['not_run']}")
@@ -116,7 +113,7 @@ def clear_current():
         st.session_state[message_key] = ('error', 'No s’ha pogut retirar l’etiqueta; el CSV es conserva.')
 
 
-review_tab, summary_tab = st.tabs(['Revisió', 'Resum i formulari'])
+review_tab, summary_tab = st.tabs(['Revisió', 'Resum de revisió'])
 with review_tab:
     st.subheader(f'Resposta {index + 1} / {len(identifiers)} · {selected}')
     st.caption(f"Tipus: {item['category']} · Cas d’ús: {item['use_case']} · Model: {item['model']} · Data de referència: {item['reference_date']}")
@@ -235,7 +232,7 @@ with summary_tab:
         except OSError:
             st.session_state[prefix + '_patterns_error'] = True
 
-    st.text_area('Patrons d’error que has observat (en anglès per al formulari)',
+    st.text_area('Patrons d’error que has observat',
                  key=patterns_key, on_change=save_patterns,
                  help='Descriu les regularitats que has trobat i algun exemple. Es desa en sortir del camp.')
     if st.session_state.get(prefix + '_patterns_error'):
@@ -243,10 +240,10 @@ with summary_tab:
         st.button('Torna a desar els patrons', on_click=save_patterns)
     ready = stats['ready'] and bool(st.session_state[patterns_key].strip())
     if not stats['ready']:
-        st.info('Per preparar l’entrega: etiqueta almenys 15 respostes amb revisió humana i assigna categoria a tots els Bad.')
-    report = labeling.form_answer(labels, st.session_state[patterns_key]) if ready else ''
-    st.download_button('Descarrega el text en anglès per al formulari', report,
-                       file_name='question-2-answer.txt', mime='text/plain', disabled=not ready,
-                       key='download_form')
+        st.info('Per exportar el resum cal una revisió humana completa i una categoria per a tots els Bad revisats.')
+    report = labeling.review_report(labels, st.session_state[patterns_key]) if ready else ''
+    st.download_button('Descarrega el resum de revisió', report,
+                       file_name='review-report.txt', mime='text/plain', disabled=not ready,
+                       key='download_report')
     if ready:
         st.code(report, language=None, wrap_lines=True)

@@ -23,7 +23,7 @@ class JsonlSpanExporter(SpanExporter):
         self.path.parent.mkdir(parents=True, exist_ok=True)
 
     def export(self, spans):
-        with self.path.open("a") as output:
+        with self.path.open("a", encoding="utf-8") as output:
             for span in spans:
                 if span.attributes.get("logfire.span_type") != "pending_span":
                     output.write(span.to_json(indent=None) + "\n")

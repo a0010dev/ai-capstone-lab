@@ -74,6 +74,7 @@ def test_error_persists_without_repeating_request_or_exposing_details(monkeypatc
         assert not app.exception
         assert len(app.error) == 1
         assert "secret-provider-detail" not in app.error[0].value
+        assert any("Tipus d’error: RuntimeError" in caption.value for caption in app.caption)
         app.run()
         assert len(app.error) == 1
         assert run.call_count == 1

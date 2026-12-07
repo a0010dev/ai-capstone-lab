@@ -63,7 +63,7 @@ def check_quotes(quotes, answer):
 
 def read_contract(run):
     """Use the actual batch contract, not a possibly edited current contract."""
-    manifest = json.loads((run['folder'] / 'manifest.json').read_text())
+    manifest = json.loads((run['folder'] / 'manifest.json').read_text(encoding='utf-8'))
     path = run['folder'] / 'source_snapshot' / CONTRACT_PATH
     content = path.read_bytes()
     if sha256(content) != manifest['config']['hashes'][CONTRACT_PATH]:
@@ -242,7 +242,7 @@ def prepare_output(output, run, labels_path, prompt_path, cases, *, model, repea
     hashes = {}
     for index, path in enumerate(paths):
         content = path.read_bytes()
-        hashes[str(path.resolve())] = sha256(content)
+        hashes[path.resolve().as_posix()] = sha256(content)
         destination = output / 'source_snapshot' / f'{index:03d}-{path.name}'
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(content)

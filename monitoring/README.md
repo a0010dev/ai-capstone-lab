@@ -1,9 +1,7 @@
 # Monitoring the current quality agent
 
-This is the maintained replacement for the Week 5 monitoring scripts. It drives
-`app.py` through Streamlit AppTest with real model requests and records current
-quality-agent traces locally and, by default, in Logfire. Historical Week 5 data
-is not appended to or rewritten.
+The collector drives `app.py` through Streamlit AppTest with real model requests
+and records quality-agent traces locally and, by default, in Logfire.
 
 ## Collect and verify
 
@@ -11,6 +9,11 @@ The environment must provide `OPENAI_API_KEY` and `LOGFIRE_TOKEN`. Set
 `LOGFIRE_READ_TOKEN` for verification through the read API. GitHub/Codespaces
 secrets exported into the environment work; a local `.env` is optional.
 No tokens are copied into manifests or reports.
+
+To verify the committed monitoring and evaluation results without API keys or
+project access, run `make verify-evidence` (or
+`uv run --locked python -m evals.verify_saved`). This reads the saved local and
+remote spans and leaves the historical reports unchanged.
 
 ```sh
 # Offline scenario validation: eight conversations, nine user turns.
@@ -57,6 +60,22 @@ Resource attribute `agent.contract` also identifies the contract.
 Errors without returned usage are marked with `missing_usage`; the full cost is
 unknown. Unpriced models also have unknown cost. Reports expose known subtotals
 and unknown counts, never treating missing cost as zero. Estimates are not invoices.
+
+## Troubleshooting a failed query
+
+The app displays the error type and trace ID alongside a failed query. An
+authentication error points to the API key or model access; a connection/timeout
+error points to the provider request. `UnexpectedModelBehavior` can mean that
+tool or output validation exhausted its retry budget; it does not establish a
+connection failure. The saved [monitoring incident](../submissions/monitoring-quality-2026-12-02/run-01/monitoring_review.md#incident-exposed-by-monitoring)
+shows this distinction with actual traces.
+
+To see the full exception, repeat the question through the
+[CLI](../docs/architecture.md#cli-and-python-api), using the same model and
+reference date shown in the app. This makes a new paid agent request. Without
+Logfire export or a configured local exporter, a trace ID alone does not imply
+that a trace file was saved; the collector's `--local-only` option persists local
+spans for new runs.
 
 ## User feedback
 

@@ -41,11 +41,11 @@ def normalize_local(row):
 
 def load_inputs(output):
     output = Path(output)
-    manifest = json.loads((output / "manifest.json").read_text())
+    manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("agent_contract") != "quality-v1":
         raise ValueError("This report requires a quality-v1 monitoring collection")
     excerpt_path = output / "catalog_excerpt.json"
-    excerpt = json.loads(excerpt_path.read_text()) if excerpt_path.exists() else None
+    excerpt = json.loads(excerpt_path.read_text(encoding="utf-8")) if excerpt_path.exists() else None
     if excerpt and (excerpt.get("schema_version") != 1
                     or excerpt.get("path") != "data/defect_catalog.json"
                     or excerpt.get("original_sha256") != manifest["hashes"].get("data/defect_catalog.json")):
@@ -57,7 +57,7 @@ def load_inputs(output):
             raise ValueError("Frozen source changed: " + name)
     if hashlib.sha256((output / "scenarios.json").read_bytes()).hexdigest() != manifest["scenario_sha256"]:
         raise ValueError("Frozen scenarios changed")
-    records = json.loads((output / "interactions.json").read_text())
+    records = json.loads((output / "interactions.json").read_text(encoding="utf-8"))
     if not records:
         raise ValueError("No collected turns")
     if excerpt:
@@ -233,13 +233,13 @@ def report_run(output, *, remote=False):
         spans = [{**s, "attributes": attributes(s["attributes"])} for s in raw["rows"]]
         origin = "logfire_api"
     else:
-        spans = [normalize_local(json.loads(line)) for line in (output / "spans.jsonl").read_text().splitlines() if line]
+        spans = [normalize_local(json.loads(line)) for line in (output / "spans.jsonl").read_text(encoding="utf-8").splitlines() if line]
         origin = "local_jsonl"
     summary = build_report(manifest, records, spans, origin=origin)
     summary["interactions_sha256"] = hashlib.sha256((output / "interactions.json").read_bytes()).hexdigest()
     name = "remote" if remote else "local"
     save_json(output / f"summary_{name}.json", summary)
-    (output / f"report_{name}.md").write_text(markdown(summary))
+    (output / f"report_{name}.md").write_text(markdown(summary), encoding="utf-8")
     print(json.dumps({k: summary[k] for k in (
         "origin", "verified", "attempted_turns", "completed_turns", "failed_turns",
         "estimated_total_cost_usd", "tool_frequency", "issues")}, indent=2))

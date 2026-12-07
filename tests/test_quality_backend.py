@@ -455,13 +455,17 @@ def test_runtime_sources_are_only_three_json_files(monkeypatch):
 
 
 def test_packaged_data_and_oracles_match_manifest():
-    manifest = json.loads((ROOT / "evaluations/quality_reporting/package_manifest.json").read_text())
+    manifest = json.loads((ROOT / "evaluations/quality_reporting/package_manifest.json").read_text(encoding="utf-8"))
     expected = {f["path"]: f["sha256"] for f in manifest["files"]}
     for name in SOURCE_FILES:
-        assert hashlib.sha256((DATA_DIR / name).read_bytes()).hexdigest() == expected["data/" + name]
+        assert "data/" + name in expected
     for name in ("expected_results.json", "agent_scenarios.json"):
-        assert hashlib.sha256((ROOT / "evaluations/quality_reporting" / name).read_bytes()).hexdigest() == expected["evaluation/" + name]
-    catalog = json.loads((DATA_DIR / "defect_catalog.json").read_text())
+        assert "evaluations/quality_reporting/" + name in expected
+    for entry in manifest["files"]:
+        content = (ROOT / entry["path"]).read_bytes()
+        assert len(content) == entry["bytes"]
+        assert hashlib.sha256(content).hexdigest() == entry["sha256"]
+    catalog = json.loads((DATA_DIR / "defect_catalog.json").read_text(encoding="utf-8"))
     original = next(f for f in manifest["files"] if f["path"] == "data/defect_catalog.json")["original_sha256"]
     assert catalog["source"]["original_sha256"] == original
 

@@ -2,8 +2,9 @@
 
 I evaluated an LLM judge against 54 human-labeled agent turns (35 Good, 19 Bad).
 The judge uses structured output, with `reasoning` before `label` in iteration 2.
-Human labels and reviewer notes are excluded from judge inputs. All recorded runs
-use `gpt-4o-mini`, the same saved answers and evidence, one repeat and concurrency 2.
+Human labels and reviewer notes are excluded from judge inputs. Runs 1–4 use
+`gpt-4o-mini`; run 5 uses `gpt-6.2-sol`. All use the same saved answers and evidence,
+one repeat and concurrency 2.
 The reporting agent was not rerun.
 
 ## Results

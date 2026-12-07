@@ -98,8 +98,11 @@ Fonts originals i camps mínims:
 - dades/dcoderse: cde_sec_cod (PK) -> cde_sec_sec.
 - dades/dsecoder: sec_cde_sec (PK), sec_cde_des, sec_cde_ini, sec_cde_fin.
 
-Export adjunt: 873 codis, 417 relacions de secció, 76 seccions. Hi ha 462 codis
-sense relació i 6 relacions sense codi; cap relació apunta a una secció inexistent.
+L'export original tenia 873 codis, 417 relacions de secció i 76 seccions, amb
+462 codis sense relació i 6 relacions sense codi. El catàleg adjunt és un extracte:
+9 entrades (5 defectes referenciats pels casos i 4 capçaleres de família),
+8 relacions i 4 seccions. Només 8807 no té relació; no hi ha relacions sense codi
+ni relacions que apuntin a una secció inexistent.
 8807 té descripció PREVIAMENTE RETIRADAS TO i no té assignació explícita de secció.
 Conservar-ho com null/sense assignar. No completar relacions per semblança de text
 o intervals. Conservar codis no vigents per consultar històric.

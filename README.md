@@ -73,7 +73,13 @@ scope. Feedback is stored in an ignored database at `data/user_feedback.sqlite3`
 | `make review` | Review saved responses on port 8502 |
 | `make test` | Run offline tests |
 | `make validate` | Validate scenarios, labels and monitoring inputs |
-| `make check` | Run tests and validations; no model calls |
+| `make verify-evidence` | Recalculate saved judge metrics and reconcile recorded traces |
+| `make check` | Run tests, input validation and evidence checks; no model calls |
+
+After setup, `make check` verifies the project without API keys. If Make is not
+available, use `uv run --locked pytest -m "not integration and not judge_calibration" -q`
+and `uv run --locked python -m evals.verify_saved`; the
+[evaluation guide](docs/evaluation.md#reproduce-the-workflow) lists the input checks.
 
 ## Data, results and limits
 
@@ -130,7 +136,7 @@ These are supporting records, not additional setup instructions or active agents
 | Knowledge base and retrieval | 1/2 | [Validated sources and retrieval tools](docs/architecture.md); no ranking benchmark comparing approaches |
 | Agents and LLM | 3/3 | [Four documented tools](docs/architecture.md#four-tools), observed in saved real traces |
 | Code organization | 2/2 | Modular Python package, separate UI, evaluation, monitoring and tests |
-| Testing | 2/2 | `make check` runs offline tests; [LLM judge workflow](docs/evaluation.md#reproduce-the-workflow) and saved verdicts are reproducible |
+| Testing | 2/2 | Offline tests and saved-evidence checks; [live LLM judge workflow](docs/evaluation.md#reproduce-the-workflow) documented |
 | Evaluation | 2–3/3 | [Human-labeled dataset and measured prompt/model iterations](docs/evaluation.md); tuning results are development comparisons |
 | Monitoring | 2/2 | [Trace processing, dashboard access and screenshot](monitoring/README.md) |
 | Reproducibility | 2/2 | Locked dependencies, bundled data and application/test/evaluation commands |

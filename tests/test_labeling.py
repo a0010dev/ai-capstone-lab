@@ -130,23 +130,26 @@ def test_concurrent_reviewers_do_not_lose_other_labels(review_run, tmp_path):
     assert len(labeling.read_labels(path, review_run)) == 2
 
 
-def test_form_requires_15_reviews_categories_and_real_pattern_notes():
+def test_review_report_requires_human_review_categories_and_pattern_notes():
     rows = {str(i): dict(label='good', failure_category='', notes='') for i in range(15)}
     with pytest.raises(ValueError):
-        labeling.form_answer(dict(list(rows.items())[:14]), 'Observed patterns')
+        labeling.review_report({}, 'Observed patterns')
     with pytest.raises(ValueError):
-        labeling.form_answer(rows, '')
+        labeling.review_report(rows, '')
     rows['0'].update(label='bad', failure_category='')
     with pytest.raises(ValueError):
-        labeling.form_answer(rows, 'Observed patterns')
+        labeling.review_report(rows, 'Observed patterns')
     rows['0']['failure_category'] = 'wrong_scope'
     rows['1'].update(label='bad', failure_category='incomplete')
     stats = labeling.statistics(rows)
     assert stats['most_common'] == ['incomplete', 'wrong_scope']
-    report = labeling.form_answer(rows, 'Some answers omit context or select the wrong period.')
+    report = labeling.review_report(rows, 'Some answers omit context or select the wrong period.')
     assert '15 responses: 13 good and 2 bad' in report
     assert 'incomplete, wrong_scope' in report
     assert 'Some answers omit context' in report
+    assert 'Human review report' in report
+    assert '1 response: 1 good and 0 bad' in labeling.review_report(
+        {'sample': dict(label='good', failure_category='')}, 'No failures observed in this sample.')
 
 
 def test_assistant_labels_keep_provenance_and_export_does_not_claim_human_review(review_run, tmp_path):
@@ -160,9 +163,9 @@ def test_assistant_labels_keep_provenance_and_export_does_not_claim_human_review
     assert stats['human_complete'] == 0 and stats['assistant'] == 15
     assert not stats['ready']
     with pytest.raises(ValueError):
-        labeling.form_answer(rows, 'Confuses recorded passes and unique boards.')
+        labeling.review_report(rows, 'Confuses recorded passes and unique boards.')
     rows.update({f'human-{i}': dict(row, reviewer_type='human') for i in range(15)})
-    report = labeling.form_answer(rows, 'Confuses recorded passes and unique boards.')
+    report = labeling.review_report(rows, 'Confuses recorded passes and unique boards.')
     assert '15 assistant-reviewed and 15 human-reviewed' in report
     assert 'I manually labeled' not in report
     with pytest.raises(ValueError):

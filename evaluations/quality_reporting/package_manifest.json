@@ -4,19 +4,18 @@
   "rules_id": "quality-reporting",
   "dataset_id": "capstone-quality-demo",
   "schema_version": 1,
-  "purpose": "Self-contained specification, demonstration data and evaluation for a new reporting agent.",
-  "business_contract": "CONTRACTE_NEGOCI.txt",
-  "implementation_prompt": "PROMPT_CODEX.txt",
-  "data_guide": "DADES_I_AVALUACIO.txt",
+  "purpose": "Runtime demonstration data and evaluation references for the implemented quality reporting agent.",
+  "business_contract": "evals/business_contract.txt",
+  "data_guide": "docs/architecture.md",
   "runtime_data": [
     "data/defect_catalog.json",
     "data/manufacturing_cases.json",
     "data/quality_documents.json"
   ],
   "evaluation_only": [
-    "evaluation/expected_results.json",
-    "evaluation/agent_scenarios.json",
-    "evaluation/validate_data.py"
+    "evaluations/quality_reporting/expected_results.json",
+    "evaluations/quality_reporting/agent_scenarios.json",
+    "evaluations/quality_reporting/run.py"
   ],
   "provenance": {
     "catalog": {
@@ -46,27 +45,11 @@
     },
     "agent_scenarios": 8
   },
-  "implementation_status": "Tools and agent to be built in the destination repository.",
   "files": [
     {
-      "path": "CONTRACTE_NEGOCI.txt",
-      "bytes": 13056,
-      "sha256": "2ff93b164f6377f936dedac74beaadb77a8abd0afab0e088c196ae7019c5799c"
-    },
-    {
-      "path": "DADES_I_AVALUACIO.txt",
-      "bytes": 5770,
-      "sha256": "e517024b6853ca3a9d7d4ed9109712e98c985b60d2a2a4274e9ef1fc29f7892b"
-    },
-    {
-      "path": "LLEGEIX_PRIMER.txt",
-      "bytes": 1981,
-      "sha256": "44ab1a255ed074190b1e3f934c27306034b3270d741f1d389a62293f3a5e25a0"
-    },
-    {
-      "path": "PROMPT_CODEX.txt",
-      "bytes": 4081,
-      "sha256": "126b464f080597941f2fede500aa79be597cb66e3c74b368a122f3464b5e19ec"
+      "path": "evals/business_contract.txt",
+      "bytes": 13267,
+      "sha256": "64377a0c0b1181b5c337c8c417c3e27614251a5d4040361f671a9aca8753f999"
     },
     {
       "path": "data/defect_catalog.json",
@@ -86,19 +69,19 @@
       "sha256": "0b2149dac5418e36e4cda332ada5c96847535c2fdd74ea4ba07b1f6d22e63584"
     },
     {
-      "path": "evaluation/agent_scenarios.json",
-      "bytes": 4791,
-      "sha256": "7d201291011dfd9c57a28425fa4b86d8b1778ceb64634e66afaa4ffdb441ee8b"
-    },
-    {
-      "path": "evaluation/expected_results.json",
+      "path": "evaluations/quality_reporting/expected_results.json",
       "bytes": 16700,
       "sha256": "bd8bbece263c4c9e9d02dbb5897a3cd37e66b7c48b296f8180f065f30e51fa6e"
     },
     {
-      "path": "evaluation/validate_data.py",
-      "bytes": 13105,
-      "sha256": "bb0249283fe0ffb09c6d3183cc7681d43a3edc9af3270e8ae1f15cc0b9fd4b60"
+      "path": "evaluations/quality_reporting/agent_scenarios.json",
+      "bytes": 4791,
+      "sha256": "7d201291011dfd9c57a28425fa4b86d8b1778ceb64634e66afaa4ffdb441ee8b"
+    },
+    {
+      "path": "evaluations/quality_reporting/run.py",
+      "bytes": 14488,
+      "sha256": "af2267b9130d2a6c2861254334fc2e776d7382470eb8482d7a5e43e6d8e18bf9"
     }
   ]
 }

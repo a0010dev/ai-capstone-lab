@@ -2,7 +2,7 @@
 
 UV ?= uv
 
-.PHONY: help setup app test validate check review
+.PHONY: help setup app test validate verify-evidence check review
 
 help:
 	@printf '%s\n' \
@@ -10,7 +10,8 @@ help:
 	  'make app       Start the agent app on port 8501' \
 	  'make test      Run offline tests without real model calls' \
 	  'make validate  Validate evaluation scenarios, human labels and monitoring scenarios' \
-	  'make check     Run offline tests and all validations' \
+	  'make verify-evidence  Recalculate saved evaluation and monitoring results offline' \
+	  'make check     Run offline tests, input validations and saved evidence checks' \
 	  'make review    Start human response review on port 8502'
 
 setup:
@@ -27,7 +28,10 @@ validate:
 	$(UV) run --locked python -m evals.judge --validate-only
 	$(UV) run --locked python -m monitoring.collect --validate-only
 
-check: test validate
+verify-evidence:
+	$(UV) run --locked python -m evals.verify_saved
+
+check: test validate verify-evidence
 
 review:
 	$(UV) run --locked streamlit run label_evals.py --server.port 8502

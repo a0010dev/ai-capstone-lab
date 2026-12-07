@@ -23,12 +23,12 @@ def save_json(path, payload):
     path = Path(path)
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2,
-                                    allow_nan=False, default=str) + "\n")
+                                    allow_nan=False, default=str) + "\n", encoding="utf-8")
     temporary.replace(path)
 
 
 def load_scenarios(path=DEFAULT_SCENARIOS):
-    scenarios = json.loads(Path(path).read_text())
+    scenarios = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(scenarios, list) or not scenarios:
         raise ValueError("Scenarios must be a nonempty list")
     ids = set()
@@ -59,7 +59,7 @@ def prepare_output(output, scenarios, *, model, remote_export):
         frozen = output / "source_snapshot" / relative
         frozen.parent.mkdir(parents=True, exist_ok=True)
         frozen.write_bytes(data)
-        hashes[str(relative)] = hashlib.sha256(data).hexdigest()
+        hashes[relative.as_posix()] = hashlib.sha256(data).hexdigest()
     save_json(output / "scenarios.json", scenarios)
     save_json(output / "manifest.json", {
         "schema_version": 1, "agent_contract": "quality-v1", "model": model,
@@ -83,7 +83,7 @@ def collect(output, scenarios, *, timeout=240):
         raise ValueError("Use a new output directory; existing interactions are never overwritten")
     records = []
     configure_monitoring(trace_file=output / "spans.jsonl",
-                         send_to_logfire=json.loads((output / "manifest.json").read_text())["remote_export_requested"])
+                         send_to_logfire=json.loads((output / "manifest.json").read_text(encoding="utf-8"))["remote_export_requested"])
     try:
         for scenario in scenarios:
             app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=timeout).run()

@@ -94,6 +94,8 @@ def render_metadata(result):
         )
     if result.get("trace_id"):
         st.caption(f"Traça: {result['trace_id']}")
+    if result.get("error_type"):
+        st.caption(f"Tipus d’error: {result['error_type']}")
     if result.get("monitoring"):
         st.caption(f"Temps de resposta: {result['monitoring']['duration_ms'] / 1000:.2f} s")
 
@@ -317,7 +319,7 @@ def main():
                 # Keep provider details and credentials out of the chat and logs.
                 status.update(label="Consulta fallida", state="error", expanded=True)
                 answer.empty()
-                message = "No s’ha pogut completar la consulta. Revisa la configuració i la connexió i torna-ho a provar."
+                message = "No s’ha pogut completar la consulta. Consulta el tipus d’error i l’identificador de traça per revisar què ha passat."
                 st.error(message)
                 attempt.update(tool_calls=list(live.calls.values()), error_type=type(exc).__name__)
                 if session_costs is not None:

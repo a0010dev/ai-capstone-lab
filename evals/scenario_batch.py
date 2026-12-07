@@ -96,7 +96,7 @@ def configuration(scenarios_path, model, concurrency, reference_path=DEFAULT_REF
     return dict(schema_version=2, model=model, concurrency=concurrency, backend='quality-v1', max_rounds=16,
                 scenarios_sha256=hashlib.sha256(Path(scenarios_path).read_bytes()).hexdigest(),
                 reference_sha256=hashlib.sha256(Path(reference_path).read_bytes()).hexdigest(),
-                hashes={str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
+                hashes={p.relative_to(ROOT).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths},
                 python=platform.python_version(),
                 packages={p: version(p) for p in ('pydantic-ai-slim', 'openai', 'logfire')})
 
@@ -110,7 +110,7 @@ def prepare_output(output, scenarios_path, config, resume=False, reference_path=
             raise ValueError('Input CSV changed after configuration was recorded')
     manifest = output / 'manifest.json'
     if resume:
-        if not manifest.exists() or json.loads(manifest.read_text())['config'] != config:
+        if not manifest.exists() or json.loads(manifest.read_text(encoding='utf-8'))['config'] != config:
             raise ValueError('Resume requires identical scenarios, code, model and configuration')
         snapshot = output / 'scenarios.csv'
         if not snapshot.exists() or hashlib.sha256(snapshot.read_bytes()).hexdigest() != config['scenarios_sha256']:
@@ -141,7 +141,7 @@ def prepare_output(output, scenarios_path, config, resume=False, reference_path=
 
 async def run_scenario(scenario, config, output):
     path = output / (scenario['scenario_id'] + '.json')
-    artifact = json.loads(path.read_text()) if path.exists() else dict(
+    artifact = json.loads(path.read_text(encoding='utf-8')) if path.exists() else dict(
         scenario_id=scenario['scenario_id'], category=scenario['category'],
         use_case=scenario['use_case'], reference_date=scenario['reference_date'],
         expected_behavior=scenario['expected_behavior'], reference_case=scenario['reference_case'],

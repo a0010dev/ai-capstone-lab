@@ -43,7 +43,7 @@ def main():
             )
         print(json.dumps(result, ensure_ascii=False, indent=2, default=str))
     else:
-        spans = [json.loads(line) for line in Path(args.trace_file).read_text().splitlines() if line]
+        spans = [json.loads(line) for line in Path(args.trace_file).read_text(encoding="utf-8").splitlines() if line]
         spans = [span for span in spans
                  if span["context"]["trace_id"].removeprefix("0x").lower() == trace_id]
         spans.sort(key=lambda span: span["start_time"])

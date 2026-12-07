@@ -144,11 +144,11 @@ This is model-assisted acceptance review, not human validation.""",
 
 
 def _write(path, value):
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 async def run_batch(output, *, model, judge_model=None, today="2026-04-15", scenario_ids=None):
-    scenarios = json.loads(SCENARIOS.read_text())["scenarios"]
+    scenarios = json.loads(SCENARIOS.read_text(encoding="utf-8"))["scenarios"]
     if scenario_ids:
         unknown = set(scenario_ids) - {s["id"] for s in scenarios}
         if unknown:

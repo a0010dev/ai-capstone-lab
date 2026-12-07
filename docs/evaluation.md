@@ -41,6 +41,11 @@ audit warning rather than a reason to discard a schema-valid verdict. Default
 calibration requires complete human labels; `--allow-unlabeled` enables automatic
 review without creating gold. Alignment uses only labeled valid LLM verdicts.
 
+The judge loads `evals/business_contract.txt` as evaluation input. The
+[architecture guide](architecture.md#data-and-metric-interpretation) summarizes
+those business rules for readers; the contract file is an internal evaluation
+resource, not an additional setup guide.
+
 | Recorded run | Prompt / executor / model | Valid LLM verdicts | Agreement | Bad precision | Bad recall |
 | --- | --- | ---: | ---: | ---: | ---: |
 | 01 | v1 / v1 / GPT-4o mini | 37/53 | 35.1% | 31.4% | 100% |
@@ -90,18 +95,68 @@ or the later runtime and UI changes.
 ## Reproduce the workflow
 
 ```sh
-# Offline validations and tests; no API requests.
+# Offline tests, input validation and audits of all saved results; no API requests.
 make check
+# Inspect saved baseline answers, labels and evidence without calling a model.
 make review
+```
 
+The tests exercise calculations, data validation, conversations, streaming,
+failure handling, feedback, human-label bindings and judge behavior using local
+models. The separate saved-evidence audit verifies source hashes (including the
+declared catalog excerpts), recomputes all six judge runs and reconciles the
+recorded local/remote monitoring spans. It reads committed artifacts without
+contacting the model provider or Logfire or overwriting the reports.
+
+Without Make, the equivalent commands are:
+
+```sh
+uv run --locked pytest -m "not integration and not judge_calibration" -q
+uv run --locked python -m evals.scenario_batch --validate-only
+uv run --locked python -m evals.judge --validate-only
+uv run --locked python -m monitoring.collect --validate-only
+uv run --locked python -m evals.verify_saved
+uv run --locked streamlit run label_evals.py --server.port 8502
+```
+
+To repeat the LLM judge on the already labeled baseline, without recollecting
+agent responses:
+
+```sh
+# Paid current judge on saved baseline responses.
+uv run --locked python -m evals.judge --prompt evals/judge_prompt_v2.txt \
+  --model gpt-6.2-sol --output submissions/evaluation-q3/new-judge-run
+```
+
+To evaluate a new agent collection, first collect answers, then review that exact
+run and judge it against its new labels:
+
+```sh
 # Paid agent collection: new directory, fixed baseline evaluation model.
 uv run --locked python -m evals.scenario_batch --model gpt-4o-mini \
   --output submissions/evaluation-q1/new-agent-run
 
-# Paid current judge on saved baseline responses; not the agent.
+# Human review of the new answers, with a separate labels file.
+CAPSTONE_LABEL_RUN=submissions/evaluation-q1/new-agent-run \
+  CAPSTONE_LABELS_CSV=submissions/evaluation-q2/new-agent-run/labels.csv \
+  uv run --locked streamlit run label_evals.py --server.port 8502
+
+# Offline check after all attempted answers have complete human labels.
+uv run --locked python -m evals.judge \
+  --run submissions/evaluation-q1/new-agent-run \
+  --labels submissions/evaluation-q2/new-agent-run/labels.csv --validate-only
+
+# Paid judge on this new collection and its labels.
 uv run --locked python -m evals.judge --prompt evals/judge_prompt_v2.txt \
-  --model gpt-6.2-sol --output submissions/evaluation-q3/new-judge-run
+  --run submissions/evaluation-q1/new-agent-run \
+  --labels submissions/evaluation-q2/new-agent-run/labels.csv \
+  --model gpt-6.2-sol --output submissions/evaluation-q3/new-agent-judge
 ```
+
+In PowerShell, set `$env:CAPSTONE_LABEL_RUN` and `$env:CAPSTONE_LABELS_CSV`
+to those paths before launching the review app. The sidebar displays the active
+run and labels path. Existing environment variables override `.env`; set
+`OPENAI_JUDGE_MODEL` or pass `--model` to select a different judge.
 
 Each new collection requires evidence-bound human review. Labels are tied to
 exact answers and cannot be transferred to changed evidence without review.

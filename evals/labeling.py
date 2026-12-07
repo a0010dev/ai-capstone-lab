@@ -3,7 +3,6 @@ from collections import Counter
 from contextlib import contextmanager
 import csv
 from datetime import datetime, timezone
-import fcntl
 import hashlib
 import io
 import json
@@ -11,6 +10,8 @@ import os
 from pathlib import Path
 import re
 import tempfile
+
+from filelock import FileLock
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RUN = ROOT / 'submissions/evaluation-q1/quality-baseline-01'
@@ -153,12 +154,8 @@ def atomic_write(path, text):
 def locked(path):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.with_suffix('.lock').open('a') as file:
-        fcntl.flock(file, fcntl.LOCK_EX)
-        try:
-            yield
-        finally:
-            fcntl.flock(file, fcntl.LOCK_UN)
+    with FileLock(path.with_suffix('.lock')):
+        yield
 
 
 def save_label(path, run, response_id, label, category='', notes='', reviewer='', reviewer_type='human'):
@@ -205,24 +202,25 @@ def statistics(labels):
                 assistant=assistant, human=len(rows) - assistant, human_complete=human_complete,
                 complete=len(rows) - pending, categories=dict(sorted(categories.items())),
                 most_common=sorted(k for k, count in categories.items() if count == highest),
-                ready=human_complete >= 15 and pending == 0)
+                ready=human_complete > 0 and pending == 0)
 
 
-def form_answer(labels, patterns):
+def review_report(labels, patterns):
     stats = statistics(labels)
     if not stats['ready'] or not patterns.strip():
-        raise ValueError('Calen almenys 15 revisions humanes completes, categoria per a tots els Bad i patrons observats.')
+        raise ValueError('Cal una revisió humana completa, categoria per a tots els Bad revisats i patrons observats.')
     common = ', '.join(stats['most_common']) or 'None: no reviewed responses were labeled bad.'
     counts = ', '.join(f'{key}: {value}' for key, value in stats['categories'].items()) or 'None'
+    reviewed = f'{stats["labeled"]} ' + ('response' if stats['labeled'] == 1 else 'responses')
     if stats['assistant']:
-        introduction = (f'The review contains {stats["labeled"]} responses: {stats["good"]} good and {stats["bad"]} bad.\n'
+        introduction = (f'The review contains {reviewed}: {stats["good"]} good and {stats["bad"]} bad.\n'
                         f'Reviewer provenance: {stats["assistant"]} assistant-reviewed and {stats["human"]} human-reviewed responses. '
                         'Assistant labels are proposals, not evidence of manual human evaluation.\n'
                         'The review uses saved questions, full answers, conversation context and tool results. ')
     else:
-        introduction = (f'I manually labeled {stats["labeled"]} responses: {stats["good"]} good and {stats["bad"]} bad.\n'
+        introduction = (f'I manually labeled {reviewed}: {stats["good"]} good and {stats["bad"]} bad.\n'
                         'I used a Streamlit app to inspect each question, full answer, conversation context and tool results. ')
-    return (f'Question 2 — Label Your Data\n\n'
+    return ('Human review report\n\n'
             + introduction +
             f'Labels, failure categories and review notes are saved to CSV.\n\n'
             f'Patterns found in the failures:\n{patterns.strip()}\n\n'
