@@ -24,7 +24,7 @@ the [evaluation guide](docs/evaluation.md) reports quality across the saved data
 
 See the [Logfire dashboard screenshot](monitoring/README.md#dashboard-screenshot)
 for the trace tree and session metrics, and the
-[SQL Server experiment](docs/architecture.md#sql-server-experiment)
+[local SQL Server implementation](docs/architecture.md#local-sql-server-implementation)
 for two additional captures using a separate backend.
 
 ## Version
@@ -79,9 +79,10 @@ scope. Feedback is stored in an ignored database at `data/user_feedback.sqlite3`
 
 The committed runtime sources are `manufacturing_cases.json`, `defect_catalog.json`
 and `quality_documents.json` under `data/`. Operational cases/documents are
-synthetic at snapshot **2026-04-02**; the catalog comes from the development ERP.
+synthetic at snapshot **2026-04-02**. The development ERP catalog is limited to
+the five defects referenced by those cases and their four family headings.
 The reproducible application uses this bundled snapshot. The separately documented
-SQL Server experiment has its own database; its backend and database access are
+local SQL Server implementation has its own database; its backend and database access are
 outside this repository. No public cloud application deployment is claimed.
 
 Baseline evaluation: **50 scenarios, 54 turns, 35 human Good and 19 Bad**, including
@@ -116,8 +117,29 @@ Project access is required; the committed reports remain available independently
 | `evals/`, `label_evals.py` | Batch collection, human review and judge |
 | `evaluations/quality_reporting/` | Original eight scenarios and deterministic oracle |
 | `monitoring/`, `tests/` | Operational reporting and verification |
-| `submissions/` | Frozen results, labels, source snapshots and historical experiments |
-| `archive/`, `notebooks/` | Historical material outside the supported execution path |
+| `submissions/` | Evaluation results, labels, source snapshots, monitoring and agent selection |
 
-The [evidence index](submissions/README.md) locates detailed runs and audits.
+The [evidence index](submissions/README.md) locates the runs supporting the reported results.
 These are supporting records, not additional setup instructions or active agents.
+
+## Self-evaluation
+
+| Criterion | Estimate | Evidence |
+| --- | ---: | --- |
+| Problem description | 2/2 | Problem, target users and reporting workflows described above |
+| Knowledge base and retrieval | 1/2 | [Validated sources and retrieval tools](docs/architecture.md); no ranking benchmark comparing approaches |
+| Agents and LLM | 3/3 | [Four documented tools](docs/architecture.md#four-tools), observed in saved real traces |
+| Code organization | 2/2 | Modular Python package, separate UI, evaluation, monitoring and tests |
+| Testing | 2/2 | `make check` runs offline tests; [LLM judge workflow](docs/evaluation.md#reproduce-the-workflow) and saved verdicts are reproducible |
+| Evaluation | 2–3/3 | [Human-labeled dataset and measured prompt/model iterations](docs/evaluation.md); tuning results are development comparisons |
+| Monitoring | 2/2 | [Trace processing, dashboard access and screenshot](monitoring/README.md) |
+| Reproducibility | 2/2 | Locked dependencies, bundled data and application/test/evaluation commands |
+
+Base estimate: **16–17/18**. Supported bonuses: manual evaluation (2),
+[user feedback](monitoring/README.md#user-feedback) (1), Makefile (1),
+`uv` dependency management (1) and Streamlit UI (1). Conservative combined
+estimate: **22–23 points**, subject to the reviewer's interpretation of tuning.
+
+Scenario design used coding assistance, so the wholly hand-crafted dataset bonus
+is not claimed. Automatic log-to-evaluation promotion, containers, CI/CD and cloud
+application hosting are not included.

@@ -64,24 +64,28 @@ coverage. The shorter v3 lost failure recall and was rejected. Run 05 changes
 model configuration, including provider-default sampling/reasoning. These are
 development comparisons, not held-out validation or isolated causal estimates.
 
-[Assignment answers](../submissions/evaluation_submission.md),
-[iteration history](../evals/judge_iterations.md) and the
+[Detailed judge iterations](../submissions/evaluation-q3/judge_iteration_report.md)
+and the
 [run-05 model comparison](../submissions/evaluation-q3/model_comparison_05.md)
 contain detailed provenance and before/after examples.
 
 ## Agent experiments and selected baseline
 
-A later full improved-agent batch was evaluated with the same stronger judge:
-20 automatic Good and 34 Bad including one execution failure, versus baseline
-25 Good and 29 Bad. Only 23 improved-run answers had inherited human labels;
-their 86.96% judge agreement is not an overall new human quality score. That
-agent was not selected. The [selection report](../submissions/agent_selection.md)
-links the paired answers and automatic verdicts that support this decision.
+A later candidate received 20 automatic Good verdicts out of 54 attempted turns,
+versus 25 for the baseline under the same judge. It did not establish an overall
+improvement, so the baseline was retained. Only 23 candidate answers had inherited
+human labels; the automatic counts are not a fresh human quality measurement.
+The [full comparison](../submissions/evaluation-q3/quality-improved-01/README.md)
+and [paired answers](../submissions/evaluation-q2/quality-improved-01-d33bbcb187cb/baseline-comparison/review.md)
+preserve the evidence.
 
-The selected policy was restored without claiming a new quality gain. The
-current shared runtime and UI have been checked offline, but no new full live
-batch was collected after restoration. All reported quality metrics refer to
-the committed synthetic snapshot.
+The reported quality results correspond to the selected baseline policy and the
+original evaluation snapshot. The bundled catalog now contains only demo codes
+and family headings; published historical catalogs also retain matches present
+in saved tool results. Each affected run's `catalog_excerpt.json` records the
+original and published hashes. Answers, tool results, labels and run manifests
+are unchanged. No full live evaluation was repeated after the catalog reduction
+or the later runtime and UI changes.
 
 ## Reproduce the workflow
 

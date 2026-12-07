@@ -44,15 +44,24 @@ def load_inputs(output):
     manifest = json.loads((output / "manifest.json").read_text())
     if manifest.get("agent_contract") != "quality-v1":
         raise ValueError("This report requires a quality-v1 monitoring collection")
+    excerpt_path = output / "catalog_excerpt.json"
+    excerpt = json.loads(excerpt_path.read_text()) if excerpt_path.exists() else None
+    if excerpt and (excerpt.get("schema_version") != 1
+                    or excerpt.get("path") != "data/defect_catalog.json"
+                    or excerpt.get("original_sha256") != manifest["hashes"].get("data/defect_catalog.json")):
+        raise ValueError("Catalog excerpt does not match the original run manifest")
     for name, digest in manifest["hashes"].items():
         path = output / "source_snapshot" / name
-        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        expected = excerpt.get("published_sha256") if excerpt and name == excerpt["path"] else digest
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError("Frozen source changed: " + name)
     if hashlib.sha256((output / "scenarios.json").read_bytes()).hexdigest() != manifest["scenario_sha256"]:
         raise ValueError("Frozen scenarios changed")
     records = json.loads((output / "interactions.json").read_text())
     if not records:
         raise ValueError("No collected turns")
+    if excerpt:
+        manifest = {**manifest, "catalog_excerpt": excerpt}
     return manifest, records
 
 
@@ -169,6 +178,7 @@ def build_report(manifest, records, spans, *, origin):
         "schema_version": 1, "agent_contract": "quality-v1", "model": manifest["model"],
         "origin": origin, "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "collection_method": manifest["collection_method"], "collection_complete": complete,
+        "catalog_excerpt": manifest.get("catalog_excerpt"),
         "verified": not issues, "dashboard_ui_verified": False,
         "attempted_turns": len(records), "completed_turns": sum(r["status"] == "completed" for r in records),
         "failed_turns": sum(r["status"] != "completed" for r in records),
@@ -205,6 +215,10 @@ def markdown(summary):
              "| Turn | Status | Trace ID | Verified |", "| --- | --- | --- | --- |"]
     rows += [f"| {t['id']} | {t['status']} | `{t['trace_id']}` | {t['trace_verified']} |" for t in summary["turns"]]
     rows += ["", summary["quality_evaluation"], "", summary["cost_note"], "", summary["latency_note"], ""]
+    if summary.get("catalog_excerpt"):
+        rows += ["The published source catalogue is an excerpt. Its hash is verified against "
+                 "`catalog_excerpt.json`; the original run hash remains in `manifest.json`. "
+                 "Recorded tool results and traces are unchanged.", ""]
     if summary["issues"]:
         rows += ["Reconciliation issues:", "", "```json", json.dumps(summary["issues"], indent=2), "```", ""]
     return "\n".join(rows)

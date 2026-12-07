@@ -244,7 +244,7 @@ def main():
 
     with st.sidebar:
         st.title("Qualitat industrial")
-        st.caption("Casos i documents sintètics · catàleg ERP de desenvolupament · només lectura")
+        st.caption("Casos i documents sintètics · extracte del catàleg ERP de desenvolupament · només lectura")
         st.caption("Dades disponibles fins al 02/04/2026")
         st.caption(f"Model: {model}")
         if st.button("Esborra la conversa", key="clear_conversation", use_container_width=True):

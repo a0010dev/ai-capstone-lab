@@ -1,5 +1,6 @@
 """Operational reports reconcile actual local spans, including failures and retries."""
 from copy import deepcopy
+import hashlib
 import json
 from unittest.mock import patch
 
@@ -115,6 +116,36 @@ def test_monitoring_scenarios_are_valid_and_output_never_overwrites(tmp_path):
     output = prepare_output(tmp_path / "run", scenarios, model="unknown-price-model", remote_export=False)
     with pytest.raises(FileExistsError):
         prepare_output(output, scenarios, model="gpt-4o-mini", remote_export=False)
+
+
+def test_published_catalog_excerpt_preserves_original_hash_and_rejects_tampering(tmp_path):
+    scenarios = [{"id": "test", "turns": ["Summarize March"]}]
+    output = prepare_output(tmp_path / "run", scenarios, model="gpt-4o-mini", remote_export=False)
+    (output / "interactions.json").write_text('[{"id": "test:1"}]')
+    original = json.loads((output / "manifest.json").read_text())
+    source = output / "source_snapshot/data/defect_catalog.json"
+    catalog = json.loads(source.read_text())
+    catalog["dctrcodi"] = catalog["dctrcodi"][:1]
+    source.write_text(json.dumps(catalog))
+    with pytest.raises(ValueError, match="Frozen source changed"):
+        load_inputs(output)
+    excerpt = {
+        "schema_version": 1, "path": "data/defect_catalog.json",
+        "original_sha256": original["hashes"]["data/defect_catalog.json"],
+        "published_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+    }
+    annotation = output / "catalog_excerpt.json"
+    annotation.write_text(json.dumps(excerpt))
+    manifest, _ = load_inputs(output)
+    assert manifest["hashes"] == original["hashes"]
+    assert manifest["catalog_excerpt"] == excerpt
+    annotation.write_text(json.dumps({**excerpt, "original_sha256": "incorrect"}))
+    with pytest.raises(ValueError, match="original run manifest"):
+        load_inputs(output)
+    annotation.write_text(json.dumps(excerpt))
+    source.write_text(source.read_text() + "\n")
+    with pytest.raises(ValueError, match="Frozen source changed"):
+        load_inputs(output)
 
 
 def test_remote_report_reconciles_the_same_traces_and_uses_collection_dates(tmp_path, monkeypatch):

@@ -35,9 +35,10 @@ analysis rather than treating them as permanent database keys.
 
 ## Data and metric interpretation
 
-The reproducible snapshot contains 16 OFs, 28 controls, 873 catalog codes and ten
-quality documents. `quality_models.py` validates records; `quality.py` validates
-cross-record identifiers, links, dates, units and business constraints.
+The reproducible snapshot contains 16 OFs, 28 controls, ten quality documents and
+a nine-row catalog excerpt: five referenced defect codes and four family headings,
+with four associated sections. `quality_models.py` validates records; `quality.py`
+validates cross-record identifiers, links, dates, units and business constraints.
 
 - OF cohorts use the first eligible external TV-O02/YZ control date. Later
   eligible partials of selected orders are included at the snapshot.
@@ -95,10 +96,10 @@ report = await analyze_quality(
 evidence = await get_quality_evidence(report["query_ref"])
 ```
 
-## SQL Server experiment
+## Local SQL Server implementation
 
-The screenshots document an additional local experiment with the app
-configured for an ERP SQL Server backend (`sqlserver-erp`). They illustrate
+The screenshots document a local implementation of the app using an ERP
+SQL Server backend (`sqlserver-erp`). They illustrate
 February/March 2023 queries, follow-up context and an expanded typed tool call.
 The SQL backend implementation and database access are outside this repository;
 the supported setup above runs the bundled JSON backend. These captures do not

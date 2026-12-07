@@ -21,8 +21,13 @@
   "provenance": {
     "catalog": {
       "catalog_id": "sculptor-dev-error-catalog-20261121",
-      "kind": "real_development_ERP_catalog",
+      "kind": "real_development_ERP_catalog_excerpt",
       "counts": {
+        "codes": 9,
+        "section_mappings": 8,
+        "sections": 4
+      },
+      "original_counts": {
         "codes": 873,
         "section_mappings": 417,
         "sections": 76
@@ -65,8 +70,10 @@
     },
     {
       "path": "data/defect_catalog.json",
-      "bytes": 169729,
-      "sha256": "c68e895a681c11e8d0bda76c66e3c10f76d3e65b94df61b826f88c45b2f9926a"
+      "bytes": 3172,
+      "sha256": "fd9684efd9b37dc932a14db08a4cf161d536c6a29d1a72056a13e3fbfa9c9c81",
+      "original_bytes": 169729,
+      "original_sha256": "c68e895a681c11e8d0bda76c66e3c10f76d3e65b94df61b826f88c45b2f9926a"
     },
     {
       "path": "data/manufacturing_cases.json",

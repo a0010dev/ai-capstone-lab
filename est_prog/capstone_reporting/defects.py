@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """Historical fixture arithmetic, retained only for legacy backend tests.
 
-Not exported by the package and not used by the quality agent. See
-docs/legacy_agent_retirement.md before reusing the old notebook examples.
+Not exported by the package and not used by the quality agent.
 """
 import json
 import os

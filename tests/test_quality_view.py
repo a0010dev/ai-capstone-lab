@@ -54,4 +54,4 @@ def test_catalog_projection_keeps_matches_and_counts_known_quality_gaps():
     view = agent_view("search_defect_catalog", raw)
     assert view["items"] == raw["items"]
     assert view["total"] == raw["total"]
-    assert view["quality"]["codes_without_section_mapping_count"] == 462
+    assert view["quality"]["codes_without_section_mapping_count"] == 1

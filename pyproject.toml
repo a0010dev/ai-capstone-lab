@@ -5,6 +5,7 @@ description = "A read-only reporting agent for industrial company data with cont
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "httpx>=0.28.1,<1",
     "logfire>=5.4.0",
     "minsearch>=0.2.0",
     "pydantic-ai-slim[openai]>=2.66.0",
@@ -14,7 +15,6 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "jupyter>=1.1.1",
     "pydantic>=2.13.5",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.4.1.post1",

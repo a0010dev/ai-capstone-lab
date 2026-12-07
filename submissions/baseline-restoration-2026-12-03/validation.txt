@@ -1,9 +1,0 @@
-2026-12-03 — make check — exit 0
-288 passed, 1 deselected, 7 subtests passed in 34.80s.
-Scenario CSV: 50 scenarios / 54 turns.
-Judge inputs: 54 responses, 35 Good / 19 Bad, 0 unlabeled, 1 execution error.
-Monitoring scenarios: 8 scenarios / 9 turns.
-Effective configured agent model: gpt-4o-mini.
-No model calls made. git diff --check passed.
-The suite includes app, conversation, streaming, feedback, backend/oracle and monitoring checks.
-22 experimental availability tests were archived; one extra migration case covers existing experimental sessions.

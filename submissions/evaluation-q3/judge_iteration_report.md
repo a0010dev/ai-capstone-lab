@@ -1,4 +1,4 @@
-# Question 3 — Judge validation and prompt iteration
+# Judge validation and prompt iteration
 
 I evaluated an LLM judge against 54 human-labeled agent turns (35 Good, 19 Bad).
 The judge uses structured output, with `reasoning` before `label` in iteration 2.
@@ -53,8 +53,8 @@ The v2 executor replaces `explanation` with required `reasoning` before `label`,
 captures native diagnostic messages and retry feedback, and exports explicit
 accuracy, Bad precision/recall and coverage. Existing v1 artifacts are unchanged.
 Because both prompt and structured-output schema changed, this is a combined
-iteration; gains cannot be attributed solely to the prompt text. Full executor
-changes are documented in [judge_iterations.md](../../evals/judge_iterations.md).
+iteration; gains cannot be attributed solely to the prompt text. The executor-v3
+quote-audit correction and its fresh run are documented below.
 
 All 19 v2 request errors exhausted the two output retries. Their recorded retry
 feedback rejects quotations that are not exact substrings of the raw answer.

@@ -163,21 +163,28 @@ def test_zero_denominators_and_baseline(backend):
     assert comp["comparison"]["delta"]["defect_rate_pct"]["absolute"] is None
 
 
-def test_catalog_search_sections_gaps_and_inactive(backend):
+def test_catalog_search_sections_and_gaps(backend):
     catalog = backend.search_defect_catalog(limit=1000)
-    assert catalog["total"] == 873
-    assert len(catalog["quality"]["codes_without_section_mapping"]) == 462
-    assert len(catalog["quality"]["mappings_without_code"]) == 6
+    assert catalog["total"] == 9
+    assert catalog["quality"]["codes_without_section_mapping"] == [8807]
+    assert catalog["quality"]["mappings_without_code"] == []
     assert backend.search_defect_catalog(text="laminat")["total"] > 0
     code = backend.search_defect_catalog(codes=[8807])["items"][0]
     assert code["section"] is None
     assert code["description"] == "PREVIAMENTE RETIRADAS TO"
     assert backend.search_defect_catalog(section="LA", codes=[5152])["total"] == 1
     assert backend.search_defect_catalog(family=52, limit=1)["truncated"]
-    inactive = next(r["code"] for r in catalog["items"] if not r["active"])
-    assert backend.search_defect_catalog(codes=[inactive])["total"] == 1
-    assert backend.search_defect_catalog(codes=[inactive], active_only=True)["total"] == 0
     assert backend.search_defect_catalog(codes=[5200])["total"] == 1
+
+
+def test_catalog_inactive_filter_and_orphan_mapping(tmp_path, sources):
+    catalog = sources["defect_catalog.json"]
+    next(row for row in catalog["dctrcodi"] if row["ctr_cod_cod"] == 5222)["ctr_cod_vig"] = "N"
+    catalog["dcoderse"].append({"cde_sec_cod": 9999, "cde_sec_sec": "LA"})
+    backend = load_modified(tmp_path, sources)
+    assert backend.search_defect_catalog(codes=[5222])["total"] == 1
+    assert backend.search_defect_catalog(codes=[5222], active_only=True)["total"] == 0
+    assert backend.search_defect_catalog()["quality"]["mappings_without_code"] == [9999]
 
 
 def test_evidence_reconciles_and_paginates_without_duplicates(backend):
@@ -447,13 +454,16 @@ def test_runtime_sources_are_only_three_json_files(monkeypatch):
     assert seen == list(SOURCE_FILES)
 
 
-def test_packaged_data_and_oracles_copied_verbatim():
+def test_packaged_data_and_oracles_match_manifest():
     manifest = json.loads((ROOT / "evaluations/quality_reporting/package_manifest.json").read_text())
     expected = {f["path"]: f["sha256"] for f in manifest["files"]}
     for name in SOURCE_FILES:
         assert hashlib.sha256((DATA_DIR / name).read_bytes()).hexdigest() == expected["data/" + name]
     for name in ("expected_results.json", "agent_scenarios.json"):
         assert hashlib.sha256((ROOT / "evaluations/quality_reporting" / name).read_bytes()).hexdigest() == expected["evaluation/" + name]
+    catalog = json.loads((DATA_DIR / "defect_catalog.json").read_text())
+    original = next(f for f in manifest["files"] if f["path"] == "data/defect_catalog.json")["original_sha256"]
+    assert catalog["source"]["original_sha256"] == original
 
 
 @pytest.mark.asyncio

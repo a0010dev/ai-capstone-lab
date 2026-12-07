@@ -58,6 +58,18 @@ Errors without returned usage are marked with `missing_usage`; the full cost is
 unknown. Unpriced models also have unknown cost. Reports expose known subtotals
 and unknown counts, never treating missing cost as zero. Estimates are not invoices.
 
+## User feedback
+
+Streamlit collects optional thumbs-up/down feedback and comments alongside the
+response's model, source, tool evidence and trace ID. Feedback persists in the
+ignored local database `data/user_feedback.sqlite3`; it is separate from the
+human labels used to calibrate the judge.
+
+The committed [feedback summary](../submissions/feedback_summary.json) contains
+counts only: one negative vote for `quality-v1` and one positive vote for the
+earlier `v2` backend. No questions, answers, comments or conversation identifiers
+are included. These two votes do not constitute a user-satisfaction benchmark.
+
 ## Saved evidence and reconciliation
 
 Each new collection saves:
@@ -75,6 +87,11 @@ turn trace IDs, conversation identity, session/run hierarchy, saved usage,
 model-span requests/tokens and presence of successful tool spans. Errors are
 included in reconciliation. A failed agent response can have a correctly verified
 trace. Reporting exits unsuccessfully if trace reconciliation is incomplete.
+
+The published 2 December source catalog is an excerpt retaining codes used by the
+cases and saved tool results. Its [excerpt record](../submissions/monitoring-quality-2026-12-02/run-01/catalog_excerpt.json)
+binds the published hash to the original manifest hash. The verifier checks that
+published hash and all other original source hashes; recorded traces are unchanged.
 
 Remote verification queries the collection's actual timestamps and trace IDs,
 rather than an arbitrary last-two-days window. If ingestion is still pending,

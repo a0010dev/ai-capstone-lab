@@ -7,23 +7,30 @@ contains supporting evidence rather than another set of setup instructions.
 | --- | --- |
 | Application screenshot with bundled JSON data | [README demo](../README.md#demo) |
 | Visual monitoring evidence, separate from the saved run | [Dashboard screenshot](../monitoring/README.md#dashboard-screenshot) |
-| Additional SQL Server experiment screenshots | [Architecture](../docs/architecture.md#sql-server-experiment) |
+| Local SQL Server implementation screenshots | [Architecture](../docs/architecture.md#local-sql-server-implementation) |
 | Selected agent: 50 scenarios / 54 turns | [Baseline batch](evaluation-q1/quality-baseline-01/) |
 | Human gold: 35 Good / 19 Bad | [Baseline labels](evaluation-q2/quality-baseline-01-095e18322dc1/labels.csv) |
-| Judge prompt, executor and model iterations | [Runs 01–05 and reports](evaluation-q3/), [assignment answers](evaluation_submission.md) |
-| Why the improved agent was rejected | [Selection report](agent_selection.md), linking the complete before/after evidence |
+| Judge prompt and executor iterations, including a corrected disagreement | [Iteration report](evaluation-q3/judge_iteration_report.md), [runs 01–05](evaluation-q3/) |
+| Stronger-judge model comparison and continuation provenance | [Run-05 comparison](evaluation-q3/model_comparison_05.md) |
+| Detailed audit of judge/human disagreements | [Disagreement analysis](evaluation-q3/disagreement_review_03.md) |
+| Why the baseline was retained | [Selection summary](../docs/evaluation.md#agent-experiments-and-selected-baseline), [full comparison](evaluation-q3/quality-improved-01/README.md) |
 | Current-contract monitoring | [Verified run](monitoring-quality-2026-12-02/run-01/monitoring_review.md) |
-| Selected source identity | [Restoration record](baseline-restoration-2026-12-03/README.md) |
-| Rubric and integrity checks | [Submission audit](submission-readiness-2026-12-04/audit.md) |
+| Collected feedback, counts only | [Feedback summary](feedback_summary.json) |
+| Criterion-by-criterion assessment | [README self-evaluation](../README.md#self-evaluation) |
 
 The five judge runs are retained because they show different prompt/schema,
 executor and model changes, including a fixed refusal disagreement and a rejected
-prompt. Their frozen sources and inputs remain intact. Baseline and improved
-human labels are preserved. The improved agent's complete batch/judge results
+prompt. Their recorded inputs, answers and verdicts remain intact. Baseline and
+improved human labels are preserved. The improved agent's complete batch/judge results
 support the selection decision without relying on partial candidate experiments.
 
-Preliminary agent runs, intermediate diagnostics and superseded audits are
-excluded. Small earlier coursework records remain only where historical
-reflection documents reference them; they are not the active implementation.
-New runs require new directories. Never copy human labels onto changed answers
-without checking their evidence bindings.
+The three published source catalogs contain only codes referenced by the demo
+cases or saved catalog matches, plus family headings and associated sections.
+Each affected run has a `catalog_excerpt.json` recording original and published
+hashes, such as the [baseline excerpt record](evaluation-q1/quality-baseline-01/catalog_excerpt.json).
+Original run manifests and other frozen sources remain unchanged.
+
+The retained reports explain the measured quality, judge calibration, source
+identity and selection decision. Batch answers, labels, verdicts, traces and their
+frozen source snapshots preserve the evidence behind those reports. New runs
+require new directories; labels remain bound to the exact reviewed answers.
