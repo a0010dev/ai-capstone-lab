@@ -94,3 +94,38 @@ report = await analyze_quality(
 )
 evidence = await get_quality_evidence(report["query_ref"])
 ```
+
+## SQL Server experiment
+
+The screenshots document an additional local experiment with the app
+configured for an ERP SQL Server backend (`sqlserver-erp`). They illustrate
+February/March 2023 queries, follow-up context and an expanded typed tool call.
+The SQL backend implementation and database access are outside this repository;
+the supported setup above runs the bundled JSON backend. These captures do not
+extend the synthetic-snapshot evaluation results.
+
+<details>
+<summary>SQL Server conversation: defect-code comparison and follow-up</summary>
+
+[![SQL Server app showing defect code 6661 in February 2023 and a March follow-up, with source and usage metadata](images/sql_backend.png)](images/sql_backend.png)
+
+The visible interaction is dated 4 December 2026. The initial question and its
+follow-up share a selected code and period context. The earlier question that
+established February 2023 is outside the captured area.
+
+</details>
+
+<details>
+<summary>SQL Server tool inspection: explicit period, metrics and section breakdown</summary>
+
+[![Expanded analyze_quality call with February 2023 date bounds, selected metrics and a section breakdown](images/sql_backend_tool_call.png)](images/sql_backend_tool_call.png)
+
+The call shows `2023-02-01` through `2023-02-28`, the requested metrics,
+`breakdowns=["section"]` and `top_n=5`. The tool result is collapsed and the
+answer continues below the image. This capture demonstrates argument visibility;
+no matching SQL data snapshot or independent validation of those values is included.
+Section attribution follows the catalog and does not establish root cause.
+
+</details>
+
+Original images are preserved under `docs/images/`.

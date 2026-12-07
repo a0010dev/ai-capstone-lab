@@ -99,6 +99,7 @@ uv run --locked python -m evals.judge --prompt evals/judge_prompt_v2.txt \
   --model gpt-6.2-sol --output submissions/evaluation-q3/new-judge-run
 ```
 
-The new collection needs its own evidence-bound review. Do not copy old labels
-onto changed answers. Use the judge to prioritize review, inspect reasons and
-sample apparent agreements; it is not a replacement for human review.
+Each new collection requires evidence-bound human review. Labels are tied to
+exact answers and cannot be transferred to changed evidence without review.
+Judge verdicts support triage; agreement alone does not validate the reasoning
+or replace human review.

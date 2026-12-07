@@ -2,9 +2,10 @@
 
 This report records the initial side-by-side experiment at `d9dcd2d`.
 The branch now uses PydanticAI exclusively: the manual runtime, runtime selector
-and SDK-specific tests have been removed. Current entry point: `agent.run_agent`.
+and SDK-specific tests have been removed. The migration initially used
+`agent.run_agent`; the supported entry point is now `quality_agent.run_quality_agent`.
 The judge also uses PydanticAI. Commands and file names below describe that
-historical experiment; use the root README for current operation.
+historical experiment; the root README documents current operation.
 
 Date: 2026-11-06. Baseline: `9ca0e81` on `main`.
 Experimental branch: `explore/pydanticai`.
@@ -94,9 +95,7 @@ Business rules still need explicit instructions or application checks: zero
 quantities, unknown coverage and inspected sample versus production do not become
 correct merely because tool arguments are typed.
 
-Before adopting it as the sole runtime, run the full behavioral/judge suite,
-compare representative conversations and request/token totals with the baseline,
-and inspect remote Logfire traces. If the comparison is satisfactory, remove the
-manual loop and its SDK-specific tests, then consider whether the UI should use
-native PydanticAI events to reduce the adapter. Structured final reports and a
-real company-API dependency remain separate design decisions.
+This experiment did not include a full behavioral/judge-suite rerun or remote
+Logfire verification. The selected conversations do not establish comparative
+quality or request/token savings over the baseline. Structured final reports and
+a real company-API dependency were outside this experiment's scope.

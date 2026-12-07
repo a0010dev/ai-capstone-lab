@@ -54,8 +54,8 @@ threshold disagreement, rather than an invented claim that no IDs appear.
 
 The remaining ten disagreements, their reasons and the evidence are retained in
 the comparison CSV and per-turn records. They include strict evidence requirements,
-causal sufficiency and scope/terminology caveats. They must not automatically be
-treated as ten proven judge errors or used to overwrite the gold labels.
+causal sufficiency and scope/terminology caveats. They are not ten adjudicated
+judge errors; the original gold labels remain unchanged.
 
 ## Cost and execution provenance
 
@@ -81,12 +81,12 @@ this distinction; this was not a second full run or best-of selection.
 
 ## Project decision
 
-Retain GPT-6.2 Sol with prompt v2/executor v3 as the stronger judge candidate for
-the next measured agent-improvement iteration. Do not automatically relabel data
-or change the deployed reporting agent. Validate the candidate with new
-independently human-labeled cases before claiming generalization or using it as
-an autonomous acceptance gate. All five runs remain available, including the
-unsuccessful prompt simplification. This is one observed run per configuration.
+GPT-6.2 Sol with prompt v2/executor v3 was identified as the stronger development
+judge candidate. This comparison did not change human labels or the selected
+reporting agent. Generalization to new independently human-labeled cases and
+reliability as an autonomous acceptance gate remain unmeasured. All five runs
+remain available, including the unsuccessful prompt simplification. This is one
+observed run per configuration.
 
 Artifacts: [summary](quality-judge-05/summary.json),
 [comparison CSV](quality-judge-05/comparison.csv),

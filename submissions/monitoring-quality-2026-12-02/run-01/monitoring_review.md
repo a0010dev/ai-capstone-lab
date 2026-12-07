@@ -1,9 +1,7 @@
 # Current-agent monitoring evidence — 2 December 2026
 
 This run replaces the old-agent Week 5 demonstration with evidence from the
-current quality agent and its four tools. The repository workspace is the source
-for the eventual submission; a clean-checkout validation is deferred until the
-remaining work is complete. Collection, reports and frozen sources are stored
+current quality agent and its four tools. Collection, reports and frozen sources are stored
 separately from all earlier evaluation/monitoring evidence.
 
 ## Result
@@ -59,8 +57,8 @@ but did not satisfy the validator within its correction budget.
 
 This supports a diagnosis of an agent/validation-loop failure, rather than a
 Logfire export or network failure. It does not establish whether the best fix is
-in the prompt, investigation strategy or validator: inspect the original trace
-before choosing a measured agent improvement. No prompt, backend business rule
+in the prompt, investigation strategy or validator. The original trace preserves
+the diagnostic evidence. No prompt, backend business rule
 or evaluation label was changed to remove this failure. The unsuccessful turn
 is retained and reconciled, rather than retried until a successful sample appears.
 

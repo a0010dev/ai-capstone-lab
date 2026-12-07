@@ -51,7 +51,7 @@ Executor changes in `evals/judge.py`, version 2:
 | --- | --- |
 | Required `reasoning` field declared before `label`, replacing `explanation` | Matches the assignment schema. New verdicts and `comparison.csv` use `reasoning`; read old runs using `explanation`. No historical files are migrated. Declaration order does not itself guarantee sound reasoning. |
 | Capture native judge messages for every LLM attempt | Each record has `diagnostic_messages`, including available provisional outputs, retry feedback and response usage metadata. Errors still have their original exception type/message and never become verdicts. Provider failures before any response may have little or no message evidence. |
-| Explicit `accuracy`, `precision_bad`, `recall_bad`, `llm_coverage` | Bad is positive. Accuracy=(TP+TN)/valid, precision=TP/(TP+FP), recall=TP/(TP+FN); undefined ratios are null. Only valid LLM verdicts enter metrics. Report coverage/errors alongside scores. Cost totals still cover successful calls only; diagnostic usage is not added to those totals. |
+| Explicit `accuracy`, `precision_bad`, `recall_bad`, `llm_coverage` | Bad is positive. Accuracy=(TP+TN)/valid, precision=TP/(TP+FP), recall=TP/(TP+FN); undefined ratios are null. Only valid LLM verdicts enter metrics. Coverage and errors are reported alongside scores. Cost totals still cover successful calls only; diagnostic usage is not added to those totals. |
 | `executor_version=2`, `verdict_schema_version=2` in new manifests | Distinguishes executor changes from the prompt revision; full source snapshots/hashes are still saved. |
 | Default prompt changed to v2 | `--prompt` still selects an explicit file. Existing run directories are never overwritten. |
 
@@ -60,9 +60,8 @@ timeout (60 seconds), quote validation, human evidence binding, evidence payload
 and deterministic handling of the one agent execution error are unchanged.
 
 This is a combined prompt/schema iteration. Improved results cannot be attributed
-solely to prompt text, since structured output also changed. For an isolated
-prompt experiment, run both prompts using this same executor into two additional
-new directories; the original v1 remains intact.
+solely to prompt text, since structured output also changed. A same-executor
+comparison of v1 and v2 was not performed; the original v1 run remains intact.
 
 ### Validate and run
 
@@ -85,12 +84,11 @@ uv run --locked python -m evals.judge \
   --output submissions/evaluation-q3/quality-judge-02
 ```
 
-When comparing results, inspect the two manifests, `inputs.json`, human-label snapshots,
-confusion matrices, coverage and disagreements. Compare the common valid response
-IDs as well as each run's own valid subset: increased coverage changes the metric
-population. Review reasons, including agreeing verdicts. For the assignment,
-include one actual before/after disagreement with the saved answer and both judge
-justifications; do not claim it is fixed until v2 produces the correct result.
+The manifests, `inputs.json`, human-label snapshots, confusion matrices, coverage
+and disagreements preserve the comparison inputs. Metrics cover both common
+valid response IDs and each run's own valid subset, since changed coverage also
+changes the metric population. The submission report includes the saved answer
+and before/after justifications for the corrected weather-refusal disagreement.
 
 ## Run 3 — prompt v2 with executor v3
 
@@ -124,8 +122,8 @@ uv run --locked python -m evals.judge \
   --output submissions/evaluation-q3/quality-judge-03
 ```
 
-Do not reuse this output directory after execution. Results and comparison belong
-in the [submission report](../submissions/evaluation-q3/judge_iteration_report.md).
+Results and comparison are recorded in the
+[submission report](../submissions/evaluation-q3/judge_iteration_report.md).
 Run 3 is complete: 53/53 valid LLM verdicts, zero judge request errors,
 accuracy 66.0%, Bad precision 50.0%, Bad recall 61.1%. Sixty quotations across
 20 verdicts remain unverified audit warnings. On the 34 cases with valid verdicts
@@ -168,9 +166,9 @@ remained 66.0% and Bad precision 50.0%, while Bad recall fell from 61.1% to 38.9
 Seven previous disagreements became agreements and seven previous agreements
 became disagreements. Quote warnings increased to 85 quotes across 29 verdicts.
 Rationale spot-checks also found correct labels supported by incorrect reasons.
-This experiment did not improve the judge. Retain prompt v2/executor v3 (run 3)
-as the submission's selected configuration, and preserve v3/run 4 as a documented
-unsuccessful development iteration. No default, source code or label was changed.
+This experiment did not improve the judge. Prompt v2/executor v3 (run 3) was
+retained at this stage; v3/run 4 remains a documented unsuccessful development
+iteration. No default, source code or label was changed.
 
 ## Run 5 — model comparison with GPT-6.2 Sol
 
@@ -192,8 +190,9 @@ Responses and structured outputs; its listed short-context Standard token rates
 are $2/M input and $10/M output. At run 3's token volume, that is a base estimate
 of $1.113574 before additional reasoning/retries and cache billing adjustments.
 The existing cost module does not price this model, so its summary retains null
-cost rather than silently reporting zero. A separate, sourced estimate can be
-attached without modifying historical sources or run summaries.
+cost rather than silently reporting zero. A separate, sourced estimate is
+preserved in `quality-judge-05/cost_estimate.json`; historical sources and run
+summaries remain unchanged.
 
 Sources: [model documentation](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
 and [official pricing](https://developers.openai.com/api/docs/pricing).
@@ -216,7 +215,7 @@ The process stopped with 49 checkpoints and was continued only for five missing
 cases; provenance is recorded in `quality-judge-05/continuation.json`. The base
 token estimate is $1.1148 before cache adjustments/uncollected attempts. See the
 [model comparison report](../submissions/evaluation-q3/model_comparison_05.md)
-for rationale checks and the next-project candidate decision.
+for rationale checks and the recorded candidate decision.
 
 ## Executor v4 — automatic evaluation of a new agent batch
 
@@ -247,8 +246,8 @@ turns or evidence that the new agent's quality improved. The run-specific
 offline `build_review_queue.py` compares saved verdicts, highlights label flips,
 execution changes, quote warnings and inherited-label disagreements, and keeps
 the known metadata-routing regressions (positions 51/53/54) visible even if a
-verdict stays Bad. Stable automatic cases can remain automatically evaluated;
-sample some of them when adjudicating wider quality claims.
+verdict stays Bad. Stable automatic labels do not establish equivalent quality
+or independent human validation.
 
 Offline validation after the change: `make check` passed 301 tests, one
 deselected test and seven subtests, plus scenario/label/monitoring validation.

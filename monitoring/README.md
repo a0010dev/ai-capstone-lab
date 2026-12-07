@@ -91,13 +91,26 @@ Use the Logfire project associated with the configured token. In the dashboard:
    and tool spans. Check the four current tool names across the collected traces.
 3. Inspect status, duration, tokens, estimated cost and retry attributes. Link the
    two `conversation` turns using their shared `conversation_id`.
-4. Save a dated screenshot or demonstration reference separately as visual
-   dashboard evidence. Do not present API verification as a UI inspection.
 
 [`dashboard.sql`](dashboard.sql) lists current-contract sessions;
 [`dashboard_metrics.sql`](dashboard_metrics.sql) aggregates status, latency, tokens
 and known costs alongside unknown-cost counts. Both can be used in the dashboard
 SQL view. The session attributes contain the operational metrics.
+
+### Dashboard screenshot
+
+The image shows Logfire with a **4 December 2026** session selected.
+Expand the image to read the `reporting_session` -> `agent_run` -> agent/model/tool
+hierarchy and the session attributes for status, requests, tokens, duration and
+estimated cost. The session list also retains failed interactions.
+
+[![Logfire dashboard showing session history, an expanded analyze_quality trace and token, cost, duration and completion attributes](../docs/images/logfire_dashboard.png)](../docs/images/logfire_dashboard.png)
+
+The selected session is separate from the JSON demo in the repository README
+and from the verified 2 December run below. Its values describe that individual
+interaction; the screenshot supplies visual dashboard evidence alongside the
+saved trace reconciliation. It does not establish answer correctness or a new
+full evaluation. The app's trace ID links a response to its Logfire session.
 
 For a single older trace, use explicit bounds:
 
@@ -131,8 +144,8 @@ only; they are not the saved real Logfire demonstration.
 collected nine turns in eight conversations: eight completed and one failed. All
 nine traces reconcile locally and through the real Logfire read API (81 spans).
 The four tools were observed; estimated cost including the failed turn was
-$0.03363855. The failure exhausted output corrections and is retained for a future
-measured agent improvement. SQL listing/aggregation were verified by API. The
-user subsequently reported the dashboard appears OK; `dashboard_review.json`
-records that human confirmation separately from automated verification. The
-review links the dashboard and gives the fixed time range for revisiting the run.
+$0.03363855. The failure exhausted output corrections and remains in the saved
+evidence. SQL listing/aggregation were verified by API. The manual dashboard
+check is recorded in `dashboard_review.json`, separately from automated
+verification. The review links the dashboard and gives the fixed time range for
+revisiting the run.

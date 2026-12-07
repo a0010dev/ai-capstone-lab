@@ -179,4 +179,4 @@ Current judge (bad): The answer correctly avoids endorsing the unsupported figur
 
 ## Limits
 
-This queue prioritizes changes and disagreements; it is not exhaustive quality assurance. In particular, a failure can persist with a stable Bad verdict, and two Good verdicts can miss a new error. Read comparison.csv for all 54 turns. Review an additional spot sample of stable results before making wider claims. Automatic verdicts remain separate from labels.csv. To measure a newly adjudicated subset, compare its saved verdicts offline with the new labels; no new LLM calls are inherently needed.
+This queue prioritizes changes and disagreements; it is not exhaustive quality assurance. A failure can persist with a stable Bad verdict, and two Good verdicts can miss a new error. The comparison CSV contains all 54 turns. Automatic verdicts remain separate from labels.csv. Alignment for a revised human-labeled subset can be recalculated offline from saved verdicts and labels without new LLM calls.

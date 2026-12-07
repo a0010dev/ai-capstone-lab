@@ -40,14 +40,14 @@ The 31 unlabeled turns comprise 30 LLM verdicts and one deterministic execution
 failure. They are not counted in alignment metrics. The three disagreements with
 inherited labels are positions **24, 28 and 32**; all are inherited Good versus
 judge Bad. No human labels were replaced. These are a selected development
-subset, with equivalence assessed by the coding assistant at the user's request,
+subset, with equivalence assessed by the coding assistant,
 not 23 new independent human reviews. The 86.96% cannot be compared directly with
 run 05's 81.13% on a different, larger labeled population. Neither is agent accuracy.
 
 The repository does not price this model: `estimated_cost_usd` remains null.
 The saved usage is available for a separately sourced billing estimate.
 
-## Comparison and review priorities
+## Comparison and flagged cases
 
 Run 05 judged the baseline as 25 Good and 29 Bad (including its execution error).
 With the same judge prompt/model, the new answers have:
@@ -63,20 +63,18 @@ or a human-validated quality change. The previous source-level comparison and
 human labels remain available separately.
 
 The [review queue](review_queue/README.md) flags 18 turns. Two (**34 and 45**) are
-already covered by an inherited XP label agreeing with the new judge; they do
-not require a new label just because the automatic label changed. The remaining
-**16 priorities** are:
+already covered by an inherited XP label agreeing with the new judge. The
+remaining **16 flagged turns** are:
 
 **1, 2, 7, 8, 13, 16, 24, 28, 30, 32, 41, 46, 50, 51, 53, 54.**
 
 Of these, 13 are unreviewed and three have inherited labels that disagree with
-the judge. The other 36 turns have no priority signal and can remain automatic
-results. Stable labels do not prove equivalent quality: failures may persist,
-and a small spot sample remains useful. The queue also explicitly watches
+the judge. The other 36 turns have no priority signal in this queue. Stable labels
+do not prove equivalent quality, and failures may persist. The queue also watches
 positions 51/53/54 because the assistant's prior comparison found metadata
 substituted for requested monthly metrics, including when a Bad label stays Bad.
 
-Important findings for adjudication:
+Evidence observations:
 
 - **2 and 8:** wrong lamination filter and an unsupported confirmed cause.
 - **13:** tool-retry exhaustion replaces a previously complete TE-conversion answer.
@@ -93,13 +91,12 @@ Open the saved answers for adjudication:
 CAPSTONE_LABEL_RUN=submissions/evaluation-q1/quality-improved-01 make review
 ```
 
-Use the positions above in the response selector. Only your Good/Bad actions
-create or update human labels. Do not copy the judge's verdicts into XP labels
-without adjudicating them. After adjudication, the saved model verdicts can be
-compared offline with the updated labels; re-calling the model is not necessary
-just to update alignment metrics.
+The response selector uses the positions above. Explicit human Good/Bad reviews
+create or update human labels; judge verdicts are stored separately. Alignment
+metrics can be recalculated offline from saved verdicts and revised human labels
+without new model requests.
 
-The run-specific, read-only script regenerates the queue from saved results:
+The run-specific offline script regenerates the queue from saved results:
 
 ```sh
 .venv/bin/python submissions/evaluation-q3/quality-improved-01/build_review_queue.py

@@ -5,6 +5,9 @@ contains supporting evidence rather than another set of setup instructions.
 
 | Evidence to review | Location |
 | --- | --- |
+| Application screenshot with bundled JSON data | [README demo](../README.md#demo) |
+| Visual monitoring evidence, separate from the saved run | [Dashboard screenshot](../monitoring/README.md#dashboard-screenshot) |
+| Additional SQL Server experiment screenshots | [Architecture](../docs/architecture.md#sql-server-experiment) |
 | Selected agent: 50 scenarios / 54 turns | [Baseline batch](evaluation-q1/quality-baseline-01/) |
 | Human gold: 35 Good / 19 Bad | [Baseline labels](evaluation-q2/quality-baseline-01-095e18322dc1/labels.csv) |
 | Judge prompt, executor and model iterations | [Runs 01–05 and reports](evaluation-q3/), [assignment answers](evaluation_submission.md) |

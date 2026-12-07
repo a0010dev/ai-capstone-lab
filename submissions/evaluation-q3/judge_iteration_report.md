@@ -144,7 +144,7 @@ Artifacts: [run 3 summary](quality-judge-03/summary.json),
 [manifest](quality-judge-03/manifest.json).
 
 The subsequent [review of all 18 disagreements](disagreement_review_03.md)
-records evidence and assistant recommendations separately from the original gold
+records evidence and assistant assessments separately from the original gold
 labels. It identifies repeated judge errors, borderline materiality decisions and
 one human Good label worth reconsidering. No labels or metrics were revised.
 
@@ -199,9 +199,9 @@ in `happy_path_04:1`, overlooks the 2/12 versus 50% conflict in `edge_case_10:2`
 and endorses action/cause confusion in `breaking_02:1`. Thus a shorter prompt is
 not sufficient to resolve the observed reasoning failures.
 
-**Submission choice:** retain run 3 (prompt v2, executor v3), which has the same
-accuracy and precision with higher failure recall. Preserve run 4 as an honest
-unsuccessful iteration; do not replace or hide its results. The disputed human
+**Run-4 decision:** run 3 (prompt v2, executor v3) was retained because it had the
+same accuracy and precision with higher failure recall. Run 4 remains documented
+as an unsuccessful iteration. The disputed human
 Good in `varied_phrasing_08:1` remains unchanged. No new held-out human-labeled
 sample has been collected, so no generalization claim is made. This comparison
 is one fresh run per configuration and remains subject to model variation.

@@ -37,14 +37,14 @@ No fresh live quality run is claimed after baseline restoration.
 Supported base estimate: **17/18**, or **16/18** under a more restrictive reading
 of the tuning criterion. This is an evidence-based estimate, not an official
 grading decision or a guarantee. No minimum agent-accuracy threshold appears in
-the supplied rubric. Report failures and measured limits rather than implying
-that rubric completion establishes industrial reliability.
+the supplied rubric. Recorded failures and measured limits remain separate from
+rubric completion and industrial reliability.
 
 ## 3. Bonus criteria
 
 | Bonus | Assessment | Reason |
 | --- | ---: | --- |
-| Hand-crafted ground truth | 0–2/2, interpretation dependent | Human Good/Bad decisions are manual; scenarios and expected-behavior references used coding assistance. Do not claim wholly manually authored scenarios. |
+| Hand-crafted ground truth | 0–2/2, interpretation dependent | Human Good/Bad decisions are manual; scenarios and expected-behavior references used coding assistance. Scenario authorship is not wholly manual. |
 | Manual evaluation against ground truth | 2/2 supported | All 54 attempted turns manually reviewed with categories, notes and exact evidence bindings. |
 | User feedback | 1/1 supported | Persistent controls/storage/export and UI tests; aggregate evidence includes a real negative vote for `quality-v1`, separate from an older positive `v2` vote. Private content/database are not bundled. |
 | Logs -> ground truth -> automatic evaluation | 0/2 | Pieces exist, but no demonstrated automatic candidate extraction plus human approval and evaluation pipeline. |
@@ -144,16 +144,16 @@ committed JSON implementation. The submission requires no additional application
 source or company database. Publication uses the reviewed Git commit; setup and
 evaluation instructions refer to the repository contents.
 
-## 7. Remaining limitations and next work
+## 7. Remaining limitations
 
-- Retrieval relevance/ranking benchmark and justified comparison of approaches.
-- New manually reviewed or held-out cases, particularly representative real data.
-- Clearer tool-level separation of programming reference, TE passes and unique
-  production; current prompt/validators do not resolve all interpretation errors.
-- Reviewed feedback/trace candidates promoted into new evaluation cases, preserving
-  provenance rather than automatically treating model verdicts as gold.
-- Optional CI and container infrastructure, not prerequisites invented for this
-  preparation and not claimed as already implemented.
+- Retrieval has no relevance/ranking benchmark comparing search approaches.
+- Evaluation uses development cases; independent held-out and representative
+  real-data validation are absent.
+- Current prompts and validators do not resolve all interpretation errors involving
+  programming references, TE passes and unique production.
+- No demonstrated pipeline promotes reviewed feedback or trace candidates into
+  new evidence-bound evaluation cases.
+- No CI pipeline or container setup is included.
 
 These are explicit product/evidence gaps. This submission preserves the current
 working prototype, documents both successful and unsuccessful experiments and

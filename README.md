@@ -6,6 +6,27 @@ This agent lets them compare periods, investigate manufacturing orders, explain
 defect contributions and inspect precedents through four controlled tools.
 Python calculates the metrics; the agent selects tools and explains the evidence.
 
+## Demo
+
+Saved screenshots show the application and monitoring without requiring an API
+key or access to the Logfire project. Click an image to inspect the original.
+
+**Bundled JSON backend, 4 December 2026.** The question asks which defect codes
+explain January's defect occurrence rate. The response shows code contributions,
+a supporting document, source metadata, usage, estimated cost and feedback.
+
+[![Streamlit JSON demo showing January 2026 defect contributions, a source document and per-query usage](docs/images/json_backend.png)](docs/images/json_backend.png)
+
+The displayed code counts agree with the bundled snapshot: 9 errors,
+7 affected occurrences and 4 removed boards. The occurrence rate is
+7 / 48 recorded TE passes = **14.58%**. This screenshot illustrates one interaction;
+the [evaluation guide](docs/evaluation.md) reports quality across the saved dataset.
+
+See the [Logfire dashboard screenshot](monitoring/README.md#dashboard-screenshot)
+for the trace tree and session metrics, and the
+[SQL Server experiment](docs/architecture.md#sql-server-experiment)
+for two additional captures using a separate backend.
+
 ## Version
 
 The GitHub repository contains the complete supported implementation.
@@ -59,7 +80,9 @@ scope. Feedback is stored in an ignored database at `data/user_feedback.sqlite3`
 The committed runtime sources are `manufacturing_cases.json`, `defect_catalog.json`
 and `quality_documents.json` under `data/`. Operational cases/documents are
 synthetic at snapshot **2026-04-02**; the catalog comes from the development ERP.
-No live ERP or public cloud application deployment is claimed.
+The reproducible application uses this bundled snapshot. The separately documented
+SQL Server experiment has its own database; its backend and database access are
+outside this repository. No public cloud application deployment is claimed.
 
 Baseline evaluation: **50 scenarios, 54 turns, 35 human Good and 19 Bad**, including
 one execution error. Best recorded judge agreement: **43/53 = 81.1%**. Judge

@@ -1,7 +1,7 @@
 # Evaluation assignment — submission answers
 
-The following three sections contain the English answers to paste into the
-assignment form. Evidence links and reproduction commands follow separately.
+This report documents scenario collection, manual labeling and judge iterations
+for the evaluation assignment. Evidence links and reproduction commands follow.
 Submission status, 4 December 2026: reporting agent `quality-baseline-01`;
 current judge executor v4 with prompt v2. Recorded runs below used the executor
 versions shown in the table. The stronger run-05 model is selected explicitly;

@@ -1,7 +1,7 @@
-# Legacy agent retirement and orphan inventory
+# Legacy agent retirement and compatibility inventory
 
-Status: 2026-12-02. Scope: remove the old agent, keep the quality agent,
-update operating documentation, identify work pending for monitoring/reporting.
+Status: 2026-12-02. This record documents removal of the old agent, retention
+of the quality agent and compatibility limits of the archived programs.
 The pre-removal checkpoint is commit **`5ed6251`**. This cleanup does not claim
 a new real-model evaluation, new dashboard evidence or an improvement in quality.
 
@@ -37,15 +37,17 @@ Streamlit app and four tools, separate output directories, per-turn traces with
 conversation identity, local/remote reconciliation and latency/retry/error reports.
 The original Week 5 scripts stay frozen as historical evidence; do not rerun them
 for current-agent monitoring. Dashboard visual inspection remains separate from
-read-API verification. The inventory below records the removal-time gaps; its
-first monitoring implementation tasks are covered by this replacement.
+read-API verification. The inventory below records compatibility at removal;
+the replacement covers the former monitoring gaps.
 
 The [current run](../../submissions/monitoring-quality-2026-12-02/run-01/monitoring_review.md)
 now verifies all nine turns against Logfire (81 spans), including one agent failure.
 All four tools were observed. The dashboard SQL queries also execute against real
 data. The user subsequently reported the dashboard appears OK; that human
 confirmation and the dashboard link are recorded in the current run review,
-separately from automated verification. No screenshot was supplied.
+separately from automated verification. No screenshot accompanied that
+confirmation. A separate 4 December screenshot is included in the
+[monitoring guide](../../monitoring/README.md#dashboard-screenshot).
 
 The cleanup verification at the end describes the initial extraction. Subsequent
 monitoring work adds operational attributes to `runtime.py` and session handling
@@ -54,20 +56,20 @@ The committed repository is the source of truth. Current verification is recorde
 in the [submission audit](../../submissions/submission-readiness-2026-12-04/audit.md);
 the removal-time checks below are historical.
 
-## Orphan programs and pending adaptation
+## Archived program compatibility
 
-| Priority | Program/material | Current status | Required work before current-agent use |
-| --- | --- | --- | --- |
-| 1 | Former `est_prog/capstone_reporting/monitoring_demo.py`, reference at `archive/legacy_reporting/monitoring_demo.py.txt` | Removed from runnable package; imports removed agent and asks September legacy-data question | Rebuild demo using `run_quality_agent`, January–March 2026 queries, reference date, four-tool evidence and current trace attributes; write new outputs |
-| 1 | `submissions/week5-usage-data/collect.py` + `queries.json` | Historical collector: drives today's `app.py` with old queries and appends inside the old evidence directory | Move a successor to maintained source; use current OF/catalog/period workflows; isolate new outputs and manifests; do not append to Week 5 results |
-| 1 | `submissions/week5-usage-data/verify.py` | Historical Logfire verifier/report generator for the old interactions and collection dates | Point successor at a new collection and time range; review all tool/field assumptions; report four-tool usage, failures, retries, latency, costs and feedback; preserve old report |
-| 1 | `capstone_monitoring_reflection.md`, `submissions/week5-usage-data/` reports/dashboard evidence | Historical monitoring claims refer to the old agent | Produce a separately dated current-agent monitoring report with real interactions and corresponding traces |
-| 2 | `notebooks/04-reporting-agent.ipynb`, `notebooks/04-reporting-agent-en.ipynb` | Historical notebooks import removed `capstone_reporting.agent` | Replace agent imports and old prompts, data/field assumptions and examples; clear/rerun outputs only when intentionally creating a new experiment |
-| 2 | `notebooks/03-defect-retrieval.ipynb` | Imports removed root-level legacy backend exports | Rebuild retrieval examples with the four async quality tools and current data/oracle; importing `defects` is historical compatibility, not adaptation |
-| 2 | Retired integration contracts in `archive/legacy_reporting/tests/` | Reference text only, excluded from active pytest collection | Design current-contract live regressions for metric meaning, comparisons, conversations, source integrity and zero denominators; use the current eight-case runner and 50-scenario batch as starting points |
-| 3 | `est_prog/capstone_reporting/defects.py`, `data/synthetic_defects.json` | Historical deterministic helper/data only; no current agent/tool imports them | Keep until legacy notebook/reference migration is resolved, then remove/archive together; do not mix their sample-based metrics with quality metrics |
-| 3 | `tests/test_capstone_defects.py`, `tests/test_defect_retrieval.py` | Historical backend-only tests still run and explicitly import `defects` | Retire with the historical helper once no reference workflow needs it; they do not test the current agent |
-| 3 | `tests/judge.py`, `tests/judge_criteria.py`, `tests/fixtures/judge_zero_removals.json` | Earlier per-criterion judge helper/fixtures; generic structured-output tests still use `tests/judge.py` | Keep distinguished from the maintained holistic judge in `evals/judge.py`; adapt/remove remaining old criteria/fixture when replacing archived live judge regressions |
+| Program/material | Status | Compatibility with the supported version |
+| --- | --- | --- |
+| Former `est_prog/capstone_reporting/monitoring_demo.py`, reference at `archive/legacy_reporting/monitoring_demo.py.txt` | Removed from the runnable package | Imports the removed agent and uses September legacy-data questions; current monitoring is implemented in `monitoring/` |
+| `submissions/week5-usage-data/collect.py` + `queries.json` | Historical collector and query set | Uses legacy queries and the original evidence directory; superseded by `monitoring.collect` |
+| `submissions/week5-usage-data/verify.py` | Historical Logfire verifier | Uses the old collection dates and field assumptions; superseded by `monitoring.report` |
+| `capstone_monitoring_reflection.md`, `submissions/week5-usage-data/` reports/dashboard evidence | Historical monitoring results | Describes the old agent; current-agent evidence is dated separately under `submissions/monitoring-quality-2026-12-02/` |
+| `notebooks/04-reporting-agent.ipynb`, `notebooks/04-reporting-agent-en.ipynb` | Historical saved notebook outputs | Imports the removed `capstone_reporting.agent`; prompts and metric semantics also differ from the current contract |
+| `notebooks/03-defect-retrieval.ipynb` | Historical retrieval notebook | Imports removed root-level legacy backend exports and uses the older data contract |
+| Retired integration contracts in `archive/legacy_reporting/tests/` | Reference text, excluded from active pytest collection | Specifies the retired three-tool contract; does not test the current four-tool agent |
+| `est_prog/capstone_reporting/defects.py`, `data/synthetic_defects.json` | Historical deterministic helper and fixture | No current agent/tool imports these files; their sample-based metrics differ from quality-agent metrics |
+| `tests/test_capstone_defects.py`, `tests/test_defect_retrieval.py` | Runnable backend-only tests of `defects` | Verifies the historical helper, not the current agent |
+| `tests/judge.py`, `tests/judge_criteria.py`, `tests/fixtures/judge_zero_removals.json` | Earlier per-criterion judge helper and fixtures | Generic structured-output tests still use the helper; the maintained holistic evaluator is `evals/judge.py` |
 
 The Week 5 scripts are retained in their original evidence directory and have
 not been run or rewritten. They are orphaned from the current workflow even
@@ -98,7 +100,7 @@ agent, UI, batch, labeling and holistic judge tests remain in the offline suite.
 The root and package READMEs now describe only the supported execution path.
 `notebooks/README.md` marks each notebook's status. Root Week 3–5 reflections
 carry a historical-status notice. These documents under `submissions/` retain
-their original text and results:
+their historical execution results and context:
 
 - `async-migration.md`, `conversation-context.md`, `streaming.md` and
   `pydanticai-exploration.md`: earlier runtime experiments and contracts.

@@ -1,7 +1,8 @@
 # Capstone evaluation criteria — supplied rubric
 
 Source: user-provided HTML attachment, inspected on 2026-12-02.
-This is a text extraction, not an independently verified current course page.
+This excerpt contains the scoring criteria, not an independently verified current
+course page.
 
 All the criteria are optional - it's up to you to decide how you get to the passing score.
 
@@ -111,16 +112,3 @@ Bonus points (checklist):
 - There is UI for the agent, either terminal or web: 1 point
 - The application is deployed to the cloud: 2 points
 
-## Using the Project Scorer⁠
-
-Use the project scorer we developed in module 5 to see if there are areas you need to improve. The scorer will help you identify what's missing and what you can work on.
-
-## Final Notes⁠
-
-Bonus points with 2 points are for things we didn't show in the course. You can discover and learn about them yourself.
-
-Treat these as possible future improvements for your project. Don't feel too stressed if you don't have time to implement these things. You can come back to it later if you feel like it.
-
-For some things you can easily score extra points by asking AI to implement them.
-
-Ready to submit?Open Capstone Project Attempt 2, due Dec 7

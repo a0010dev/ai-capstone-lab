@@ -7,7 +7,7 @@ Comparison of the same 50 scenarios / 54 turns. Source data and scenario/referen
 - Changed or uncertain: 31/54; left unlabeled.
 - Inherited labels applied with reviewer XP: {'bad': 6, 'good': 17}.
 
-The user authorized transferring prior judgments for equivalent results. The coding assistant assessed equivalence; these are inherited human labels, not fresh human adjudications. Notes explicitly record this provenance. A different tool sequence alone is not an answer failure; numerical scope, evidence and conclusions were considered. Existing baseline labels and both batch outputs remain unchanged.
+Prior human judgments were transferred to results assessed as equivalent by the coding assistant. These are inherited human labels, not fresh human adjudications. Notes explicitly record this provenance. A different tool sequence alone is not an answer failure; numerical scope, evidence and conclusions were considered. Existing baseline labels and both batch outputs remain unchanged.
 
 ## Pending human review
 
